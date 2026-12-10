@@ -1,0 +1,54 @@
+# Open items – to be confirmed by Dr. Akyürek
+
+Generated 2026-12-10 by `npm run open-items` from `src/data/firm.ts` and `src/i18n/de.ts`. Do not edit by hand.
+
+The **presentation build** (`PRESENTATION_MODE=true`) hides the demo banner and every “[ZU BESTÄTIGEN]” badge.
+The values below are therefore shown **without a marker** in the pitch version, although none of them is confirmed yet.
+Where a value is missing, the presentation build shows a neutral text instead (column “Presentation shows”), never an invented fact.
+
+Once Dr. Akyürek has confirmed a value: set `confirmed: true` in `src/data/firm.ts` (or remove the `tbc` note in the
+language files) and run `npm run open-items` again.
+
+## 1. Firm and contact data (18 items)
+
+| # | Item | Value in the draft | Public source | Shown on | Presentation shows |
+|---|---|---|---|---|---|
+| 1 | Firm name | Akyürek Rechtsanwalts GmbH | https://www.evi.gv.at/f/629896v (Firmenbuch, Stand 10.12.2026) | Impressum, footer, privacy policy, schema | the draft value, unmarked |
+| 2 | Legal form | Gesellschaft mit beschränkter Haftung | https://www.evi.gv.at/f/629896v (Firmenbuch, Stand 10.12.2026) | Impressum | the draft value, unmarked |
+| 3 | Company register number (FN) | FN 629896v | https://www.evi.gv.at/f/629896v (Firmenbuch, Stand 10.12.2026) | Impressum, footer, schema | the draft value, unmarked |
+| 4 | Register court | Handelsgericht Wien | https://www.evi.gv.at/f/629896v (Firmenbuch, Stand 10.12.2026) | Impressum | the draft value, unmarked |
+| 5 | Registered seat | Wien | https://www.evi.gv.at/f/629896v (Firmenbuch, Stand 10.12.2026) | Impressum | the draft value, unmarked |
+| 6 | Business purpose | Ausübung der Rechtsanwaltschaft, einschließlich der erforderlichen Hilfstätigkeiten und der Verwaltung des Gesellschaftsvermögens (§ 21c Z 6 RAO) | https://www.evi.gv.at/f/629896v (Firmenbuch, Stand 10.12.2026) | Impressum | the draft value, unmarked |
+| 7 | Address | Köstlergasse 1/23, 1060 Wien | https://www.evi.gv.at/f/629896v (Firmenbuch, Stand 10.12.2026); identisch: https://www.meinanwalt.at/a/dr-metin-akyuerek_dhtxer (Anwaltsverzeichnis, nicht amtlich) | contact, footer, Impressum, map, schema | the draft value, unmarked |
+| 8 | Map coordinates | 48.19764, 16.35983 | https://www.meinanwalt.at/a/dr-metin-akyuerek_dhtxer (Anwaltsverzeichnis, nicht amtlich) (Kartenlink) | map (after click), schema | the draft value, unmarked |
+| 9 | Phone | +43 1 585 01 08 | https://www.meinanwalt.at/a/dr-metin-akyuerek_dhtxer (Anwaltsverzeichnis, nicht amtlich) | header, hero, deadline band, mobile call bar, contact, footer, Impressum, schema | the draft value, unmarked |
+| 10 | Fax | +43 1 585 01 08-20 | https://www.meinanwalt.at/a/dr-metin-akyuerek_dhtxer (Anwaltsverzeichnis, nicht amtlich) | Impressum | the draft value, unmarked |
+| 11 | E-mail | m.akyuerek@akyuerek.at | https://www.meinanwalt.at/a/dr-metin-akyuerek_dhtxer (Anwaltsverzeichnis, nicht amtlich) | contact, footer, Impressum, schema | the draft value, unmarked |
+| 12 | VAT ID (UID) | **missing** | nicht öffentlich verfügbar | Impressum | “wird ergänzt” |
+| 13 | Opening hours | **missing** | nicht öffentlich verfügbar | contact block, schema | “Termine nach Vereinbarung” |
+| 14 | Nearest public transport | U4 Kettenbrückengasse | Lage laut Koordinaten | contact block | the draft value, unmarked |
+| 15 | Bar association membership | Rechtsanwaltskammer Wien | abgeleitet aus Sitz Wien (§ 21c RAO); Eintrag in der Anwaltsliste [ZU BESTÄTIGEN] | About, Impressum | the draft value, unmarked |
+| 16 | Typical reply time to an enquiry | **missing** | nicht öffentlich verfügbar | hero reassurance line | “Rückmeldung so bald wie möglich” (no specific time promised) |
+| 17 | Professional liability insurance (§ 21a RAO) | **missing** | nicht öffentlich verfügbar | Impressum | “wird ergänzt” |
+| 18 | Portrait photo – photographer / rights | **missing** | Bildrechte nicht geklärt | Impressum (image credits) | “wird ergänzt” |
+
+## 2. About Dr. Akyürek
+
+1. **Role in the firm:** “Geschäftsführer und Gesellschafter” – source: https://www.evi.gv.at/f/629896v (Firmenbuch, Stand 10.12.2026).
+2. **Consultation languages:** the site says German and English (hero, About page). Listed only in a lawyer directory, not confirmed: Türkisch, Italienisch. If confirmed, add them to the hero and About texts (and consider a Turkish version of the site).
+3. **CV – seit 2009:** “Lehrtätigkeit an der Universität Salzburg und der Donau-Universität Krems” – open point: aktueller Stand der Lehrtätigkeit.
+
+## 3. Statements in the texts
+
+1. **Reply time (hero):** the hero says “Rückmeldung so bald wie möglich”. Open: Antwortzeit, z. B. „innerhalb eines Werktags“. Only state a concrete time if the office can keep it.
+2. **Costs:** Honorarmodelle und Kosten des Erstgesprächs (homepage “Kosten”, FAQ “Was kostet eine Beratung?”).
+3. **Privacy policy – 5. Kontaktaufnahme:** Auftragsverarbeitungsvertrag und Grundlage der Übermittlung an Resend (USA).
+4. **Legal statements:** 23 statements (deadlines, § references, fee rules) to be checked by Dr. Akyürek – see `research/proofreading.md`.
+
+## 4. Outside the data files
+
+1. **Domain:** akyuerek.at is registered but does not serve a website. Confirm the final domain (`SITE_URL`).
+2. **Portrait:** confirm the right to use the photo on the website and the photographer credit.
+3. **Further photos:** office, entrance, details – see `research/missing-images.md`.
+4. **Contact form:** mail service account (Resend), data processing agreement, recipient address – see README, “Contact form”.
+5. **Go-live:** steps for switching off demo mode – see `research/placeholders.md`, section 5.

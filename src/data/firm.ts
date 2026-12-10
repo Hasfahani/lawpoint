@@ -89,6 +89,11 @@ export const firm = {
     source: 'abgeleitet aus Sitz Wien (§ 21c RAO); Eintrag in der Anwaltsliste [ZU BESTÄTIGEN]',
   },
 
+  /**
+   * Typical reply time to an enquiry (shown in the hero), e.g. "innerhalb eines Werktags".
+   * Not public – until confirmed the hero says "so bald wie möglich".
+   */
+  responseTime: { value: null, confirmed: false, source: 'nicht öffentlich verfügbar' } as Fact<string | null>,
   /** Professional liability insurance (§ 21a RAO) – not public. */
   insurance: { value: null, confirmed: false, source: 'nicht öffentlich verfügbar' } as Fact<string | null>,
 

@@ -13,6 +13,9 @@
   --c-line: #d6cfc2;
   --c-brass: #7a5820;
   --c-brass-light: #c9a45c;
+  /* warm tint + hairline for the deadline band */
+  --c-brass-tint: #f8f1e3;
+  --c-brass-line: #e3d3b0;
   --c-on-navy: #ffffff;
   --c-on-navy-muted: #c9d3e4;
   --c-error: #a1262b;
@@ -220,7 +223,9 @@ a:hover {
 }
 
 .eyebrow {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   margin-block-end: var(--s-3);
   font-family: var(--ff-sans);
   font-size: var(--fs-eyebrow);
@@ -228,6 +233,15 @@ a:hover {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--c-brass);
+}
+
+/* Short brass rule before every eyebrow: guides the eye to the section start. */
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 1.75rem;
+  height: 2px;
+  background: var(--c-brass-light);
 }
 
 .on-navy .eyebrow {

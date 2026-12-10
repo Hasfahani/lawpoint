@@ -77,6 +77,10 @@ export interface Dict {
     noTracking: string;
     registerLink: string;
     backToTop: string;
+    /** Presentation mode: neutral text where opening hours are not yet known. */
+    byAppointment: string;
+    /** Presentation mode: neutral text for missing Impressum values. */
+    toBeAdded: string;
   };
 
   nav: { about: string; contact: string };
@@ -94,17 +98,34 @@ export interface Dict {
 
   home: {
     hero: {
+      /** Practice-area line above the H1 (part of the H1 for search engines). */
       eyebrow: string;
+      /** Outcome-focused headline, no soft hyphens: must not break inside a word. */
       h1: string;
       lead: string;
-      credentials: string[];
+      /** Short caption next to / under the portrait. */
+      caption: { name: string; line: string };
+      reassurance: {
+        confidential: string;
+        response: string;
+        responseTbc: string;
+        languages: string;
+        languagesTbc: string;
+      };
       portraitAlt: string;
+    };
+    deadline: {
+      title: string;
+      text: string;
+      call: string;
+      more: string;
     };
     situations: {
       eyebrow: string;
       title: string;
       intro: string;
-      items: Array<{ title: string; text: string; practice: PracticeKey; anchor: string; icon: IconName }>;
+      /** The first item with `featured` is shown larger (deadline case). */
+      items: Array<{ title: string; text: string; note?: string; featured?: boolean; practice: PracticeKey; anchor: string; icon: IconName }>;
     };
     credentials: {
       eyebrow: string;
@@ -137,9 +158,6 @@ export interface Dict {
       title: string;
       /** HTML */
       paragraphs: string[];
-      languagesLabel: string;
-      languages: string;
-      languagesTbc: string;
       link: string;
       portraitAlt: string;
     };

@@ -54,7 +54,7 @@ const a = firm.address.value;
               </span>
             ))
           ) : (
-            <Tbc note={d.ui.hoursMissing} />
+            <Tbc note={d.ui.hoursMissing} fallback={d.ui.byAppointment} />
           )
         }
       </div>

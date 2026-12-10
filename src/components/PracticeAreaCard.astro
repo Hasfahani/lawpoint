@@ -1,5 +1,8 @@
 ---
-/** Situation tile: the whole card is clickable through one link in the heading. */
+/**
+ * Situation tile: the whole card is clickable through one link in the heading.
+ * `featured`: navy, larger – used for the deadline case (visual priority).
+ */
 import type { IconName } from '../data/practice-areas';
 import Icon from './Icon.astro';
 
@@ -8,15 +11,18 @@ interface Props {
   text: string;
   href: string;
   icon: IconName;
+  note?: string;
+  featured?: boolean;
 }
 
-const { title, text, href, icon } = Astro.props;
+const { title, text, href, icon, note, featured = false } = Astro.props;
 ---
 
-<article class="card">
+<article class:list={['card', { 'card--featured': featured }]}>
   <span class="card__icon"><Icon name={icon} size={28} /></span>
   <h3 class="card__title"><a href={href}>{title}</a></h3>
   <p class="card__text">{text}</p>
+  {note && <p class="card__note">{note}</p>}
   <span class="card__arrow" aria-hidden="true"><Icon name="arrow" size={22} /></span>
 </article>
 
@@ -84,6 +90,42 @@ const { title, text, href, icon } = Astro.props;
     transform: translateX(4px);
   }
 
+  /* Featured (deadline) card */
+  .card--featured {
+    gap: var(--s-4);
+    padding: var(--s-6) var(--s-5) var(--s-6);
+    background: var(--c-navy);
+    border-color: var(--c-navy);
+    border-block-start: 4px solid var(--c-brass-light);
+  }
+  .card--featured:hover {
+    border-color: var(--c-brass-light);
+  }
+  .card--featured:focus-within {
+    outline-color: var(--c-navy);
+  }
+  .card--featured .card__icon {
+    color: var(--c-brass-light);
+  }
+  .card--featured .card__title {
+    font-size: clamp(1.45rem, 1.3rem + 0.6vw, 1.75rem);
+  }
+  .card--featured .card__title a {
+    color: var(--c-on-navy);
+  }
+  .card--featured .card__text {
+    color: var(--c-on-navy-muted);
+    font-size: var(--fs-body);
+  }
+  .card__note {
+    padding-inline-start: var(--s-4);
+    border-inline-start: 3px solid var(--c-brass-light);
+    color: var(--c-on-navy);
+    font-size: 1.0625rem;
+  }
+  .card--featured .card__arrow {
+    color: var(--c-brass-light);
+  }
   :global([dir='rtl']) .card__arrow {
     transform: scaleX(-1);
   }

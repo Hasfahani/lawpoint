@@ -47,6 +47,8 @@ export const de: Dict = {
     noTracking: 'Diese Website verwendet keine Cookies und kein Tracking.',
     registerLink: 'Firmenbuchauszug (Ediktsdatei)',
     backToTop: 'Nach oben',
+    byAppointment: 'Termine nach Vereinbarung',
+    toBeAdded: 'wird ergänzt',
   },
 
   nav: {
@@ -96,15 +98,29 @@ export const de: Dict = {
 
   home: {
     hero: {
-      eyebrow: 'Dr. Metin Akyürek · Rechtsanwalt',
-      h1: 'Fremden- und Staats\u00adbürger\u00adschafts\u00adrecht in Wien',
+      // \u00a0: the line never ends on the hyphen of „Fremden-“
+      eyebrow: 'Fremden-\u00a0und Staatsbürgerschaftsrecht in Wien',
+      h1: 'Klarheit für Ihren Aufenthalt in Österreich',
       lead: 'Ich begleite Sie bei Aufenthaltstiteln, Familienzusammenführung und Einbürgerung – von der ersten Einschätzung bis zur Vertretung vor der MA 35, dem BFA und den Verwaltungsgerichten.',
-      credentials: [
-        'Rechtsanwalt seit 2013',
-        'Früher Schriftführer am Verfassungsgerichtshof',
-        'Lehrtätigkeit an der Universität Salzburg',
-      ],
+      caption: {
+        name: 'Dr. Metin Akyürek',
+        line: 'Rechtsanwalt seit 2013, zuvor am Verfassungsgerichtshof',
+      },
+      reassurance: {
+        confidential: 'Vertraulich – anwaltliche Verschwiegenheit',
+        response: 'Rückmeldung so bald wie möglich',
+        responseTbc: 'Antwortzeit, z. B. „innerhalb eines Werktags“',
+        languages: 'Beratung auf Deutsch und Englisch',
+        languagesTbc: 'weitere Sprachen',
+      },
       portraitAlt: 'Dr. Metin Akyürek, Rechtsanwalt, im dunkelblauen Sakko vor hellem Hintergrund',
+    },
+
+    deadline: {
+      title: 'Frist läuft?',
+      text: 'Für eine Beschwerde gegen einen Bescheid bleiben meist vier Wochen ab Zustellung, vor dem BFA teils weniger. Rufen Sie mich gerne an – gemeinsam klären wir, welche Frist für Sie gilt.',
+      call: 'Anrufen',
+      more: 'Mehr zu Bescheid und Beschwerde',
     },
 
     situations: {
@@ -112,6 +128,15 @@ export const de: Dict = {
       title: 'Wobei ich Sie unterstütze',
       intro: 'Wählen Sie die Situation, die Ihrer am nächsten kommt.',
       items: [
+        {
+          title: 'Bescheid erhalten\u00a0– was jetzt?',
+          text: 'Gegen einen negativen Bescheid ist Beschwerde an das Verwaltungsgericht möglich. Die Frist beträgt meist vier Wochen ab Zustellung.',
+          note: 'Bewahren Sie den Bescheid samt Kuvert auf – das Zustelldatum bestimmt die Frist.',
+          featured: true,
+          practice: 'fremdenrecht',
+          anchor: 'beschwerde',
+          icon: 'letter',
+        },
         {
           title: 'Aufenthaltstitel beantragen oder verlängern',
           text: 'Erstantrag, Verlängerung oder Zweckänderung – vollständig vorbereitet und rechtzeitig eingebracht.',
@@ -139,13 +164,6 @@ export const de: Dict = {
           practice: 'staatsbuergerschaft',
           anchor: 'saeumnis',
           icon: 'citizenship',
-        },
-        {
-          title: 'Bescheid erhalten – was jetzt?',
-          text: 'Gegen einen negativen Bescheid ist Beschwerde möglich. Die Frist beträgt meist nur vier Wochen.',
-          practice: 'fremdenrecht',
-          anchor: 'beschwerde',
-          icon: 'letter',
         },
       ],
     },
@@ -235,12 +253,8 @@ export const de: Dict = {
       eyebrow: 'Über mich',
       title: 'Dr. Metin Akyürek',
       paragraphs: [
-        'Ich bin seit 2013 selbständiger Rechtsanwalt. Davor war ich Universitätsassistent an der Universität Salzburg und Schriftführer am Verfassungsgerichtshof.',
-        'Diese Jahre prägen meine Arbeit bis heute: Ich denke Verfahren vom Gesetz und von der Verfassung her – und erkläre sie so, dass Sie jede Entscheidung mittragen können.',
+        'Universität und Verfassungsgerichtshof prägen meine Arbeit bis heute: Ich denke Verfahren vom Gesetz und von der Verfassung her – und erkläre sie so, dass Sie jede Entscheidung mittragen können.',
       ],
-      languagesLabel: 'Beratung auf',
-      languages: 'Deutsch und Englisch',
-      languagesTbc: 'weitere Sprachen',
       link: 'Mehr über meinen Werdegang',
       portraitAlt: 'Porträt von Dr. Metin Akyürek',
     },

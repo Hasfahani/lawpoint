@@ -88,7 +88,8 @@ on every push to `main` and publishes it to `https://<owner>.github.io/<repo>/`
 - The workflow sets `BASE_PATH` (the `/<repo>` sub-path) and `SITE_URL` from the Pages settings;
   all links, images and fonts are prefixed accordingly. Without `BASE_PATH` (Cloudflare, local
   builds) nothing changes.
-- Demo mode is forced on: `noindex` on every page, no indexing of the preview.
+- Demo mode is forced on (`noindex` on every page) and the preview is built in
+  [presentation mode](#presentation-mode-pitch-version): no banner, no badges.
 - Limits of this preview: GitHub Pages serves static files only, so the contact form shows its
   "not active – please call or email" message, and `_headers` (CSP etc.) is not applied.
 - To test the sub-path build locally: `BASE_PATH=lawpoint npm run build` (in Git Bash write the
@@ -154,6 +155,20 @@ Demo mode controls `noindex`, `robots.txt`, the demo banner and the `[ZU BESTÄT
 
 Local test of the production variant:
 `DEMO_MODE=false npx astro build --outDir dist-prod` (the folder is git-ignored).
+
+## Presentation mode (pitch version)
+
+`PRESENTATION_MODE=true npm run build` builds a clean version for showing to the client:
+
+- no demo banner and no `[ZU BESTÄTIGEN]` badges;
+- where a value is missing, a neutral text appears instead (`Termine nach Vereinbarung` for opening
+  hours, `wird ergänzt` for UID, insurance and photo credit) – never an invented fact;
+- `noindex` and `Disallow: /` stay on, because they depend on `DEMO_MODE` only.
+
+Because the badges are hidden, the pitch version shows unconfirmed data without a marker.
+`npm run open-items` regenerates `research/open-items.md` from `src/data/firm.ts` and the language
+files: the list of everything still to confirm, and what the presentation version shows instead.
+The GitHub Pages preview is built in presentation mode.
 
 ## Contact form
 

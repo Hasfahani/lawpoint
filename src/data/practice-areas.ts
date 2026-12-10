@@ -13,4 +13,4 @@ export const practiceAreas = [
 ] as const;
 
 export type PracticeKey = (typeof practiceAreas)[number]['key'];
-export type IconName = 'permit' | 'family' | 'work' | 'citizenship' | 'letter' | 'phone' | 'mail' | 'pin' | 'clock' | 'transit' | 'arrow' | 'check' | 'doc';
+export type IconName = 'permit' | 'family' | 'work' | 'citizenship' | 'letter' | 'phone' | 'mail' | 'pin' | 'clock' | 'transit' | 'arrow' | 'check' | 'doc' | 'lock' | 'speech';

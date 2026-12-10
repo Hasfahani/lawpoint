@@ -1,6 +1,8 @@
 # Open items and placeholders
 
-Status: 10.12.2026. Everything below needs an answer from Dr. Akyürek before the site goes live.
+Status: 11.12.2026. Everything below needs an answer from Dr. Akyürek before the site goes live.
+
+A generated, always-current list of the open data items is in `research/open-items.md` (`npm run open-items`). This file adds the context and the file locations.
 
 **How the markers work**
 - `[ZU BESTÄTIGEN: …]` is a small dashed badge, rendered by `src/components/Tbc.astro`. It appears **only while `DEMO_MODE = true`** (`src/config.ts`). With demo mode off, the badges disappear, so every item must be resolved first, or the page shows an empty field (UID, insurance) or an unconfirmed value.
@@ -30,12 +32,13 @@ Status: 10.12.2026. Everything below needs an answer from Dr. Akyürek before th
 
 | # | Item | Where | To do |
 |---|---|---|---|
-| 15 | Languages besides German and English (Turkish, Italian) | Home "Über mich" (`home.about.languagesTbc`, de.ts line 243), About page (`about.languagesTbc`, line 545), form language list (line 583), schema `knowsLanguage` (firm.ts line 109) | Confirm which languages he advises in. If Turkish is confirmed, add it to all four places; this is also the strongest case for a Turkish site version (`notes.md` § 7) |
-| 16 | Current teaching (Universität Salzburg, Donau-Universität Krems) | About CV (de.ts line 508); hero credential "Lehrtätigkeit an der Universität Salzburg" (line 105) | Confirm. If teaching has ended, change the hero line to "Früher Lehrtätigkeit …" |
+| 15 | Languages besides German and English (Turkish, Italian) | Home hero reassurance line (`home.hero.reassurance.languagesTbc`), About page (`about.languagesTbc`, line 545), form language list (line 583), schema `knowsLanguage` (firm.ts line 109) | Confirm which languages he advises in. If Turkish is confirmed, add it to all four places; this is also the strongest case for a Turkish site version (`notes.md` § 7) |
+| 16 | Current teaching (Universität Salzburg, Donau-Universität Krems) | About CV (`about.cv`) | Confirm the current state |
 | 17 | Fee models and cost of the first meeting | Home "Kosten" (de.ts line 231) | Confirm which models are offered and whether the first meeting is charged; replace the badge with one factual sentence |
 | 18 | Areas of practice | About "Schwerpunkte" | Confirm the list. A directory also lists Baurecht; it is not on the site. Asylum law is mentioned only via BFA procedures |
 | 19 | Personal background (parents came from Ankara in 1972, Matura 1994) | not used | Use only with his express consent. It would strengthen the About page. Never publish his date of birth |
 | 20 | Legal statements | see `proofreading.md` § 3 (23 items) | Review and sign off |
+| 21a | Reply time to an enquiry | Home hero reassurance line (`firm.responseTime`, `home.hero.reassurance.responseTbc`) | The hero says "Rückmeldung so bald wie möglich". Name a concrete time (e.g. "innerhalb eines Werktags") only if the office can keep it |
 | 21 | Contact form delivery | Built: `functions/api/contact.ts` e-mails enquiries via Resend (README, "Contact form") | The firm creates the Resend account, verifies the domain, signs the data processing agreement and sets `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` in Cloudflare. Confirm Resend as processor and the transfer basis to the USA in privacy policy § 5 (shown as `[ZU BESTÄTIGEN]`). If another mail service is preferred, swap the API call and the processor name |
 
 ## 3. Images

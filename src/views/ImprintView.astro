@@ -44,7 +44,7 @@ const country = locale === 'de' ? firm.address.value.country : firm.address.valu
       <div><dt>{r.seat}</dt><dd>{locale === 'de' ? firm.seat.value : 'Vienna'}</dd></div>
       <div><dt>{r.register}</dt><dd>{firm.registerNumber.value}</dd></div>
       <div><dt>{r.registerCourt}</dt><dd>{locale === 'de' ? firm.registerCourt.value : 'Commercial Court of Vienna (Handelsgericht Wien)'}</dd></div>
-      <div><dt>{r.vatId}</dt><dd>{firm.vatId.value ?? ''}<Tbc note={r.vatId} /></dd></div>
+      <div><dt>{r.vatId}</dt><dd>{firm.vatId.value ?? ''}<Tbc note={r.vatId} fallback={d.ui.toBeAdded} /></dd></div>
       <div>
         <dt>{r.contact}</dt>
         <dd>
@@ -65,7 +65,7 @@ const country = locale === 'de' ? firm.address.value.country : firm.address.valu
         </dd>
       </div>
       <div><dt>{r.rules}</dt><dd set:html={r.rulesValue} /></div>
-      <div><dt>{r.insurance}</dt><dd>{firm.insurance.value ?? ''}<Tbc note={r.insurance} /></dd></div>
+      <div><dt>{r.insurance}</dt><dd>{firm.insurance.value ?? ''}<Tbc note={r.insurance} fallback={d.ui.toBeAdded} /></dd></div>
       <div><dt>{r.direction}</dt><dd>{r.directionValue}</dd></div>
     </dl>
 
@@ -75,7 +75,7 @@ const country = locale === 'de' ? firm.address.value.country : firm.address.valu
       <h2>{i.linksTitle}</h2>
       <p>{i.links}</p>
       <h2>{i.creditsTitle}</h2>
-      <p>{i.creditsPortrait}: {firm.portraitCredit.value ?? ''}<Tbc note={locale === 'de' ? 'Bildrechte' : 'image rights'} /></p>
+      <p>{i.creditsPortrait}: {firm.portraitCredit.value ?? ''}<Tbc note={locale === 'de' ? 'Bildrechte' : 'image rights'} fallback={d.ui.toBeAdded} /></p>
       <p>{i.creditsFonts}</p>
       <p>{i.creditsStock}</p>
     </div>

@@ -46,6 +46,8 @@ export const en: Dict = {
     copyright: 'Akyürek Rechtsanwalts GmbH',
     noTracking: 'This website uses no cookies and no tracking.',
     registerLink: 'Company register entry',
+    byAppointment: 'Appointments by arrangement',
+    toBeAdded: 'to be added',
     backToTop: 'Back to top',
   },
 
@@ -96,15 +98,28 @@ export const en: Dict = {
 
   home: {
     hero: {
-      eyebrow: 'Dr. Metin Akyürek · Lawyer',
-      h1: 'Immigration and Citizenship Law in Vienna',
+      eyebrow: 'Immigration and citizenship law in Vienna',
+      h1: 'Clarity on your residence in Austria',
       lead: 'I support you with residence permits, family reunification and naturalisation – from the first assessment to representation before Vienna’s immigration authority (MA 35), the Federal Office for Immigration and Asylum (BFA) and the administrative courts.',
-      credentials: [
-        'Lawyer since 2013',
-        'Former clerk at the Constitutional Court',
-        'Teaching at the University of Salzburg',
-      ],
+      caption: {
+        name: 'Dr. Metin Akyürek',
+        line: 'Lawyer since 2013, formerly at the Constitutional Court',
+      },
+      reassurance: {
+        confidential: 'Confidential – bound by professional secrecy',
+        response: 'Reply as soon as possible',
+        responseTbc: 'reply time, e.g. “within one working day”',
+        languages: 'Advice in German and English',
+        languagesTbc: 'further languages',
+      },
       portraitAlt: 'Dr. Metin Akyürek, lawyer, in a navy jacket against a light background',
+    },
+
+    deadline: {
+      title: 'Deadline running?',
+      text: 'An appeal against a decision usually has to be filed within four weeks of service, before the BFA sometimes less. Feel free to call me – together we will clarify which deadline applies to you.',
+      call: 'Call',
+      more: 'More on decisions and appeals',
     },
 
     situations: {
@@ -112,6 +127,15 @@ export const en: Dict = {
       title: 'How I can help',
       intro: 'Choose the situation closest to yours.',
       items: [
+        {
+          title: 'You received a decision\u00a0– what now?',
+          text: 'You can appeal against a negative decision to the administrative court. The deadline is usually four weeks from service.',
+          note: 'Keep the decision together with its envelope – the date of service determines the deadline.',
+          featured: true,
+          practice: 'fremdenrecht',
+          anchor: 'beschwerde',
+          icon: 'letter',
+        },
         {
           title: 'Applying for or renewing a residence permit',
           text: 'First application, renewal or change of purpose – fully prepared and filed on time.',
@@ -139,13 +163,6 @@ export const en: Dict = {
           practice: 'staatsbuergerschaft',
           anchor: 'saeumnis',
           icon: 'citizenship',
-        },
-        {
-          title: 'You received a decision – what now?',
-          text: 'You can appeal against a negative decision. The deadline is usually only four weeks.',
-          practice: 'fremdenrecht',
-          anchor: 'beschwerde',
-          icon: 'letter',
         },
       ],
     },
@@ -235,12 +252,8 @@ export const en: Dict = {
       eyebrow: 'About',
       title: 'Dr. Metin Akyürek',
       paragraphs: [
-        'I have been an independent lawyer since 2013. Before that, I was a university assistant at the University of Salzburg and a clerk at Austria’s Constitutional Court.',
-        'Those years still shape my work: I approach every procedure from the law and the constitution – and explain it so that you can stand behind every decision.',
+        'University and the Constitutional Court still shape my work: I approach every procedure from the law and the constitution – and explain it so that you can stand behind every decision.',
       ],
-      languagesLabel: 'Advice in',
-      languages: 'German and English',
-      languagesTbc: 'further languages',
       link: 'More about my background',
       portraitAlt: 'Portrait of Dr. Metin Akyürek',
     },

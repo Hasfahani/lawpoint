@@ -1,16 +1,22 @@
 ---
 /**
- * Demo marker for unconfirmed information. Rendered only while DEMO_MODE is on
- * and only if `show` is true (e.g. show={!firm.phone.confirmed}).
+ * Marker for unconfirmed information (only if `show` is true, e.g. show={!firm.phone.confirmed}).
+ *   DEMO_MODE:          "[ZU BESTÄTIGEN: note]" badge
+ *   PRESENTATION_MODE:  no badge; `fallback` (a neutral text) is shown instead, if given
+ *   production:         nothing
  */
-import { DEMO_MODE } from '../config';
+import { DEMO_MODE, PRESENTATION_MODE } from '../config';
 
 interface Props {
   note?: string;
   show?: boolean;
+  /** Neutral text shown in presentation mode where the value itself is missing. */
+  fallback?: string;
 }
 
-const { note, show = true } = Astro.props;
+const { note, show = true, fallback } = Astro.props;
 ---
 
-{DEMO_MODE && show && <span class="tbc">[ZU BESTÄTIGEN{note ? `: ${note}` : ''}]</span>}
+{
+  DEMO_MODE && show && (PRESENTATION_MODE ? fallback : <span class="tbc">[ZU BESTÄTIGEN{note ? `: ${note}` : ''}]</span>)
+}

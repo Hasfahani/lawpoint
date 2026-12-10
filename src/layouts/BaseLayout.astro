@@ -4,7 +4,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import MobileCallBar from '../components/MobileCallBar.astro';
 import Seo from '../components/Seo.astro';
-import { DEMO_MODE, withBase } from '../config';
+import { DEMO_MODE, PRESENTATION_MODE, withBase } from '../config';
 import { locales, t, type Locale } from '../i18n';
 import { absoluteUrl, alternatesFor, pathFor, type PageKey } from '../i18n/routes';
 import { ogImage } from '../lib/images';
@@ -74,7 +74,7 @@ const preloadFonts = [fontData['--font-serif']?.[0]?.src[0]?.url, fontData['--fo
   <body>
     <a class="skip-link" href="#inhalt">{d.ui.skipLink}</a>
     {
-      DEMO_MODE && (
+      DEMO_MODE && !PRESENTATION_MODE && (
         <div class="demo-banner" role="note">
           <p class="container">{d.ui.demoBanner}</p>
         </div>

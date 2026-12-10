@@ -1,7 +1,7 @@
 ---
 import PageHeader from '../components/PageHeader.astro';
 import Tbc from '../components/Tbc.astro';
-import { BASE_PATH, DEMO_MODE } from '../config';
+import { BASE_PATH, DEMO_MODE, PRESENTATION_MODE } from '../config';
 import { t, type Locale } from '../i18n';
 import { pathFor } from '../i18n/routes';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -41,7 +41,7 @@ const schema = buildSchema({
             {s.paragraphs.map((para) => (
               <p set:html={para.replaceAll('href="/', `href="${BASE_PATH}/`)} />
             ))}
-            {DEMO_MODE && s.tbc && <p><Tbc note={s.tbc} /></p>}
+            {DEMO_MODE && !PRESENTATION_MODE && s.tbc && <p><Tbc note={s.tbc} /></p>}
           </section>
         ))
       }

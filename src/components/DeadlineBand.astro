@@ -1,0 +1,99 @@
+---
+/**
+ * Slim band right below the home hero, for people who have just received a Bescheid:
+ * states the usual appeal deadline calmly and offers a direct call. No countdowns,
+ * no alarm colours (RL-BA § 47: no pressure on people in a difficult situation).
+ */
+import { firm } from '../data/firm';
+import { t, type Locale } from '../i18n';
+import { pathFor } from '../i18n/routes';
+import CtaButton from './CtaButton.astro';
+import Icon from './Icon.astro';
+import Tbc from './Tbc.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const b = d.home.deadline;
+---
+
+<aside class="deadline" aria-labelledby="frist-titel">
+  <div class="container deadline__inner">
+    <span class="deadline__icon"><Icon name="clock" size={26} /></span>
+    <div class="deadline__text">
+      <h2 id="frist-titel" class="deadline__title">{b.title}</h2>
+      <p>
+        {b.text}{' '}
+        <a href={pathFor(locale, 'practice/fremdenrecht', 'beschwerde')}>{b.more}</a>
+      </p>
+    </div>
+    <div class="deadline__cta">
+      <CtaButton href={firm.phone.value.href} variant="secondary" icon="phone">
+        <span><span class="visually-hidden">{b.call}: </span>{firm.phone.value.display}</span>
+      </CtaButton>
+      <Tbc show={!firm.phone.confirmed} />
+    </div>
+  </div>
+</aside>
+
+<style>
+  .deadline {
+    background: var(--c-brass-tint);
+    border-block: 1px solid var(--c-brass-line);
+  }
+
+  .deadline__inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--s-3) var(--s-4);
+    align-items: start;
+    padding-block: var(--s-5);
+  }
+
+  .deadline__icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--c-white);
+    color: var(--c-brass);
+    box-shadow: inset 0 0 0 1px var(--c-brass-line);
+  }
+
+  .deadline__title {
+    font-size: 1.35rem;
+    line-height: 1.3;
+    color: var(--c-navy);
+  }
+
+  .deadline__text p {
+    margin-block-start: var(--s-1);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .deadline__text a {
+    font-weight: 600;
+  }
+
+  .deadline__cta {
+    grid-column: 2;
+  }
+
+  @media (min-width: 64rem) {
+    .deadline__inner {
+      grid-template-columns: auto minmax(0, 46rem) auto;
+      justify-content: start;
+      align-items: center;
+      gap: var(--s-6);
+    }
+
+    .deadline__cta {
+      grid-column: auto;
+    }
+  }
+</style>

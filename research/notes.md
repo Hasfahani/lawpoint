@@ -367,7 +367,9 @@ The site should look like a careful, academic lawyer: calm, precise, Viennese an
 | `--c-line` | `#D6CFC2` | decorative dividers only (not used for meaning) | 1.5 : 1 (decorative) |
 | (form field borders) | `--c-muted` | borders of form fields (non-text contrast ≥ 3 : 1) | 7.4 : 1 |
 | `--c-brass` | `#7A5820` | accent: thin rules, small labels, step numbers. < 5 % of the area | 6.1 : 1 on paper, 5.4 : 1 on stone |
-| `--c-brass-light` | `#C9A45C` | focus ring and accent on navy | 6.1 : 1 on navy |
+| `--c-brass-light` | `#C9A45C` | focus ring and accent on navy; decorative rules (eyebrow rule, card and column rules, panel edges) | 6.0 : 1 on navy |
+| `--c-brass-tint` | `#F8F1E3` | background of the deadline band only | ink 14.0 : 1, navy-2 links 7.9 : 1 |
+| `--c-brass-line` | `#E3D3B0` | hairlines of the deadline band (decorative) | – |
 | `--c-error` | `#A1262B` | form errors | 7.0 : 1 |
 | `--c-ok` | `#2E6B3F` | form confirmation | 6.0 : 1 |
 
@@ -418,12 +420,13 @@ No animations apart from short colour transitions on hover/focus (150 ms) and th
 | # | Section | Background |
 |---|---|---|
 | 0 | Header: wordmark "Dr. Metin Akyürek · Rechtsanwalt in Wien", 4 menu items (Fremden- und Aufenthaltsrecht, Staatsbürgerschaft, Über mich, Kontakt), DE/EN switcher, phone. Sticky, slim | paper |
-| 1 | Hero: eyebrow, H1, one sentence, primary CTA "Termin vereinbaren" plus phone, credentials line; portrait on the right (desktop) or below the CTA (mobile) | paper |
-| 2 | "Wobei ich Sie unterstütze": 5 situation tiles in the client's words, linking to anchors on the practice pages | stone |
-| 3 | Credentials band: VfGH, doctorate in Salzburg, publication (link), teaching | navy (light text) |
+| 1 | Hero: H1 = practice-area line (keywords, eyebrow style) + outcome headline ("Klarheit für Ihren Aufenthalt in Österreich", no soft hyphens); portrait with a one-line caption (name, "Rechtsanwalt seit 2013, zuvor am Verfassungsgerichtshof") – right on desktop, small and directly under the H1 on phones; one sentence; primary CTA "Termin vereinbaren" plus phone; reassurance row (confidential · reply · languages) | paper |
+| 1b | Deadline band "Frist läuft?": usual appeal deadline in one sentence, direct call, link to the appeal section | brass tint |
+| 2 | "Wobei ich Sie unterstütze": 1 featured deadline tile (navy, larger) + 4 situation tiles (stone), linking to anchors on the practice pages | paper |
+| 3 | Credentials band – the only full version on the homepage: VfGH, doctorate in Salzburg, publication (link), lawyer since 2013 | navy (light text) |
 | 4 | Process in 4 steps plus "Was Sie mitbringen" (what to bring) | paper |
 | 5 | Costs explained (how fees work, no invented prices) | stone |
-| 6 | About (short): second crop of the portrait, short bio, languages, link | paper |
+| 6 | About (short): second crop of the portrait, one paragraph on his approach, link (no repeated CV, no repeated languages) | paper |
 | 7 | FAQ (native `<details>`) with FAQPage schema | stone |
 | 8 | Location and contact: address, opening hours, two-click map, CTA, "Keine Cookies, kein Tracking" note | paper |
 | 9 | Footer: legal company name, Impressum, Datenschutz, register link, RAK Wien | navy |
@@ -434,7 +437,9 @@ Mobile: a slim bar at the bottom with "Anrufen" (call) and "Termin" (CSS only, n
 
 ### Components
 - **Buttons:** primary = navy background, white text, 600, min. height 48 px; secondary = navy outline 2 px; text links underlined (`text-underline-offset: .2em`), never colour alone.
-- **Situation tiles:** white card, 1 px `--c-line`, icon in brass, title (serif) and one line of text; the whole tile is one link (a single `<a>` containing the heading).
+- **Situation tiles:** stone tile on paper (no border, no shadow; brass-light border on hover), icon in brass, title (serif) and one line of text; the whole tile is one link (a single `<a>` containing the heading). The deadline tile is `featured`: navy, brass-light top rule, larger title, plus one practical note. Grid: desktop 3 columns with the featured tile spanning two rows on the left; tablet featured tile full width over 2 × 2; phone one column, featured first.
+- **Eyebrow:** small caps-style label with a short brass-light rule in front (on phones, inside the hero H1, the rule sits above the line).
+- **Deadline band:** brass-tint strip, clock icon in a white circle, serif title, one sentence, secondary phone button. Calm wording only – no red, no countdown.
 - **Credentials band:** 4 items, brass rule above each, short label plus source link.
 - **Process steps:** numbered with large brass serif digits (`01`–`04`), `<ol>`.
 - **FAQ:** `<details>`/`<summary>`, plus/minus marker in CSS; answer dated ("Stand: …").
@@ -462,3 +467,17 @@ All within the approved direction; recorded here so the design system matches th
 - Mobile menu as a button with a tiny inline script instead of `<details>` (see Performance budget).
 - The home "Über mich" teaser uses a small square crop of the same portrait; there is no second photo (see `missing-images.md`).
 - Result: Lighthouse mobile 100 / 100 / 100 / 100 on all pages of the production variant (`lighthouse-demo.md`).
+
+### Homepage design and psychology pass (11.12.2026)
+Same colours, fonts and tokens; two new tint tokens for the deadline band only.
+
+| Change | Principle |
+|---|---|
+| Outcome headline ("Klarheit für …"), practice area moved into the H1's first line | People scan for their goal, not the category (benefit framing); the keyword line keeps the H1 relevant for search. "Klarheit" promises understanding, not a result (RL-BA § 47) |
+| Small portrait right under the H1 on phones | Faces build trust (Cyr et al. 2009) – now within the first screen on mobile, not after all the text |
+| Reassurance row under the CTAs: confidential, reply, languages | Reducing perceived risk at the moment of decision; own-language reassurance (CSA Research 2020). No time promise until confirmed |
+| "Frist läuft?" band right below the hero | Urgent visitors find the one thing they need first (task-based information scent); calm, factual – § 47 (3) Z 3 RL-BA |
+| Credentials in full only in the navy band; short caption in the hero; About block without the CV | Less repetition = lower cognitive load; one strong proof point instead of three weak ones |
+| Featured deadline tile, balanced 1 + 4 grid | Visual hierarchy / von Restorff effect: the most time-critical case stands out; balanced layout avoids the "missing tile" gap of 3 + 2 |
+| Brass rules before eyebrows, on columns and panel edges; fewer white boxes | Consistent wayfinding cue; rhythm instead of a repeating card pattern |
+

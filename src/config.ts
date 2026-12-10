@@ -15,6 +15,17 @@
  */
 export const DEMO_MODE: boolean = envFlag('DEMO_MODE') ?? true;
 
+/**
+ * PRESENTATION_MODE = true: a clean version for pitching to the client.
+ *   - the demo banner is hidden
+ *   - no "[ZU BESTÄTIGEN]" badges; where a value is missing, a neutral text is shown instead
+ *     (e.g. "Termine nach Vereinbarung"), never an invented fact
+ *   - noindex / "Disallow: /" stay on as long as DEMO_MODE is on
+ * Everything still to confirm is listed in research/open-items.md (`npm run open-items`).
+ * Set at build time: `PRESENTATION_MODE=true npm run build`.
+ */
+export const PRESENTATION_MODE: boolean = envFlag('PRESENTATION_MODE') ?? false;
+
 /** Optional override at build time, e.g. `DEMO_MODE=false npm run build` (or in Cloudflare Pages settings). */
 function envFlag(name: string): boolean | undefined {
   const v = typeof process !== 'undefined' ? process.env?.[name] : undefined;
