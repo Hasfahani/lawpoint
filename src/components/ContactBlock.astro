@@ -1,5 +1,6 @@
 ---
 /** Address, phone, email, office hours and public transport – from src/data/firm.ts. */
+import { DEMO_MODE } from '../config';
 import { firm } from '../data/firm';
 import { t, type Locale } from '../i18n';
 import Icon from './Icon.astro';
@@ -24,7 +25,7 @@ const a = firm.address.value;
         <span class="cblock__label">{d.ui.address}</span>
         <address>
           {a.street}<br />
-          {a.postalCode} {locale === 'de' ? a.locality : a.localityEn}, {locale === 'de' ? a.country : a.countryEn}
+          {a.postalCode} {locale === 'tr' ? 'Viyana' : locale === 'de' ? a.locality : a.localityEn}, {locale === 'tr' ? 'Avusturya' : locale === 'de' ? a.country : a.countryEn}
         </address>
       </div>
     </li>
@@ -32,14 +33,14 @@ const a = firm.address.value;
       <Icon name="phone" size={22} />
       <div>
         <span class="cblock__label">{d.ui.phone}</span>
-        <a href={firm.phone.value.href}>{firm.phone.value.display}</a><Tbc show={!firm.phone.confirmed} />
+        <a href={firm.phone.value.href}>{firm.phone.value.display}</a><Tbc locale={locale} show={!firm.phone.confirmed} />
       </div>
     </li>
     <li>
       <Icon name="mail" size={22} />
       <div>
         <span class="cblock__label">{d.ui.email}</span>
-        <a href={`mailto:${firm.email.value}`}>{firm.email.value}</a><Tbc show={!firm.email.confirmed} />
+        <a href={`mailto:${firm.email.value}`}>{firm.email.value}</a><Tbc locale={locale} show={!firm.email.confirmed} />
       </div>
     </li>
     <li>
@@ -54,7 +55,7 @@ const a = firm.address.value;
               </span>
             ))
           ) : (
-            <Tbc note={d.ui.hoursMissing} fallback={d.ui.byAppointment} />
+            DEMO_MODE ? <Tbc locale={locale} note={d.ui.hoursMissing} fallback={d.ui.byAppointment} /> : <span>{d.ui.byAppointment}</span>
           )
         }
       </div>
@@ -63,7 +64,7 @@ const a = firm.address.value;
       <Icon name="transit" size={22} />
       <div>
         <span class="cblock__label">{d.ui.transit}</span>
-        {firm.transit.value}<Tbc show={!firm.transit.confirmed} />
+        {firm.transit.value}<Tbc locale={locale} show={!firm.transit.confirmed} />
       </div>
     </li>
   </ul>

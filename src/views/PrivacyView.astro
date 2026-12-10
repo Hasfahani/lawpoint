@@ -34,6 +34,7 @@ const schema = buildSchema({
 
   <div class="container legal">
     <div class="prose">
+      {DEMO_MODE && <p>{p.previewHosting}</p>}
       {
         p.sections.map((s, i) => (
           <section id={s.id ?? `abschnitt-${i + 1}`} aria-labelledby={`${s.id ?? `abschnitt-${i + 1}`}-titel`}>
@@ -41,7 +42,7 @@ const schema = buildSchema({
             {s.paragraphs.map((para) => (
               <p set:html={para.replaceAll('href="/', `href="${BASE_PATH}/`)} />
             ))}
-            {DEMO_MODE && !PRESENTATION_MODE && s.tbc && <p><Tbc note={s.tbc} /></p>}
+            {DEMO_MODE && !PRESENTATION_MODE && s.tbc && <p><Tbc locale={locale} note={s.tbc} /></p>}
           </section>
         ))
       }

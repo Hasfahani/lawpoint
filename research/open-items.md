@@ -28,27 +28,26 @@ language files) and run `npm run open-items` again.
 | 13 | Opening hours | **missing** | nicht öffentlich verfügbar | contact block, schema | “Termine nach Vereinbarung” |
 | 14 | Nearest public transport | U4 Kettenbrückengasse | Lage laut Koordinaten | contact block | the draft value, unmarked |
 | 15 | Bar association membership | Rechtsanwaltskammer Wien | abgeleitet aus Sitz Wien (§ 21c RAO); Eintrag in der Anwaltsliste [ZU BESTÄTIGEN] | About, Impressum | the draft value, unmarked |
-| 16 | Typical reply time to an enquiry | **missing** | nicht öffentlich verfügbar | hero reassurance line | “Rückmeldung so bald wie möglich” (no specific time promised) |
+| 16 | Typical reply time to an enquiry | **missing** | nicht öffentlich verfügbar | contact page | No specific reply time stated. |
 | 17 | Professional liability insurance (§ 21a RAO) | **missing** | nicht öffentlich verfügbar | Impressum | “wird ergänzt” |
 | 18 | Portrait photo – photographer / rights | **missing** | Bildrechte nicht geklärt | Impressum (image credits) | “wird ergänzt” |
 
 ## 2. About Dr. Akyürek
 
 1. **Role in the firm:** “Geschäftsführer und Gesellschafter” – source: https://www.evi.gv.at/f/629896v (Firmenbuch, Stand 10.12.2026).
-2. **Consultation languages:** the site says German and English (hero, About page). Listed only in a lawyer directory, not confirmed: Türkisch, Italienisch. If confirmed, add them to the hero and About texts (and consider a Turkish version of the site).
-3. **CV – seit 2009:** “Lehrtätigkeit an der Universität Salzburg und der Donau-Universität Krems” – open point: aktueller Stand der Lehrtätigkeit.
+2. **Other consultation languages:** Italian and Spanish are listed on the professional profile. Confirm availability for legal advice before offering either in the enquiry form.
+3. **CV – ab 2009:** “Lehrtätigkeit an der Universität Salzburg und der Donau-Universität Krems” – open point: aktueller Stand der Lehrtätigkeit.
 
 ## 3. Statements in the texts
 
-1. **Reply time (hero):** the hero says “Rückmeldung so bald wie möglich”. Open: Antwortzeit, z. B. „innerhalb eines Werktags“. Only state a concrete time if the office can keep it.
-2. **Costs:** Honorarmodelle und Kosten des Erstgesprächs (homepage “Kosten”, FAQ “Was kostet eine Beratung?”).
-3. **Privacy policy – 5. Kontaktaufnahme:** Auftragsverarbeitungsvertrag und Grundlage der Übermittlung an Resend (USA).
-4. **Legal statements:** 23 statements (deadlines, § references, fee rules) to be checked by Dr. Akyürek – see `research/proofreading.md`.
+1. **Costs:** Honorarmodelle und Kosten des Erstgesprächs (homepage “Kosten”, FAQ “Was kostet eine Beratung?”).
+2. **Privacy policy – 5. Kontaktaufnahme:** Auftragsverarbeitungsvertrag und Grundlage der Übermittlung an Resend (USA).
+3. **Legal statements:** 23 statements (deadlines, § references, fee rules) to be checked by Dr. Akyürek – see `research/proofreading.md`.
 
 ## 4. Outside the data files
 
 1. **Domain:** akyuerek.at is registered but does not serve a website. Confirm the final domain (`SITE_URL`).
 2. **Portrait:** confirm the right to use the photo on the website and the photographer credit.
-3. **Further photos:** office, entrance, details – see `research/missing-images.md`.
+3. **Further photos:** office interiors and a working portrait – see `research/missing-images.md`.
 4. **Contact form:** mail service account (Resend), data processing agreement, recipient address – see README, “Contact form”.
 5. **Go-live:** steps for switching off demo mode – see `research/placeholders.md`, section 5.

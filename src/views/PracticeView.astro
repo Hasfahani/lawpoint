@@ -86,7 +86,7 @@ const schema = buildSchema({
           <p class="person__label">{d.ui.contactPerson}</p>
           <p class="person__name">{lawyer.name}</p>
           <a class="person__phone" href={firm.phone.value.href}>{firm.phone.value.display}</a>
-          <Tbc show={!firm.phone.confirmed} />
+          <Tbc locale={locale} show={!firm.phone.confirmed} />
         </div>
       </div>
     </aside>

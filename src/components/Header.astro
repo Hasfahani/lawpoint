@@ -21,19 +21,30 @@ const navItems: Array<{ key: PageKey; label: string }> = [
   { key: 'contact', label: d.nav.contact },
 ];
 
-const others = localeCodes.filter((l) => l !== locale);
+const [surname, ...companyForm] = firm.legalName.value.split(' ');
 ---
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" href={pathFor(locale, 'home')} aria-current={pageKey === 'home' ? 'page' : undefined}>
-      <span class="brand__name">{d.brand.name}</span>
-      <span class="brand__tagline">{d.brand.tagline}</span>
+    <a class="brand" aria-label={firm.legalName.value} href={pathFor(locale, 'home')} aria-current={pageKey === 'home' ? 'page' : undefined}>
+      <span class="brand__name">{surname}</span>
+      <span class="brand__tagline">{companyForm.join(' ')}</span>
     </a>
+
+    <nav class="language-nav" aria-label={d.ui.langSwitch}>
+      {localeCodes.map((code) => (
+        <a href={pathFor(code, pageKey ?? 'home')} data-language-link
+          hreflang={locales[code].hreflang} lang={locales[code].htmlLang}
+          aria-label={locales[code].label} title={locales[code].label}
+          aria-current={code === locale ? 'true' : undefined}>
+          {locales[code].short}
+        </a>
+      ))}
+    </nav>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="menu-toggle__bars" aria-hidden="true"></span>
-      {d.ui.menu}
+      <span class="visually-hidden">{d.ui.menu}</span>
     </button>
 
     <div class="site-nav" id="site-nav">
@@ -56,32 +67,26 @@ const others = localeCodes.filter((l) => l !== locale);
         <span><span class="visually-hidden">{d.ui.phone}: </span>{firm.phone.value.display}</span>
       </a>
 
-      {
-        pageKey && (
-          <ul class="lang" role="list" aria-label={d.ui.langSwitch}>
-            <li>
-              <span class="lang__current" aria-current="true">
-                <span aria-hidden="true">{locales[locale].short}</span>
-                <span class="visually-hidden">{d.ui.langSwitchCurrent}: {locales[locale].label}</span>
-              </span>
-            </li>
-            {others.map((l) => (
-              <li>
-                <a href={pathFor(l, pageKey)} hreflang={locales[l].hreflang} lang={locales[l].htmlLang}>
-                  <span aria-hidden="true">{locales[l].short}</span>
-                  <span class="visually-hidden">{locales[l].label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
     </div>
   </div>
 </header>
 
 <script is:inline>
   (function () {
+    function updateLanguageLinks() {
+      document.querySelectorAll('a[data-language-link]').forEach(function (link) {
+        link.hash = location.hash;
+      });
+    }
+    function syncLanguageLinks() {
+      updateLanguageLinks();
+      window.addEventListener('hashchange', updateLanguageLinks);
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', syncLanguageLinks);
+    } else {
+      syncLanguageLinks();
+    }
     var btn = document.querySelector('.menu-toggle');
     var nav = document.getElementById('site-nav');
     if (!btn || !nav) return;
@@ -114,7 +119,7 @@ const others = localeCodes.filter((l) => l !== locale);
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--s-3) var(--s-5);
+    gap: .25rem .4rem;
     min-height: var(--header-h);
     padding-block: var(--s-3);
   }
@@ -129,13 +134,13 @@ const others = localeCodes.filter((l) => l !== locale);
 
   .brand__name {
     font-family: var(--ff-serif);
-    font-size: 1.3rem;
+    font-size: clamp(1.45rem, 3vw, 1.85rem);
     font-weight: 600;
     letter-spacing: -0.005em;
   }
 
   .brand__tagline {
-    font-size: 0.875rem;
+    font-size: .82rem;
     color: var(--c-muted);
     letter-spacing: 0.02em;
   }
@@ -150,9 +155,7 @@ const others = localeCodes.filter((l) => l !== locale);
   }
 
   .site-nav__list a,
-  .header-phone,
-  .lang a,
-  .lang__current {
+  .header-phone {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -163,8 +166,7 @@ const others = localeCodes.filter((l) => l !== locale);
   }
 
   .site-nav__list a:hover,
-  .header-phone:hover,
-  .lang a:hover {
+  .header-phone:hover {
     color: var(--c-navy-2);
     text-decoration: underline;
     text-underline-offset: 0.25em;
@@ -184,31 +186,27 @@ const others = localeCodes.filter((l) => l !== locale);
     font-variant-numeric: tabular-nums;
   }
 
-  .lang {
+  .language-nav {
     display: flex;
-    gap: var(--s-1);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 0.95rem;
+    margin-inline-start: auto;
+    align-items: center;
   }
-
-  .lang a,
-  .lang__current {
-    justify-content: center;
-    min-width: 44px;
-    padding-inline: var(--s-2);
-    border-radius: var(--radius);
-    letter-spacing: 0.04em;
-  }
-
-  .lang__current {
+  .language-nav a {
+    display: grid;
+    place-items: center;
+    min-width: 2rem;
+    min-height: 44px;
     color: var(--c-muted);
-    font-weight: 400;
+    font-size: .85rem;
+    font-weight: 600;
+    text-decoration: none;
   }
-
-  .lang a {
-    border: 1px solid var(--c-line);
+  .language-nav a:hover, .language-nav a[aria-current] {
+    color: var(--c-navy);
+    text-decoration: underline;
+    text-decoration-color: var(--c-brass);
+    text-underline-offset: .35em;
+    text-decoration-thickness: 2px;
   }
 
   /* --- Mobile: collapsible menu (progressive enhancement) --- */
@@ -229,7 +227,9 @@ const others = localeCodes.filter((l) => l !== locale);
     align-items: center;
     gap: 0.6em;
     min-height: 44px;
-    padding: 0.5em 0.9em;
+    justify-content: center;
+    width: 44px;
+    padding: 0;
     border: 1px solid var(--c-navy);
     border-radius: var(--radius);
     background: transparent;
@@ -289,6 +289,8 @@ const others = localeCodes.filter((l) => l !== locale);
 
   /* --- Desktop --- */
   @media (min-width: 64rem) {
+    .language-nav { order: 2; margin-inline-start: 1rem; }
+    .site-nav { margin-inline-start: auto; }
     .site-header__inner {
       flex-wrap: nowrap;
     }

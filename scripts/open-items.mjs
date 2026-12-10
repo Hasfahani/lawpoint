@@ -30,7 +30,7 @@ const FIRM_FIELDS = {
   openingHours: ['Opening hours', 'contact block, schema'],
   transit: ['Nearest public transport', 'contact block'],
   chamber: ['Bar association membership', 'About, Impressum'],
-  responseTime: ['Typical reply time to an enquiry', 'hero reassurance line'],
+  responseTime: ['Typical reply time to an enquiry', 'contact page'],
   insurance: ['Professional liability insurance (§ 21a RAO)', 'Impressum'],
   portraitCredit: ['Portrait photo – photographer / rights', 'Impressum (image credits)'],
 };
@@ -41,7 +41,7 @@ const PRESENTATION_FALLBACK = {
   insurance: `“${de.ui.toBeAdded}”`,
   portraitCredit: `“${de.ui.toBeAdded}”`,
   openingHours: `“${de.ui.byAppointment}”`,
-  responseTime: `“${de.home.hero.reassurance.response}” (no specific time promised)`,
+  responseTime: `No specific reply time stated.`,
 };
 
 function show(value) {
@@ -91,13 +91,7 @@ lines.push('');
 lines.push('## 2. About Dr. Akyürek', '');
 let n = 0;
 if (!lawyer.role.confirmed) lines.push(`${++n}. **Role in the firm:** “${lawyer.role.value}” – source: ${lawyer.role.source}.`);
-if (!lawyer.languages.confirmed) {
-  lines.push(
-    `${++n}. **Consultation languages:** the site says German and English (hero, About page). ` +
-      `Listed only in a lawyer directory, not confirmed: ${lawyer.languagesToConfirm.join(', ')}. ` +
-      'If confirmed, add them to the hero and About texts (and consider a Turkish version of the site).',
-  );
-}
+lines.push(`${++n}. **Other consultation languages:** Italian and Spanish are listed on the professional profile. Confirm availability for legal advice before offering either in the enquiry form.`);
 for (const row of de.about.cv) {
   if (row.tbc) lines.push(`${++n}. **CV – ${row.when}:** “${row.what}” – open point: ${row.tbc}.`);
 }
@@ -106,10 +100,6 @@ lines.push('');
 // 3. Statements in the texts
 lines.push('## 3. Statements in the texts', '');
 n = 0;
-lines.push(
-  `${++n}. **Reply time (hero):** the hero says “${de.home.hero.reassurance.response}”. ` +
-    `Open: ${de.home.hero.reassurance.responseTbc}. Only state a concrete time if the office can keep it.`,
-);
 lines.push(`${++n}. **Costs:** ${de.home.costs.tbcNote} (homepage “Kosten”, FAQ “Was kostet eine Beratung?”).`);
 for (const s of de.privacy.sections) {
   if (s.tbc) lines.push(`${++n}. **Privacy policy – ${s.title}:** ${s.tbc}.`);
@@ -125,7 +115,7 @@ lines.push(
   '',
   '1. **Domain:** akyuerek.at is registered but does not serve a website. Confirm the final domain (`SITE_URL`).',
   '2. **Portrait:** confirm the right to use the photo on the website and the photographer credit.',
-  '3. **Further photos:** office, entrance, details – see `research/missing-images.md`.',
+  '3. **Further photos:** office interiors and a working portrait – see `research/missing-images.md`.',
   '4. **Contact form:** mail service account (Resend), data processing agreement, recipient address – see README, “Contact form”.',
   '5. **Go-live:** steps for switching off demo mode – see `research/placeholders.md`, section 5.',
   '',

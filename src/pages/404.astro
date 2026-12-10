@@ -1,11 +1,11 @@
 ---
-/** 404 page (served by Cloudflare Pages for unknown paths). Bilingual, never indexed. */
-import { t } from '../i18n';
+/** 404 page (served by Cloudflare Pages for unknown paths). Multilingual, never indexed. */
+import { t, localeCodes } from '../i18n';
 import { pathFor } from '../i18n/routes';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const de = t('de').pages.notFound;
-const en = t('en').pages.notFound;
+
 ---
 
 <BaseLayout locale="de" pageKey={null} title={de.title} description={de.description} noindex>
@@ -15,11 +15,14 @@ const en = t('en').pages.notFound;
     <p class="lead">{de.text}</p>
     <p><a class="btn btn--primary" href={pathFor('de', 'home')}>{de.back}</a></p>
 
-    <div lang="en" class="nf__en">
-      <h2>{en.h1}</h2>
-      <p>{en.text}</p>
-      <p><a href={pathFor('en', 'home')}>{en.back}</a></p>
-    </div>
+    {localeCodes.filter(code => code !== 'de').map(code => (
+      <div lang={code} class="nf__translation">
+        <h2>{t(code).pages.notFound.h1}</h2>
+        <p>{t(code).pages.notFound.text}</p>
+        <p><a href={pathFor(code, 'home')}>{t(code).pages.notFound.back}</a></p>
+      </div>
+    ))}
+
   </div>
 </BaseLayout>
 
@@ -32,17 +35,17 @@ const en = t('en').pages.notFound;
     margin-block-start: var(--s-5);
   }
 
-  .nf__en {
+  .nf__translation {
     margin-block-start: var(--s-8);
     padding-block-start: var(--s-6);
     border-block-start: 1px solid var(--c-line);
   }
 
-  .nf__en > * + * {
+  .nf__translation > * + * {
     margin-block-start: var(--s-3);
   }
 
-  .nf__en h2 {
+  .nf__translation h2 {
     font-size: 1.5rem;
   }
 </style>

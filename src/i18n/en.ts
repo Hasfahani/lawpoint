@@ -20,8 +20,8 @@ export const en: Dict = {
     langSwitch: 'Choose language',
     langSwitchCurrent: 'Current language',
     call: 'Call',
-    appointment: 'Book an appointment',
-    appointmentShort: 'Appointment',
+    appointment: 'Request a consultation',
+    appointmentShort: 'Enquire',
     writeEmail: 'Send an email',
     breadcrumb: 'Breadcrumb',
     home: 'Home',
@@ -31,8 +31,8 @@ export const en: Dict = {
     faqNote:
       'As of December 2026. These answers are general information and do not replace advice on your individual case.',
     demoBanner:
-      'Demo version: this website is a non-public draft. Details marked “ZU BESTÄTIGEN” (to be confirmed) are still being checked.',
-    tbc: 'ZU BESTÄTIGEN',
+      'Preview of the firm’s website. Details marked “TO CONFIRM” are under review.',
+    tbc: 'TO CONFIRM',
     phone: 'Phone',
     fax: 'Fax',
     email: 'Email',
@@ -58,7 +58,7 @@ export const en: Dict = {
 
   pages: {
     home: {
-      title: 'Immigration & Citizenship Lawyer Vienna | Dr. Akyürek',
+      title: 'Akyürek Rechtsanwalts GmbH | Residence and citizenship in Vienna',
       description:
         'Lawyer in Vienna: residence permits, Red-White-Red Card, family reunification and citizenship – advice and representation before authorities and courts.',
     },
@@ -68,9 +68,9 @@ export const en: Dict = {
         'Lawyer since 2013, formerly a clerk at Austria’s Constitutional Court and a university assistant in Salzburg. Focus: immigration and citizenship law.',
     },
     contact: {
-      title: 'Contact & Appointments – Lawyer in Vienna | Dr. Akyürek',
+      title: 'Initial consultation in Vienna | Akyürek Rechtsanwalts GmbH',
       description:
-        'Köstlergasse 1/23, 1060 Vienna. Book an appointment by phone, email or via the contact form. If a deadline is running, please call.',
+        'Köstlergasse 1/23, 1060 Vienna. Request a consultation by phone or email, or use the enquiry form. If a deadline is approaching, please call.',
     },
     imprint: {
       title: 'Legal Notice | Akyürek Rechtsanwalts GmbH',
@@ -92,32 +92,32 @@ export const en: Dict = {
   },
 
   brand: {
-    name: 'Dr. Metin Akyürek',
-    tagline: 'Lawyer in Vienna',
+    name: 'Akyürek Rechtsanwalts GmbH',
+    tagline: 'Residence and citizenship law · Vienna',
   },
 
   home: {
     hero: {
-      eyebrow: 'Immigration and citizenship law in Vienna',
-      h1: 'Clarity on your residence in Austria',
-      lead: 'I support you with residence permits, family reunification and naturalisation – from the first assessment to representation before Vienna’s immigration authority (MA 35), the Federal Office for Immigration and Asylum (BFA) and the administrative courts.',
+      eyebrow: 'Vienna · Mariahilf',
+      h1: 'Residence and citizenship in Vienna',
+      lead: 'I can help you apply, follow up with Vienna’s immigration authority (MA 35), or challenge a decision.',
       caption: {
         name: 'Dr. Metin Akyürek',
-        line: 'Lawyer since 2013, formerly at the Constitutional Court',
+        line: 'Austrian lawyer since 2013',
       },
-      reassurance: {
-        confidential: 'Confidential – bound by professional secrecy',
-        response: 'Reply as soon as possible',
-        responseTbc: 'reply time, e.g. “within one working day”',
-        languages: 'Advice in German and English',
-        languagesTbc: 'further languages',
-      },
+      routesLabel: 'Find help with your case',
+      routes: [
+        { label: 'Apply for or renew a residence permit', practice: 'fremdenrecht', anchor: 'aufenthaltstitel' },
+        { label: 'I’m waiting for MA 35', practice: 'fremdenrecht', anchor: 'wartezeit' },
+        { label: 'I’ve received a decision', practice: 'fremdenrecht', anchor: 'beschwerde' },
+      ],
+      feeLink: 'What will it cost?',
       portraitAlt: 'Dr. Metin Akyürek, lawyer, in a navy jacket against a light background',
     },
 
     deadline: {
-      title: 'Deadline running?',
-      text: 'An appeal against a decision usually has to be filed within four weeks of service, before the BFA sometimes less. Feel free to call me – together we will clarify which deadline applies to you.',
+      title: 'Have a deadline?',
+      text: 'Check the appeal instructions at the end of your decision. When you call, have the letter and its envelope or proof of delivery to hand.',
       call: 'Call',
       more: 'More on decisions and appeals',
     },
@@ -128,7 +128,7 @@ export const en: Dict = {
       intro: 'Choose the situation closest to yours.',
       items: [
         {
-          title: 'You received a decision\u00a0– what now?',
+          title: 'What if my application was refused?',
           text: 'You can appeal against a negative decision to the administrative court. The deadline is usually four weeks from service.',
           note: 'Keep the decision together with its envelope – the date of service determines the deadline.',
           featured: true,
@@ -138,7 +138,7 @@ export const en: Dict = {
         },
         {
           title: 'Applying for or renewing a residence permit',
-          text: 'First application, renewal or change of purpose – fully prepared and filed on time.',
+          text: 'I can check which permit fits your circumstances and which documents you need to apply.',
           practice: 'fremdenrecht',
           anchor: 'aufenthaltstitel',
           icon: 'permit',
@@ -151,14 +151,14 @@ export const en: Dict = {
           icon: 'family',
         },
         {
-          title: 'Red-White-Red Card and businesses',
+          title: 'Work permits for skilled workers',
           text: 'For skilled workers and employers: admission, changing employer, setting up in Austria and posting staff.',
           practice: 'fremdenrecht',
           anchor: 'rot-weiss-rot-karte',
           icon: 'work',
         },
         {
-          title: 'Naturalisation – when MA 35 does not decide',
+          title: 'Still waiting for a citizenship decision?',
           text: 'Citizenship applications, long processing times and complaints about delay.',
           practice: 'staatsbuergerschaft',
           anchor: 'saeumnis',
@@ -227,8 +227,8 @@ export const en: Dict = {
 
     costs: {
       eyebrow: 'Costs',
-      title: 'Costs – transparent from the start',
-      intro: 'Before I start working for you, we agree how fees are charged. Three models are common:',
+      title: 'What will it cost?',
+      intro: 'The first meeting, any further legal work and official fees are separate costs.',
       models: [
         {
           title: 'Fixed fee',
@@ -243,8 +243,8 @@ export const en: Dict = {
           text: 'Charged under the Austrian Lawyers’ Tariff Act (RATG) and the General Fee Criteria (AHK).',
         },
       ],
-      fees: 'Fees and charges of the authorities – for example for applications or for the grant of citizenship – are added separately. I will tell you about them in advance.',
-      firstMeeting: 'In the first meeting we clarify your situation, the next steps and the expected costs.',
+      fees: 'Official fees, such as a citizenship application fee, are separate from the firm’s fees.',
+      firstMeeting: 'Ask about the consultation fee when you request a time. At the meeting, we’ll discuss your options and what further representation would cost.',
       tbcNote: 'fee models and cost of the first meeting',
     },
 
@@ -252,7 +252,7 @@ export const en: Dict = {
       eyebrow: 'About',
       title: 'Dr. Metin Akyürek',
       paragraphs: [
-        'University and the Constitutional Court still shape my work: I approach every procedure from the law and the constitution – and explain it so that you can stand behind every decision.',
+        'Philipp Haas-Köhler and I founded ma law to advise on public law. I help people applying to live in Austria or become Austrian citizens, including those who need to challenge a decision.',
       ],
       link: 'More about my background',
       portraitAlt: 'Portrait of Dr. Metin Akyürek',
@@ -304,14 +304,14 @@ export const en: Dict = {
       },
       eyebrow: 'Area of practice',
       h1: 'Immigration and Residence Law',
-      lead: 'Whether a first application, a renewal or an appeal: I advise and represent you in procedures under the Settlement and Residence Act (NAG) and the Aliens Police Act (FPG) – before Vienna’s immigration authority MA 35, the Federal Office for Immigration and Asylum (BFA) and the administrative courts.',
+      lead: 'If you want to live, work or join family in Austria, I can help you choose a permit and prepare the documents. If your application is refused, I can review the decision and explain your options.',
       sections: [
         {
           id: 'aufenthaltstitel',
           title: 'Applying for and renewing a residence permit',
           paragraphs: [
             'Which residence permit is right for you depends on the purpose of your stay: work, family, education or a permanent life in Austria. In Vienna, MA 35 is responsible for procedures under the NAG.',
-            'First applications must generally be filed before entry, at the Austrian embassy or consulate abroad; an application inside Austria is permitted only in certain cases. Renewal applications must be filed before the permit expires, at the earliest three months before.',
+            'You normally apply for your first permit at an Austrian embassy or consulate before travelling. Some applicants can apply in Austria. For a renewal, apply in the three months before your current permit expires.',
           ],
           list: {
             intro: 'I support you with',
@@ -363,11 +363,16 @@ export const en: Dict = {
           },
         },
         {
+          id: 'wartezeit',
+          title: 'Still waiting for MA 35?',
+          paragraphs: ['Have your application date, reference number and letters from the authority to hand. I can check what is outstanding, which deadline applies and whether a formal complaint about the delay is an option.', 'Waiting for citizenship? Read about <a href="../austrian-citizenship/#saeumnis">delays in citizenship applications</a>.'],
+        },
+        {
           id: 'beschwerde',
           title: 'Received a decision? Appeals and legal remedies',
           paragraphs: [
             'Appeals against decisions of MA 35 are decided by the Vienna Administrative Court; appeals against decisions of the BFA by the Federal Administrative Court. After that, the Supreme Administrative Court or the Constitutional Court can be called upon.',
-            'The deadline for an appeal is usually four weeks, and shorter in some procedures before the BFA. Keep the envelope: the date of service determines the deadline. If the letter was deposited at the post office, the deadline usually starts on the first day it could be collected.',
+            'You usually have four weeks to appeal. Some cases before the Federal Office for Immigration and Asylum (BFA) have shorter deadlines. Keep the envelope: the date of service determines the deadline. If the letter was deposited at the post office, the deadline usually starts on the first day it could be collected.',
             'If a return decision is threatened, the balancing of interests under Article 8 of the European Convention on Human Rights often matters: your private and family life in Austria must be taken into account.',
           ],
         },
@@ -391,7 +396,7 @@ export const en: Dict = {
         },
       ],
       cta: {
-        title: 'A deadline is running or an application is due?',
+        title: 'Is a deadline approaching?',
         text: 'Briefly describe your situation. I will tell you which steps make sense now.',
       },
     },
@@ -406,13 +411,13 @@ export const en: Dict = {
       },
       eyebrow: 'Area of practice',
       h1: 'Austrian Citizenship and Naturalisation in Vienna',
-      lead: 'For many people, naturalisation is the last step of a long journey. I advise you on the requirements, accompany your procedure at MA 35 and represent you if it stalls or your application is refused.',
+      lead: 'I can check whether you qualify, guide you through your application with MA 35 and represent you if the decision is delayed or your application is refused.',
       sections: [
         {
           id: 'voraussetzungen',
           title: 'Requirements for naturalisation',
           paragraphs: [
-            'The Citizenship Act (StbG) generally requires ten years of lawful and uninterrupted residence, at least five of them with a settlement permit. In certain cases naturalisation is possible after six years, for example in cases of sustained personal integration or for spouses of Austrian citizens.',
+            'One common route to citizenship requires ten years of lawful, uninterrupted residence, including at least five years of settled residence. Other routes have different requirements. In certain cases naturalisation is possible after six years, for example in cases of sustained personal integration or for spouses of Austrian citizens.',
           ],
           list: {
             intro: 'You must also prove, among other things:',
@@ -435,7 +440,7 @@ export const en: Dict = {
             intro: 'I support you with',
             items: [
               'checking before you apply whether all requirements are met for the entire period',
-              'compiling and translating the documents',
+              'preparing documents and identifying which need certified translations',
               'written statements if the authority raises concerns (right to be heard)',
               'the assurance of citizenship and proof that you have given up your previous nationality',
             ],
@@ -443,10 +448,10 @@ export const en: Dict = {
         },
         {
           id: 'saeumnis',
-          title: 'When the procedure takes too long: complaint about delay',
+          title: 'If you are still waiting for a citizenship decision',
           paragraphs: [
             'As a rule, the authority must decide on your application within six months (§ 73 AVG). If it does not, a complaint about the delay (Säumnisbeschwerde) can be filed with the Vienna Administrative Court (§ 8 VwGVG). It is filed with MA 35; the authority then has three more months to issue the decision, otherwise the court decides.',
-            'A complaint about delay is not automatic: it is dismissed if the delay is not mainly the authority’s fault – for example because documents were missing. That is why I first check the status of your procedure, where possible by inspecting the file.',
+            'For a complaint to succeed, the authority must be mainly responsible for the delay. I can review the correspondence and, where possible, inspect the case file to see what happened.',
           ],
         },
         {
@@ -467,12 +472,12 @@ export const en: Dict = {
       ],
       faq: [
         {
-          q: 'How long does a citizenship procedure take in Vienna?',
-          a: 'By law, a decision is generally due within six months. In practice a procedure can take longer, especially if documents have to be submitted later. A complete application is therefore the most important contribution to a swift procedure.',
+          q: 'How long does a citizenship application take in Vienna?',
+          a: 'The usual legal deadline for a decision is six months. Applications can take longer in practice. Keep copies of what you submit and any requests for further documents.',
         },
         {
           q: 'How much does naturalisation cost?',
-          a: 'There are federal fees and provincial administrative charges, the amount of which depends on the legal basis for the grant. Costs for certificates and translations come on top. MA 35 will tell you the current amounts; I include them in my cost estimate.',
+          a: 'Federal and provincial fees depend on the route you apply under. You may also have to pay for certificates and translations. MA 35 can confirm the official fees for your application.',
         },
         {
           q: 'Do I have to give up my previous nationality?',
@@ -484,7 +489,7 @@ export const en: Dict = {
         },
       ],
       cta: {
-        title: 'Your procedure has stalled or you are planning to apply?',
+        title: 'Are you preparing an application or waiting for a decision?',
         text: 'I review your documents and tell you where you stand and what to do next.',
       },
     },
@@ -496,9 +501,9 @@ export const en: Dict = {
     lead: 'Lawyer in Vienna focusing on immigration, residence and citizenship law.',
     portraitAlt: 'Dr. Metin Akyürek, lawyer, smiling, in a navy jacket',
     intro: [
-      'I have been an independent lawyer since 2013. My focus is administrative and public commercial law, immigration and residence law, citizenship law and European law.',
+      'Philipp Haas-Köhler and I founded ma law – Austrian Residency & Citizenship Advisory. Our work focuses on public law, particularly the right to live in Austria and to become an Austrian citizen.',
       'Before becoming a lawyer, I was a university assistant at the University of Salzburg and a clerk at Austria’s Constitutional Court. There I learned how authorities and the highest courts examine procedures – knowledge I now use for my clients.',
-      'I also advise foreign entrepreneurs on setting up in Austria.',
+      'I also advise employers on residence permits for their staff.',
     ],
     focusTitle: 'Focus areas',
     focus: [
@@ -516,7 +521,7 @@ export const en: Dict = {
       { when: '2010 – 2013', what: 'Trainee lawyer in commercial law firms' },
       { when: '2009 – 2012', what: 'Member of the Human Rights Advisory Board' },
       {
-        when: 'since 2009',
+        when: 'from 2009',
         what: 'Lecturer at the University of Salzburg and the University for Continuing Education Krems',
         tbc: 'current teaching status',
       },
@@ -546,16 +551,16 @@ export const en: Dict = {
       },
       {
         title: 'Care',
-        text: 'Deadlines, documents and reasoning are checked closely – in administrative procedures, details often decide.',
+        text: 'I check the dates, supporting documents and reasons given in the authority’s decision.',
       },
       {
         title: 'Plain language',
-        text: 'I explain legal steps clearly, so that you can stand behind every decision.',
+        text: 'I explain your options and their likely costs so you can decide how to proceed.',
       },
     ],
     languagesTitle: 'Languages',
-    languagesText: 'Advice in German and English.',
-    languagesTbc: 'Turkish, Italian',
+    languagesText: 'I speak German and Turkish at native or bilingual level and use English professionally. My profile also lists Italian and Spanish.',
+    languagesTbc: 'consultation languages',
     membershipTitle: 'Professional regulation',
     membershipText: 'Member of the Vienna Bar Association. The Austrian Lawyers’ Act (RAO) and the professional guidelines for lawyers (RL-BA) apply.',
     cta: {
@@ -565,12 +570,14 @@ export const en: Dict = {
   },
 
   contact: {
+    meeting: 'Tell us briefly what you need and ask about the fee for the first meeting. The office will reply to discuss a time. Sending this form does not reserve an appointment.',
+    preview: 'You can try the form in this preview. It does not send an enquiry to the firm.',
     eyebrow: 'Contact',
-    h1: 'Contact and Appointments',
-    lead: 'Briefly describe your matter – by phone, by email or using the form. I will get back to you as soon as possible.',
-    deadlineHint: 'Is a deadline running, for example after you received a decision? Then please call.',
+    h1: 'Your first consultation',
+    lead: 'At our first meeting, we’ll look at where your case stands, any documents you still need, and your next steps.',
+    deadlineHint: 'If a deadline is approaching, please call the office.',
     detailsTitle: 'Office',
-    formTitle: 'Send an enquiry',
+    formTitle: 'Request a consultation',
     mapTitle: 'Getting here',
   },
 
@@ -593,9 +600,9 @@ export const en: Dict = {
     deliveryDate: 'Date you received the decision',
     deliveryDateHint: 'If you have received a decision – it determines the deadline.',
     language: 'Preferred language',
-    languages: ['German', 'English'],
+    languages: ['German', 'English', 'Turkish'],
     message: 'Your message',
-    messageHint: 'Please do not send documents yet, and only the details needed for a first assessment.',
+    messageHint: 'A few sentences are enough. Please mention any deadline and keep documents for the meeting.',
     consent: 'Consent',
     consentText:
       'I agree that my details will be processed to handle my enquiry. You will find details in the <a href="{privacy}">privacy policy</a>.',
@@ -605,14 +612,14 @@ export const en: Dict = {
     errors: {
       name: 'Please enter your name.',
       email: 'Please enter a valid email address, for example name@example.com.',
-      message: 'Please briefly describe what it is about.',
+      message: 'Tell us briefly what you need help with.',
       consent: 'Please agree to the processing of your details.',
     },
     unavailable:
       'The form is not active at the moment, so your message was not sent. Please contact the office by phone or email.',
     sending: 'Sending your enquiry …',
     success:
-      'Thank you, your enquiry has been received. I will get back to you as soon as possible. If a deadline is running, please also call.',
+      'Thank you, your enquiry has been received. I will get back to you as soon as possible. If a deadline is approaching, please also call the office.',
     sendError:
       'Your enquiry could not be sent. Please try again later or contact the office by phone or email.',
     honeypot: 'Please leave this field empty',
@@ -620,7 +627,7 @@ export const en: Dict = {
 
   map: {
     title: 'Location of the office',
-    preview: 'Map preview: Köstlergasse 1, 1060 Vienna',
+    preview: 'Gold lettering above the building entrance at Köstlergasse 1 in Vienna',
     button: 'Load map (OpenStreetMap)',
     consentText: 'Loading the map sends data, including your IP address, to the OpenStreetMap Foundation.',
     openExternal: 'Open map on OpenStreetMap',
@@ -665,10 +672,11 @@ export const en: Dict = {
     creditsPortrait: 'Portrait of Dr. Metin Akyürek',
     creditsFonts:
       'Fonts: Source Serif 4 and Source Sans 3 (SIL Open Font License 1.1), hosted locally on this website.',
-    creditsStock: 'Other images: none.',
+    creditsStock: 'The photograph of the Köstlergasse entrance has been resized and converted to WebP.',
   },
 
   privacy: {
+    previewHosting: 'GitHub Pages hosts the public preview and receives connection information such as your IP address when you visit it. The preview form does not transmit what you type. The information below about Cloudflare and Resend describes the intended live service.',
     h1: 'Privacy Policy',
     updated: 'As of December 2026',
     sections: [

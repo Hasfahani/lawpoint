@@ -18,13 +18,12 @@ const year = new Date().getFullYear();
 <footer class="site-footer on-navy">
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
-      <p class="site-footer__name">{d.brand.name}</p>
+      <p class="site-footer__name">{firm.legalName.value}</p>
       <p>{d.brand.tagline}</p>
       <address>
-        {firm.legalName.value}<br />
         {addressLine(locale)}<br />
-        <a href={firm.phone.value.href}>{firm.phone.value.display}</a><Tbc show={!firm.phone.confirmed} /><br />
-        <a href={`mailto:${firm.email.value}`}>{firm.email.value}</a><Tbc show={!firm.email.confirmed} />
+        <a href={firm.phone.value.href}>{firm.phone.value.display}</a><Tbc locale={locale} show={!firm.phone.confirmed} /><br />
+        <a href={`mailto:${firm.email.value}`}>{firm.email.value}</a><Tbc locale={locale} show={!firm.email.confirmed} />
       </address>
     </div>
 
@@ -55,7 +54,7 @@ const year = new Date().getFullYear();
               .filter((l) => l !== locale)
               .map((l) => (
                 <li>
-                  <a href={pathFor(l, pageKey)} hreflang={locales[l].hreflang} lang={locales[l].htmlLang}>
+                  <a data-language-link href={pathFor(l, pageKey)} hreflang={locales[l].hreflang} lang={locales[l].htmlLang}>
                     {locales[l].label}
                   </a>
                 </li>

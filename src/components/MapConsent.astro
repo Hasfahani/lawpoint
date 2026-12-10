@@ -1,8 +1,10 @@
 ---
 /**
- * Two-click map (GDPR): a static, abstract preview; the OpenStreetMap embed is only
+ * Two-click map (GDPR): a locally hosted entrance photograph; the OpenStreetMap embed is only
  * requested after the visitor clicks the button. Nothing is loaded before.
  */
+import { Image } from 'astro:assets';
+import entrance from '../../assets/raw/koestlergasse-entrance.jpg';
 import { firm } from '../data/firm';
 import { t, type Locale } from '../i18n';
 import { pathFor } from '../i18n/routes';
@@ -23,27 +25,11 @@ const external = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=18/
 
 <div class="map" data-map-src={embed} data-map-title={d.map.iframeTitle}>
   <div class="map__frame">
-    <svg class="map__preview" viewBox="0 0 400 260" role="img" aria-label={d.map.preview} preserveAspectRatio="xMidYMid slice">
-      <rect width="400" height="260" fill="#efeae1"></rect>
-      <g fill="none" stroke="#ffffff" stroke-linecap="round">
-        <path d="M-10 190 C 90 170, 180 150, 410 95" stroke-width="16"></path>
-        <path d="M-10 214 C 100 196, 200 176, 410 122" stroke-width="7"></path>
-        <path d="M150 -10 L 215 270" stroke-width="9"></path>
-        <path d="M60 -10 L 110 270" stroke-width="6"></path>
-        <path d="M290 -10 L 330 270" stroke-width="6"></path>
-        <path d="M-10 70 C 120 60, 250 45, 410 30" stroke-width="6"></path>
-      </g>
-      <g fill="#d6cfc2" opacity=".55">
-        <rect x="20" y="88" width="70" height="55" rx="2"></rect>
-        <rect x="235" y="45" width="70" height="40" rx="2"></rect>
-        <rect x="240" y="170" width="60" height="60" rx="2"></rect>
-      </g>
-      <g transform="translate(184 92)">
-        <path d="M16 46s-16-14-16-27a16 16 0 0 1 32 0c0 13-16 27-16 27Z" fill="#1c2a4a"></path>
-        <circle cx="16" cy="19" r="6" fill="#c9a45c"></circle>
-      </g>
-    </svg>
+    <Image class="map__preview" src={entrance} alt={d.map.preview} widths={[360, 640, 960]}
+      sizes="(min-width: 64rem) 42vw, 92vw" format="webp" loading="lazy" decoding="async" />
+
   </div>
+  <p class="map__credit">Köstlergasse 1 · <a href="https://commons.wikimedia.org/wiki/File:Eingangkoestlergasse.jpg">Maclemo</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
   <div class="map__consent">
     <p class="small">{d.map.consentText} <a href={pathFor(locale, 'privacy', 'karte')}>{d.pages.privacy.title.split(' | ')[0]}</a></p>
     <div class="map__actions">
@@ -53,7 +39,7 @@ const external = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=18/
       </button>
       <a class="small" href={external} rel="noopener">{d.map.openExternal} <span class="visually-hidden">{d.ui.externalLink}</span></a>
     </div>
-    <Tbc show={!firm.geo.confirmed} note={locale === 'de' ? 'Koordinaten' : 'coordinates'} />
+    <Tbc locale={locale} show={!firm.geo.confirmed} note={locale === 'tr' ? 'Koordinatlar' : locale === 'de' ? 'Koordinaten' : 'coordinates'} />
   </div>
 </div>
 
@@ -69,6 +55,7 @@ const external = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=18/
       iframe.loading = 'lazy';
       iframe.referrerPolicy = 'no-referrer';
       frame.replaceChildren(iframe);
+      box.querySelector('.map__credit').hidden = true;
       btn.remove();
       iframe.focus();
     });
@@ -97,6 +84,8 @@ const external = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=18/
     border: 0;
   }
 
+  .map__preview { object-fit: cover; object-position: center 70%; }
+  .map__credit { font-size: .88rem; color: var(--c-muted); }
   .map__consent {
     display: grid;
     gap: var(--s-3);
@@ -107,6 +96,7 @@ const external = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=18/
     max-width: 40rem;
   }
 
+  :global(html:not(.js)) .map__load { display: none; }
   .map__actions {
     display: flex;
     flex-wrap: wrap;

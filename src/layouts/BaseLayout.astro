@@ -26,7 +26,7 @@ interface Props {
 const { locale, pageKey, title, description, schema, preloadImage, ogType, noindex } = Astro.props;
 const d = t(locale);
 const loc = locales[locale];
-const canonical = pageKey ? absoluteUrl(pathFor(locale, pageKey)) : absoluteUrl(Astro.url.pathname);
+const canonical = pageKey ? absoluteUrl(pathFor(locale, pageKey)) : undefined;
 const alternates = pageKey ? alternatesFor(pageKey) : [];
 const og = await ogImage();
 // Preload only the Latin subsets (first variant of each family in astro.config.ts) –

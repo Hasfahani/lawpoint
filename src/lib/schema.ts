@@ -1,7 +1,7 @@
 import { SITE_URL, withBase } from '../config';
 import { firm, lawyer } from '../data/firm';
 import { practiceAreas } from '../data/practice-areas';
-import { t, type Locale } from '../i18n';
+import { t, locales, localeCodes, type Locale } from '../i18n';
 import { absoluteUrl, pathFor, type PageKey } from '../i18n/routes';
 import type { FaqItem } from '../i18n/types';
 
@@ -55,7 +55,6 @@ export function buildSchema(opts: {
       { '@type': 'City', name: 'Wien' },
       { '@type': 'Country', name: 'Österreich' },
     ],
-    knowsLanguage: lawyer.languages.value,
     knowsAbout: practiceAreas.map((p) => stripHtml(d.practice[p.key].h1)),
     founder: { '@id': personId },
     employee: { '@id': personId },
@@ -79,7 +78,8 @@ export function buildSchema(opts: {
     givenName: lawyer.givenName,
     familyName: lawyer.familyName,
     alternateName: lawyer.alternateName,
-    jobTitle: locale === 'de' ? 'Rechtsanwalt' : 'Lawyer (Rechtsanwalt)',
+    sameAs: [lawyer.profileUrl],
+    jobTitle: locale === 'de' ? 'Rechtsanwalt' : locale === 'tr' ? 'Avukat' : 'Lawyer',
     worksFor: { '@id': firmId },
     alumniOf: { '@type': 'CollegeOrUniversity', name: lawyer.alumniOf },
     knowsLanguage: lawyer.languages.value,
@@ -99,9 +99,9 @@ export function buildSchema(opts: {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
     url: absoluteUrl(withBase('/')),
-    name: `${lawyer.name} – ${firm.legalName.value}`,
+    name: firm.legalName.value,
     publisher: { '@id': firmId },
-    inLanguage: ['de-AT', 'en'],
+    inLanguage: localeCodes.map((code) => locales[code].htmlLang),
   };
 
   const webpage: Record<string, unknown> = {
@@ -110,7 +110,7 @@ export function buildSchema(opts: {
     url: pageUrl,
     name: title,
     description,
-    inLanguage: locale === 'de' ? 'de-AT' : 'en',
+    inLanguage: locales[locale].htmlLang,
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: { '@id': firmId },
     ...(pageKey === 'about' ? { mainEntity: { '@id': personId } } : {}),
@@ -138,7 +138,7 @@ export function buildSchema(opts: {
       '@type': 'FAQPage',
       '@id': `${pageUrl}#faq`,
       isPartOf: { '@id': `${pageUrl}#webpage` },
-      inLanguage: locale === 'de' ? 'de-AT' : 'en',
+      inLanguage: locales[locale].htmlLang,
       mainEntity: faq.map((f) => ({
         '@type': 'Question',
         name: stripHtml(f.q),

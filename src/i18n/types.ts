@@ -105,13 +105,9 @@ export interface Dict {
       lead: string;
       /** Short caption next to / under the portrait. */
       caption: { name: string; line: string };
-      reassurance: {
-        confidential: string;
-        response: string;
-        responseTbc: string;
-        languages: string;
-        languagesTbc: string;
-      };
+      routesLabel: string;
+      routes: Array<{ label: string; practice: PracticeKey; anchor: string }>;
+      feeLink: string;
       portraitAlt: string;
     };
     deadline: {
@@ -202,6 +198,8 @@ export interface Dict {
     deadlineHint: string;
     detailsTitle: string;
     formTitle: string;
+    meeting: string;
+    preview: string;
     mapTitle: string;
   };
 
@@ -282,6 +280,7 @@ export interface Dict {
   };
 
   privacy: {
+    previewHosting: string;
     h1: string;
     updated: string;
     /** Each section: title + HTML paragraphs */

@@ -6,9 +6,9 @@
  * If the endpoint is missing (local preview) or not configured yet, visitors are asked
  * to call or write an e-mail instead. See README, "Contact form".
  */
-import { t, type Locale } from '../i18n';
+import { t, localeCodes, type Locale } from '../i18n';
 import { pathFor } from '../i18n/routes';
-import { withBase } from '../config';
+import { DEMO_MODE, withBase } from '../config';
 
 interface Props {
   locale: Locale;
@@ -24,8 +24,8 @@ const consentHtml = f.consentText.replace('{privacy}', pathFor(locale, 'privacy'
   id="contact-form"
   class="form"
   method="post"
-  action={withBase('/api/contact')}
-  novalidate
+  action={DEMO_MODE ? undefined : withBase('/api/contact')}
+  data-preview={DEMO_MODE ? d.contact.preview : undefined}
   data-err-summary={f.errorSummary}
   data-unavailable={f.unavailable}
   data-sending={f.sending}
@@ -43,14 +43,21 @@ const consentHtml = f.consentText.replace('{privacy}', pathFor(locale, 'privacy'
   <div class="form__grid">
     <div class="field">
       <label for="f-name">{f.name} <span class="req">({f.required})</span></label>
-      <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" data-err={f.errors.name} />
+      <input id="f-name" name="name" type="text" autocomplete="name" maxlength="200" required aria-describedby="f-name-err" data-err={f.errors.name} />
       <p id="f-name-err" class="field__err" hidden></p>
     </div>
 
     <div class="field">
       <label for="f-email">{f.email} <span class="req">({f.required})</span></label>
-      <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err" data-err={f.errors.email} />
+      <input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" inputmode="email" required aria-describedby="f-email-err" data-err={f.errors.email} />
       <p id="f-email-err" class="field__err" hidden></p>
+    </div>
+
+    <div class="field field--full">
+      <label for="f-msg">{f.message} <span class="req">({f.required})</span></label>
+      <p id="f-msg-hint" class="field__hint">{f.messageHint}</p>
+      <textarea id="f-msg" name="message" rows="4" maxlength="5000" required aria-describedby="f-msg-hint f-msg-err" data-err={f.errors.message}></textarea>
+      <p id="f-msg-err" class="field__err" hidden></p>
     </div>
 
     <div class="field">
@@ -61,7 +68,7 @@ const consentHtml = f.consentText.replace('{privacy}', pathFor(locale, 'privacy'
     <div class="field">
       <label for="f-lang">{f.language} <span class="opt">({f.optional})</span></label>
       <select id="f-lang" name="language">
-        {f.languages.map((l) => <option>{l}</option>)}
+        {f.languages.map((l, i) => <option selected={localeCodes[i] === locale}>{l}</option>)}
       </select>
     </div>
 
@@ -79,13 +86,6 @@ const consentHtml = f.consentText.replace('{privacy}', pathFor(locale, 'privacy'
       <p id="f-date-hint" class="field__hint">{f.deliveryDateHint}</p>
     </div>
 
-    <div class="field field--full">
-      <label for="f-msg">{f.message} <span class="req">({f.required})</span></label>
-      <p id="f-msg-hint" class="field__hint">{f.messageHint}</p>
-      <textarea id="f-msg" name="message" rows="6" required aria-describedby="f-msg-hint f-msg-err" data-err={f.errors.message}></textarea>
-      <p id="f-msg-err" class="field__err" hidden></p>
-    </div>
-
     <div class="field field--full field--check">
       <input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err" data-err={f.errors.consent} />
       <label for="f-consent"><span set:html={consentHtml} /> <span class="req">({f.required})</span></label>
@@ -94,15 +94,18 @@ const consentHtml = f.consentText.replace('{privacy}', pathFor(locale, 'privacy'
   </div>
 
   <p class="form__note">{f.noMandate}</p>
-  <button class="btn btn--primary" type="submit">{f.submit}</button>
+  {DEMO_MODE && <noscript><style>{'#contact-form button[type=submit]{display:none}'}</style><p>{d.contact.preview}</p></noscript>}
+  <button class="btn btn--primary" type="submit" disabled={DEMO_MODE}>{f.submit}</button>
 </form>
 
 <script is:inline>
   (function () {
     var form = document.getElementById('contact-form');
     if (!form) return;
+    form.noValidate = true;
     var status = document.getElementById('form-status');
     var button = form.querySelector('button[type="submit"]');
+    button.disabled = false;
     form.elements.namedItem('t').value = String(Date.now());
     function show(kind, attr) {
       status.textContent = form.getAttribute(attr);
@@ -124,6 +127,10 @@ const consentHtml = f.consentText.replace('{privacy}', pathFor(locale, 'privacy'
         status.textContent = form.getAttribute('data-err-summary');
         status.className = 'form__status is-error';
         first.focus();
+        return;
+      }
+      if (form.hasAttribute('data-preview')) {
+        show('info', 'data-preview');
         return;
       }
       if (form.getAttribute('aria-busy') === 'true') return;

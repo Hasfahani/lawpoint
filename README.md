@@ -1,10 +1,10 @@
-# Website Dr. Metin Akyürek – Akyürek Rechtsanwalts GmbH
+# Akyürek Rechtsanwalts GmbH
 
 Static website (Astro) for the law firm of Dr. Metin Akyürek, Köstlergasse 1/23, 1060 Wien.
-German at `/`, English at `/en/`. No cookies, no tracking, no third-party requests (the OpenStreetMap
+German at `/`, English at `/en/`, Turkish at `/tr/`. No cookies, no tracking, no third-party requests (the OpenStreetMap
 embed loads only after a click).
 
-> **Demo mode is on.** Every page carries `noindex, nofollow`, `robots.txt` blocks all crawlers,
+> **Demo mode is on.** The form can be tried locally without delivering or retaining an enquiry. In production the Cloudflare function handles delivery. Every page carries `noindex, nofollow`, `robots.txt` blocks all crawlers,
 > and unconfirmed details show a `[ZU BESTÄTIGEN]` badge. See [Switching off demo mode](#switching-off-demo-mode).
 
 ## Requirements
@@ -113,7 +113,7 @@ legal statements dated ("Stand: …").
 
 ## Adding a language
 
-Example: Turkish (`tr`).
+The existing Turkish implementation illustrates the steps.
 
 1. `src/i18n/locales.ts`: add
    `tr: { code: 'tr', htmlLang: 'tr', hreflang: 'tr', ogLocale: 'tr_TR', dir: 'ltr', label: 'Türkçe', short: 'TR' }`.
@@ -224,7 +224,7 @@ consent and real photos.
 
 ## Quality checks
 
-Lighthouse (mobile, December 2026): production variant 100 / 100 / 100 / 100 on all 14 pages; demo build
+Historical baseline before the three-language redesign (mobile, December 2026): production variant 100 / 100 / 100 / 100 on all 14 pages; demo build
 99–100 / 100 / 100 with SEO lowered only by the intended `noindex`. Details and method:
 `research/lighthouse-demo.md`. HTML validated with html-validate, JSON-LD checked per page, internal links
 and anchors checked in both languages, no horizontal overflow at 320 px.

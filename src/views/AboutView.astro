@@ -66,6 +66,7 @@ const schema = buildSchema({
           <p class="lead ahead__lead">{a.lead}</p>
           <div class="prose ahead__intro">
             {a.intro.map((p) => <p set:html={p} />)}
+            <p><a href={lawyer.profileUrl} rel="me">Dr. Metin Akyürek · LinkedIn</a></p>
           </div>
         </div>
       </div>
@@ -104,7 +105,7 @@ const schema = buildSchema({
             <span class="cv__when">{row.when}</span>
             <span class="cv__what">
               {row.what}
-              {row.tbc && <Tbc note={row.tbc} />}
+              {row.tbc && <Tbc locale={locale} note={row.tbc} />}
             </span>
           </li>
         ))
@@ -133,14 +134,14 @@ const schema = buildSchema({
         <h2 id="sprachen-titel">{a.languagesTitle}</h2>
         <p class="facts">
           {a.languagesText}
-          <Tbc show={!lawyer.languages.confirmed} note={a.languagesTbc} />
+          <Tbc locale={locale} show={!lawyer.languages.confirmed} note={a.languagesTbc} />
         </p>
       </div>
       <div>
         <h2>{a.membershipTitle}</h2>
         <p class="facts">
           {a.membershipText}
-          <Tbc show={!firm.chamber.confirmed} />
+          <Tbc locale={locale} show={!firm.chamber.confirmed} />
         </p>
       </div>
     </div>

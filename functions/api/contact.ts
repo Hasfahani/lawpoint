@@ -28,7 +28,7 @@ interface Context {
   env: Env;
 }
 
-type Lang = 'de' | 'en';
+type Lang = 'de' | 'en' | 'tr';
 
 const LIMITS = { name: 200, email: 254, phone: 50, topic: 200, language: 50, message: 5000 } as const;
 const MIN_FILL_MS = 3000;
@@ -42,6 +42,12 @@ const TEXT = {
     unavailable: 'Das Formular ist derzeit nicht verfügbar. Bitte rufen Sie an oder schreiben Sie eine E-Mail.',
     back: 'Zurück zur Kontaktseite',
     backHref: '/kontakt/',
+  },
+  tr: {
+    ok: 'Teşekkür ederiz. Talebiniz büroya ulaştı. Size e-postayla yanıt vereceğiz.',
+    invalid: 'Lütfen adınızı, geçerli bir e-posta adresini ve mesajınızı girip onay kutusunu işaretleyin.',
+    unavailable: 'Form şu anda kullanılamıyor. Lütfen büroyu arayın veya e-posta gönderin.',
+    back: 'İletişim sayfasına dön', backHref: '/tr/iletisim/',
   },
   en: {
     ok: 'Thank you. Your enquiry has been received; you will get a reply as soon as possible.',
@@ -61,7 +67,8 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
   }
 
   const field = (name: string) => String(form.get(name) ?? '').trim();
-  const lang: Lang = field('lang') === 'en' ? 'en' : 'de';
+  const requested = field('lang');
+  const lang: Lang = requested === 'en' || requested === 'tr' ? requested : 'de';
 
   // Same-origin check: browsers always send Origin on cross-site POSTs.
   const origin = request.headers.get('Origin');
@@ -110,7 +117,7 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
     `Thema:              ${oneLine(data.topic) || '–'}`,
     `Bevorzugte Sprache: ${oneLine(data.language) || '–'}`,
     `Zustelldatum:       ${data.deliveryDate ? formatDate(data.deliveryDate) : '–'}`,
-    `Seite:              ${lang === 'en' ? 'Englisch' : 'Deutsch'}`,
+    `Seite:              ${lang === 'tr' ? 'Türkisch' : lang === 'en' ? 'Englisch' : 'Deutsch'}`,
     'Einwilligung:       ja (Datenschutzerklärung)',
     '',
     'Nachricht:',
@@ -167,7 +174,7 @@ function reply(request: Request, lang: Lang, status: number, result: Result): Re
   }
   const t = TEXT[lang];
   const message = result === 'ok' ? t.ok : result === 'invalid' ? t.invalid : t.unavailable;
-  const html = `<!doctype html><html lang="${lang === 'de' ? 'de-AT' : 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${message.split('.')[0]}</title><style>body{font:1.125rem/1.6 system-ui,sans-serif;color:#1B2333;background:#FAF8F4;max-width:40rem;margin:4rem auto;padding:0 1.25rem}a{color:#1C2A4A}</style></head><body><p>${message}</p><p><a href="${t.backHref}">${t.back}</a></p></body></html>`;
+  const html = `<!doctype html><html lang="${lang === 'de' ? 'de-AT' : lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${message.split('.')[0]}</title><style>body{font:1.125rem/1.6 system-ui,sans-serif;color:#1B2333;background:#FAF8F4;max-width:40rem;margin:4rem auto;padding:0 1.25rem}a{color:#1C2A4A}</style></head><body><p>${message}</p><p><a href="${t.backHref}">${t.back}</a></p></body></html>`;
   return new Response(html, {
     status,
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },

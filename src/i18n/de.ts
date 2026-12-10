@@ -20,10 +20,10 @@ export const de: Dict = {
     langSwitch: 'Sprache wählen',
     langSwitchCurrent: 'Aktuelle Sprache',
     call: 'Anrufen',
-    appointment: 'Termin vereinbaren',
-    appointmentShort: 'Termin',
+    appointment: 'Erstgespräch anfragen',
+    appointmentShort: 'Erstgespräch',
     writeEmail: 'E-Mail schreiben',
-    breadcrumb: 'Brotkrümelnavigation',
+    breadcrumb: 'Navigationspfad',
     home: 'Startseite',
     onThisPage: 'Auf dieser Seite',
     faqTitle: 'Häufige Fragen',
@@ -31,7 +31,7 @@ export const de: Dict = {
     faqNote:
       'Stand: Dezember 2026. Diese Antworten sind allgemeine Informationen und ersetzen keine Beratung im Einzelfall.',
     demoBanner:
-      'Demo-Version: Diese Website ist ein nicht öffentlicher Entwurf. Mit „ZU BESTÄTIGEN“ markierte Angaben werden noch geprüft.',
+      'Demo-Version: Diese Website ist ein Entwurf. Mit „ZU BESTÄTIGEN“ markierte Angaben werden noch geprüft.',
     tbc: 'ZU BESTÄTIGEN',
     phone: 'Telefon',
     fax: 'Fax',
@@ -45,7 +45,7 @@ export const de: Dict = {
     legal: 'Rechtliches',
     copyright: 'Akyürek Rechtsanwalts GmbH',
     noTracking: 'Diese Website verwendet keine Cookies und kein Tracking.',
-    registerLink: 'Firmenbuchauszug (Ediktsdatei)',
+    registerLink: 'Eintrag im Firmenbuch',
     backToTop: 'Nach oben',
     byAppointment: 'Termine nach Vereinbarung',
     toBeAdded: 'wird ergänzt',
@@ -58,7 +58,7 @@ export const de: Dict = {
 
   pages: {
     home: {
-      title: 'Rechtsanwalt für Fremdenrecht in Wien | Dr. Metin Akyürek',
+      title: 'Akyürek Rechtsanwalts GmbH | Aufenthalt und Einbürgerung in Wien',
       description:
         'Rechtsanwalt in 1060 Wien: Aufenthaltstitel, Rot-Weiß-Rot-Karte, Familienzusammenführung und Einbürgerung – Beratung und Vertretung vor MA 35 und Gericht.',
     },
@@ -68,9 +68,9 @@ export const de: Dict = {
         'Rechtsanwalt seit 2013, zuvor Schriftführer am Verfassungsgerichtshof und Universitätsassistent in Salzburg. Fremden- und Staatsbürgerschaftsrecht.',
     },
     contact: {
-      title: 'Kontakt & Termin – Rechtsanwalt in 1060 Wien | Dr. Akyürek',
+      title: 'Erstgespräch in Wien | Akyürek Rechtsanwalts GmbH',
       description:
-        'Köstlergasse 1/23, 1060 Wien. Vereinbaren Sie einen Termin telefonisch, per E-Mail oder über das Kontaktformular. Läuft eine Frist, rufen Sie bitte an.',
+        'Köstlergasse 1/23, 1060 Wien. Fragen Sie telefonisch, per E-Mail oder über das Formular nach einem Erstgespräch. Läuft eine Frist, rufen Sie bitte an.',
     },
     imprint: {
       title: 'Impressum | Akyürek Rechtsanwalts GmbH',
@@ -92,33 +92,32 @@ export const de: Dict = {
   },
 
   brand: {
-    name: 'Dr. Metin Akyürek',
-    tagline: 'Rechtsanwalt in Wien',
+    name: 'Akyürek Rechtsanwalts GmbH',
+    tagline: 'Aufenthalt und Staatsbürgerschaft · Wien',
   },
 
   home: {
     hero: {
-      // \u00a0: the line never ends on the hyphen of „Fremden-“
-      eyebrow: 'Fremden-\u00a0und Staatsbürgerschaftsrecht in Wien',
-      h1: 'Klarheit für Ihren Aufenthalt in Österreich',
-      lead: 'Ich begleite Sie bei Aufenthaltstiteln, Familienzusammenführung und Einbürgerung – von der ersten Einschätzung bis zur Vertretung vor der MA 35, dem BFA und den Verwaltungsgerichten.',
+      eyebrow: 'Wien · Mariahilf',
+      h1: 'Aufenthalt und Einbürgerung in Wien',
+      lead: 'Ich prüfe Ihren Antrag, gehe Verzögerungen bei der MA 35 nach und vertrete Sie, wenn Sie einen Bescheid anfechten möchten.',
       caption: {
         name: 'Dr. Metin Akyürek',
-        line: 'Rechtsanwalt seit 2013, zuvor am Verfassungsgerichtshof',
+        line: 'Rechtsanwalt seit 2013',
       },
-      reassurance: {
-        confidential: 'Vertraulich – anwaltliche Verschwiegenheit',
-        response: 'Rückmeldung so bald wie möglich',
-        responseTbc: 'Antwortzeit, z. B. „innerhalb eines Werktags“',
-        languages: 'Beratung auf Deutsch und Englisch',
-        languagesTbc: 'weitere Sprachen',
-      },
+      routesLabel: 'Direkt zu Ihrem Anliegen',
+      routes: [
+        { label: 'Ich brauche einen Aufenthaltstitel', practice: 'fremdenrecht', anchor: 'aufenthaltstitel' },
+        { label: 'Ich warte auf die MA 35', practice: 'fremdenrecht', anchor: 'wartezeit' },
+        { label: 'Ich habe einen Bescheid erhalten', practice: 'fremdenrecht', anchor: 'beschwerde' },
+      ],
+      feeLink: 'Was kostet das?',
       portraitAlt: 'Dr. Metin Akyürek, Rechtsanwalt, im dunkelblauen Sakko vor hellem Hintergrund',
     },
 
     deadline: {
-      title: 'Frist läuft?',
-      text: 'Für eine Beschwerde gegen einen Bescheid bleiben meist vier Wochen ab Zustellung, vor dem BFA teils weniger. Rufen Sie mich gerne an – gemeinsam klären wir, welche Frist für Sie gilt.',
+      title: 'Läuft eine Frist?',
+      text: 'Die Rechtsmittelbelehrung im Bescheid nennt die Frist. Halten Sie beim Anruf auch das Kuvert oder den Zustellnachweis bereit.',
       call: 'Anrufen',
       more: 'Mehr zu Bescheid und Beschwerde',
     },
@@ -139,7 +138,7 @@ export const de: Dict = {
         },
         {
           title: 'Aufenthaltstitel beantragen oder verlängern',
-          text: 'Erstantrag, Verlängerung oder Zweckänderung – vollständig vorbereitet und rechtzeitig eingebracht.',
+          text: 'Ich prüfe, welcher Titel zu Ihrer Situation passt und welche Unterlagen Sie für den Antrag brauchen.',
           practice: 'fremdenrecht',
           anchor: 'aufenthaltstitel',
           icon: 'permit',
@@ -228,8 +227,8 @@ export const de: Dict = {
 
     costs: {
       eyebrow: 'Kosten',
-      title: 'Kosten – von Anfang an transparent',
-      intro: 'Bevor ich für Sie tätig werde, besprechen wir, wie abgerechnet wird. Üblich sind drei Modelle:',
+      title: 'Was kostet die Beratung?',
+      intro: 'Erstgespräch, Vertretung und Behördengebühren sind getrennte Kostenpunkte.',
       models: [
         {
           title: 'Pauschalhonorar',
@@ -245,7 +244,7 @@ export const de: Dict = {
         },
       ],
       fees: 'Gebühren und Verwaltungsabgaben der Behörden – etwa für Anträge oder die Verleihung der Staatsbürgerschaft – kommen gesondert hinzu. Ich nenne sie Ihnen vorab.',
-      firstMeeting: 'Im ersten Gespräch klären wir Ihre Situation, die nächsten Schritte und die voraussichtlichen Kosten.',
+      firstMeeting: 'Fragen Sie bei der Terminvereinbarung nach dem Honorar für das Erstgespräch. Im Gespräch klären wir die nächsten Schritte und die voraussichtlichen Kosten einer Vertretung.',
       tbcNote: 'Honorarmodelle und Kosten des Erstgesprächs',
     },
 
@@ -253,7 +252,7 @@ export const de: Dict = {
       eyebrow: 'Über mich',
       title: 'Dr. Metin Akyürek',
       paragraphs: [
-        'Universität und Verfassungsgerichtshof prägen meine Arbeit bis heute: Ich denke Verfahren vom Gesetz und von der Verfassung her – und erkläre sie so, dass Sie jede Entscheidung mittragen können.',
+        'Mit Philipp Haas-Köhler habe ich ma law gegründet. Unser Schwerpunkt ist das öffentliche Recht. Ich begleite Sie vom ersten Antrag bis zur Vertretung im Beschwerdeverfahren.',
       ],
       link: 'Mehr über meinen Werdegang',
       portraitAlt: 'Porträt von Dr. Metin Akyürek',
@@ -305,14 +304,14 @@ export const de: Dict = {
       },
       eyebrow: 'Tätigkeitsschwerpunkt',
       h1: 'Fremden- und Aufenthaltsrecht',
-      lead: 'Ob Erstantrag, Verlängerung oder Beschwerde: Ich berate und vertrete Sie in Verfahren nach dem Niederlassungs- und Aufenthaltsgesetz (NAG) und dem Fremdenpolizeigesetz (FPG) – vor der MA 35, dem Bundesamt für Fremdenwesen und Asyl (BFA) und den Verwaltungsgerichten.',
+      lead: 'Sie möchten in Österreich leben, arbeiten oder Ihre Familie nachholen. Ich prüfe mit Ihnen, welcher Aufenthaltstitel passt, welche Unterlagen Sie brauchen und was Sie bei einem ablehnenden Bescheid tun können.',
       sections: [
         {
           id: 'aufenthaltstitel',
           title: 'Aufenthaltstitel beantragen und verlängern',
           paragraphs: [
             'Welcher Aufenthaltstitel der richtige ist, hängt vom Zweck Ihres Aufenthalts ab: Arbeit, Familie, Ausbildung oder ein dauerhaftes Leben in Österreich. In Wien ist die MA 35 für Verfahren nach dem NAG zuständig.',
-            'Erstanträge sind grundsätzlich vor der Einreise bei der österreichischen Vertretungsbehörde im Ausland zu stellen; nur in bestimmten Fällen ist ein Antrag im Inland zulässig. Verlängerungsanträge müssen vor Ablauf des Titels eingebracht werden, frühestens drei Monate davor.',
+            'Den ersten Antrag stellen Sie in der Regel vor der Einreise bei der zuständigen österreichischen Vertretungsbehörde im Ausland. In bestimmten Fällen ist die Antragstellung in Österreich zulässig. Verlängerungsanträge müssen vor Ablauf des Titels eingebracht werden, frühestens drei Monate davor.',
           ],
           list: {
             intro: 'Ich unterstütze Sie bei',
@@ -364,6 +363,11 @@ export const de: Dict = {
           },
         },
         {
+          id: 'wartezeit',
+          title: 'Wenn die MA 35 noch nicht entschieden hat',
+          paragraphs: ['Halten Sie das Antragsdatum, Ihre Geschäftszahl und die bisherigen Schreiben bereit. Ich prüfe, ob Unterlagen fehlen, welche Entscheidungsfrist gilt und ob eine Säumnisbeschwerde in Betracht kommt.', 'Warten Sie auf die Einbürgerung? Hier finden Sie <a href="../staatsbuergerschaft/#saeumnis">Informationen zur Wartezeit im Staatsbürgerschaftsverfahren</a>.'],
+        },
+        {
           id: 'beschwerde',
           title: 'Bescheid erhalten? Beschwerde und Rechtsmittel',
           paragraphs: [
@@ -392,7 +396,7 @@ export const de: Dict = {
         },
       ],
       cta: {
-        title: 'Eine Frist läuft oder ein Antrag steht an?',
+        title: 'Brauchen Sie Hilfe bei einem Antrag oder Bescheid?',
         text: 'Schildern Sie mir kurz Ihre Situation. Ich sage Ihnen, welche Schritte jetzt sinnvoll sind.',
       },
     },
@@ -407,13 +411,13 @@ export const de: Dict = {
       },
       eyebrow: 'Tätigkeitsschwerpunkt',
       h1: 'Staats\u00adbürger\u00adschaft und Ein\u00adbürgerung in Wien',
-      lead: 'Die Einbürgerung ist für viele der letzte Schritt eines langen Weges. Ich berate Sie zu den Voraussetzungen, begleite Ihr Verfahren bei der MA 35 und vertrete Sie, wenn es stockt oder ein negativer Bescheid ergeht.',
+      lead: 'Ich prüfe mit Ihnen, ob Sie die Voraussetzungen für die österreichische Staatsbürgerschaft erfüllen. Wenn Sie bereits einen Antrag gestellt haben, unterstütze ich Sie bei Rückfragen der MA 35, bei Verzögerungen und bei einer Ablehnung.',
       sections: [
         {
           id: 'voraussetzungen',
           title: 'Voraussetzungen der Einbürgerung',
           paragraphs: [
-            'Das Staatsbürgerschaftsgesetz (StbG) verlangt grundsätzlich einen rechtmäßigen und ununterbrochenen Aufenthalt von zehn Jahren, davon mindestens fünf Jahre als Niedergelassener. In bestimmten Fällen ist eine Einbürgerung schon nach sechs Jahren möglich, etwa bei nachhaltiger persönlicher Integration oder für Ehepartner österreichischer Staatsbürger.',
+            'Ein häufiger Weg zur Einbürgerung setzt zehn Jahre rechtmäßigen und ununterbrochenen Aufenthalt voraus. Davon müssen Sie mindestens fünf Jahre in Österreich niedergelassen gewesen sein. Je nach Rechtsgrundlage gelten andere Voraussetzungen. In bestimmten Fällen ist eine Einbürgerung schon nach sechs Jahren möglich, etwa bei nachhaltiger persönlicher Integration oder für Ehepartner österreichischer Staatsbürger.',
           ],
           list: {
             intro: 'Außerdem müssen Sie unter anderem nachweisen:',
@@ -447,7 +451,7 @@ export const de: Dict = {
           title: 'Wenn das Verfahren zu lange dauert: Säumnisbeschwerde',
           paragraphs: [
             'Die Behörde muss grundsätzlich innerhalb von sechs Monaten über Ihren Antrag entscheiden (§ 73 AVG). Geschieht das nicht, kann Säumnisbeschwerde an das Verwaltungsgericht Wien erhoben werden (§ 8 VwGVG). Sie wird bei der MA 35 eingebracht; die Behörde kann den Bescheid dann noch innerhalb von drei Monaten nachholen, sonst entscheidet das Gericht.',
-            'Eine Säumnisbeschwerde ist kein Selbstläufer: Sie wird abgewiesen, wenn die Verzögerung nicht überwiegend auf die Behörde zurückgeht – etwa weil Unterlagen gefehlt haben. Ich prüfe deshalb vorher den Stand Ihres Verfahrens, wenn möglich durch Akteneinsicht.',
+            'Für eine erfolgreiche Säumnisbeschwerde muss die Verzögerung überwiegend auf ein Verschulden der Behörde zurückzuführen sein. Ich prüfe deshalb, was im Akt dokumentiert ist und ob noch Unterlagen fehlen.',
           ],
         },
         {
@@ -497,9 +501,9 @@ export const de: Dict = {
     lead: 'Rechtsanwalt in Wien mit den Schwerpunkten Fremden-, Aufenthalts- und Staatsbürgerschaftsrecht.',
     portraitAlt: 'Dr. Metin Akyürek, Rechtsanwalt, lächelnd im dunkelblauen Sakko',
     intro: [
-      'Ich bin seit 2013 selbständiger Rechtsanwalt. Meine Schwerpunkte liegen im Verwaltungsrecht und öffentlichen Wirtschaftsrecht, im Fremden- und Aufenthaltsrecht, im Staatsbürgerschaftsrecht und im Europarecht.',
+      'Gemeinsam mit Philipp Haas-Köhler habe ich ma law – Austrian Residency & Citizenship Advisory gegründet. Unsere Arbeit konzentriert sich auf das öffentliche Recht, insbesondere auf Aufenthalt und Staatsbürgerschaft.',
       'Vor meiner Tätigkeit als Rechtsanwalt war ich Universitätsassistent an der Universität Salzburg und Schriftführer am Verfassungsgerichtshof. Dort habe ich gelernt, wie Behörden und Höchstgerichte Verfahren prüfen – dieses Wissen setze ich heute für meine Mandantinnen und Mandanten ein.',
-      'Ausländische Unternehmerinnen und Unternehmer berate ich bei der Ansiedelung in Österreich.',
+      'Ich unterstütze auch Unternehmen bei Fragen zum Aufenthaltsrecht ihrer Beschäftigten.',
     ],
     focusTitle: 'Schwerpunkte',
     focus: [
@@ -517,7 +521,7 @@ export const de: Dict = {
       { when: '2010 – 2013', what: 'Rechtsanwaltsanwärter in Wirtschaftskanzleien' },
       { when: '2009 – 2012', what: 'Mitglied des Menschenrechtsbeirats' },
       {
-        when: 'seit 2009',
+        when: 'ab 2009',
         what: 'Lehrtätigkeit an der Universität Salzburg und der Donau-Universität Krems',
         tbc: 'aktueller Stand der Lehrtätigkeit',
       },
@@ -555,8 +559,8 @@ export const de: Dict = {
       },
     ],
     languagesTitle: 'Sprachen',
-    languagesText: 'Beratung auf Deutsch und Englisch.',
-    languagesTbc: 'Türkisch, Italienisch',
+    languagesText: 'Ich spreche Deutsch und Türkisch auf muttersprachlichem Niveau und nutze Englisch beruflich. Mein Profil führt außerdem Italienisch und Spanisch an.',
+    languagesTbc: 'Beratungssprachen',
     membershipTitle: 'Standesrecht',
     membershipText: 'Mitglied der Rechtsanwaltskammer Wien. Es gelten die Rechtsanwaltsordnung und die Richtlinien für die Ausübung des Rechtsanwaltsberufes.',
     cta: {
@@ -566,12 +570,14 @@ export const de: Dict = {
   },
 
   contact: {
+    meeting: 'Nennen Sie kurz Ihr Anliegen und fragen Sie nach dem Honorar für das Erstgespräch. Mit Ihrer Anfrage buchen Sie noch keinen Termin. Die Kanzlei meldet sich zur Abstimmung bei Ihnen.',
+    preview: 'In dieser Vorschau können Sie das Formular ausprobieren. Es werden keine Anfragen versendet.',
     eyebrow: 'Kontakt',
-    h1: 'Kontakt und Termin',
-    lead: 'Schildern Sie mir kurz Ihr Anliegen – telefonisch, per E-Mail oder über das Formular. Ich melde mich so bald wie möglich bei Ihnen.',
+    h1: 'Ihr Erstgespräch',
+    lead: 'Im Erstgespräch klären wir, wo Ihr Verfahren steht, welche Unterlagen fehlen und was Sie als Nächstes tun können.',
     deadlineHint: 'Läuft eine Frist, etwa nach Zustellung eines Bescheids? Dann rufen Sie bitte an.',
     detailsTitle: 'Kanzlei',
-    formTitle: 'Anfrage senden',
+    formTitle: 'Erstgespräch anfragen',
     mapTitle: 'Anfahrt',
   },
 
@@ -594,7 +600,7 @@ export const de: Dict = {
     deliveryDate: 'Zustelldatum des Bescheids',
     deliveryDateHint: 'Falls Sie einen Bescheid erhalten haben – daraus ergibt sich die Frist.',
     language: 'Bevorzugte Sprache',
-    languages: ['Deutsch', 'Englisch'],
+    languages: ['Deutsch', 'Englisch', 'Türkisch'],
     message: 'Ihre Nachricht',
     messageHint: 'Bitte senden Sie noch keine Dokumente und nur die Angaben, die für eine erste Einschätzung nötig sind.',
     consent: 'Einwilligung',
@@ -621,7 +627,7 @@ export const de: Dict = {
 
   map: {
     title: 'Lage der Kanzlei',
-    preview: 'Kartenvorschau: Köstlergasse 1, 1060 Wien',
+    preview: 'Goldene Inschrift „Köstlergasse 1“ über dem Hauseingang in Wien',
     button: 'Karte laden (OpenStreetMap)',
     consentText:
       'Beim Laden der Karte werden Daten, darunter Ihre IP-Adresse, an die OpenStreetMap Foundation übermittelt.',
@@ -667,10 +673,11 @@ export const de: Dict = {
     creditsPortrait: 'Porträt Dr. Metin Akyürek',
     creditsFonts:
       'Schriften: Source Serif 4 und Source Sans 3 (SIL Open Font License 1.1), lokal auf dieser Website gehostet.',
-    creditsStock: 'Weitere Bilder: keine.',
+    creditsStock: 'Hauseingang Köstlergasse 1. Für die Website verkleinert und als WebP bereitgestellt.',
   },
 
   privacy: {
+    previewHosting: 'Die öffentliche Vorschau wird über GitHub Pages bereitgestellt. Beim Seitenaufruf erhält GitHub Verbindungsdaten wie die IP-Adresse. Das Vorschauformular übermittelt keine Eingaben. Die folgenden Angaben zu Cloudflare und Resend betreffen den vorgesehenen Kanzleibetrieb.',
     h1: 'Datenschutzerklärung',
     updated: 'Stand: Dezember 2026',
     sections: [

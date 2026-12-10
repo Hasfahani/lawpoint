@@ -30,7 +30,7 @@ const schema = buildSchema({
   breadcrumbs,
 });
 
-const country = locale === 'de' ? firm.address.value.country : firm.address.value.countryEn;
+const country = locale === 'tr' ? 'Avusturya' : locale === 'de' ? firm.address.value.country : firm.address.value.countryEn;
 ---
 
 <BaseLayout locale={locale} pageKey="imprint" title={d.pages.imprint.title} description={d.pages.imprint.description} schema={schema}>
@@ -40,17 +40,17 @@ const country = locale === 'de' ? firm.address.value.country : firm.address.valu
     <dl class="rows">
       <div><dt>{r.owner}</dt><dd>{firm.legalName.value}</dd></div>
       <div><dt>{r.address}</dt><dd>{addressLine(locale)}, {country}</dd></div>
-      <div><dt>{r.legalForm}</dt><dd>{locale === 'de' ? firm.legalForm.value : 'Limited liability company (GmbH)'}</dd></div>
-      <div><dt>{r.seat}</dt><dd>{locale === 'de' ? firm.seat.value : 'Vienna'}</dd></div>
+      <div><dt>{r.legalForm}</dt><dd>{locale === 'tr' ? 'Limited şirket (GmbH)' : locale === 'de' ? firm.legalForm.value : 'Limited liability company (GmbH)'}</dd></div>
+      <div><dt>{r.seat}</dt><dd>{locale === 'tr' ? 'Viyana' : locale === 'de' ? firm.seat.value : 'Vienna'}</dd></div>
       <div><dt>{r.register}</dt><dd>{firm.registerNumber.value}</dd></div>
-      <div><dt>{r.registerCourt}</dt><dd>{locale === 'de' ? firm.registerCourt.value : 'Commercial Court of Vienna (Handelsgericht Wien)'}</dd></div>
-      <div><dt>{r.vatId}</dt><dd>{firm.vatId.value ?? ''}<Tbc note={r.vatId} fallback={d.ui.toBeAdded} /></dd></div>
+      <div><dt>{r.registerCourt}</dt><dd>{locale === 'tr' ? 'Viyana Ticaret Mahkemesi (Handelsgericht Wien)' : locale === 'de' ? firm.registerCourt.value : 'Commercial Court of Vienna (Handelsgericht Wien)'}</dd></div>
+      <div><dt>{r.vatId}</dt><dd>{firm.vatId.value ?? ''}<Tbc locale={locale} note={r.vatId} fallback={d.ui.toBeAdded} /></dd></div>
       <div>
         <dt>{r.contact}</dt>
         <dd>
-          {d.ui.phone}: <a href={firm.phone.value.href}>{firm.phone.value.display}</a><Tbc show={!firm.phone.confirmed} /><br />
-          {d.ui.fax}: {firm.fax.value.display}<Tbc show={!firm.fax.confirmed} /><br />
-          {d.ui.email}: <a href={`mailto:${firm.email.value}`}>{firm.email.value}</a><Tbc show={!firm.email.confirmed} />
+          {d.ui.phone}: <a href={firm.phone.value.href}>{firm.phone.value.display}</a><Tbc locale={locale} show={!firm.phone.confirmed} /><br />
+          {d.ui.fax}: {firm.fax.value.display}<Tbc locale={locale} show={!firm.fax.confirmed} /><br />
+          {d.ui.email}: <a href={`mailto:${firm.email.value}`}>{firm.email.value}</a><Tbc locale={locale} show={!firm.email.confirmed} />
         </dd>
       </div>
       <div><dt>{r.purpose}</dt><dd lang="de">{firm.purpose.value}</dd></div>
@@ -60,12 +60,12 @@ const country = locale === 'de' ? firm.address.value.country : firm.address.valu
       <div>
         <dt>{r.chamber}</dt>
         <dd>
-          <a href={firm.chamber.value.url} rel="noopener">{locale === 'de' ? firm.chamber.value.name : firm.chamber.value.nameEn}</a>
-          <Tbc show={!firm.chamber.confirmed} />
+          <a href={firm.chamber.value.url} rel="noopener">{locale === 'tr' ? 'Viyana Barosu' : locale === 'de' ? firm.chamber.value.name : firm.chamber.value.nameEn}</a>
+          <Tbc locale={locale} show={!firm.chamber.confirmed} />
         </dd>
       </div>
       <div><dt>{r.rules}</dt><dd set:html={r.rulesValue} /></div>
-      <div><dt>{r.insurance}</dt><dd>{firm.insurance.value ?? ''}<Tbc note={r.insurance} fallback={d.ui.toBeAdded} /></dd></div>
+      <div><dt>{r.insurance}</dt><dd>{firm.insurance.value ?? ''}<Tbc locale={locale} note={r.insurance} fallback={d.ui.toBeAdded} /></dd></div>
       <div><dt>{r.direction}</dt><dd>{r.directionValue}</dd></div>
     </dl>
 
@@ -75,9 +75,9 @@ const country = locale === 'de' ? firm.address.value.country : firm.address.valu
       <h2>{i.linksTitle}</h2>
       <p>{i.links}</p>
       <h2>{i.creditsTitle}</h2>
-      <p>{i.creditsPortrait}: {firm.portraitCredit.value ?? ''}<Tbc note={locale === 'de' ? 'Bildrechte' : 'image rights'} fallback={d.ui.toBeAdded} /></p>
+      <p>{i.creditsPortrait}: {firm.portraitCredit.value ?? ''}<Tbc locale={locale} note={locale === 'tr' ? 'Fotoğraf hakları' : locale === 'de' ? 'Bildrechte' : 'image rights'} fallback={d.ui.toBeAdded} /></p>
       <p>{i.creditsFonts}</p>
-      <p>{i.creditsStock}</p>
+      <p>{i.creditsStock} <a href="https://commons.wikimedia.org/wiki/File:Eingangkoestlergasse.jpg">Eingangkoestlergasse.jpg · Maclemo</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
     </div>
   </div>
 </BaseLayout>

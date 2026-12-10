@@ -34,7 +34,7 @@ const b = d.home.deadline;
       <CtaButton href={firm.phone.value.href} variant="secondary" icon="phone">
         <span><span class="visually-hidden">{b.call}: </span>{firm.phone.value.display}</span>
       </CtaButton>
-      <Tbc show={!firm.phone.confirmed} />
+      <Tbc locale={locale} show={!firm.phone.confirmed} />
     </div>
   </div>
 </aside>

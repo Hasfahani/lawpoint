@@ -7,16 +7,19 @@
  */
 import { DEMO_MODE, PRESENTATION_MODE } from '../config';
 
+import { t, type Locale } from '../i18n';
+
 interface Props {
+  locale: Locale;
   note?: string;
   show?: boolean;
   /** Neutral text shown in presentation mode where the value itself is missing. */
   fallback?: string;
 }
 
-const { note, show = true, fallback } = Astro.props;
+const { locale, note, show = true, fallback } = Astro.props;
 ---
 
 {
-  DEMO_MODE && show && (PRESENTATION_MODE ? fallback : <span class="tbc">[ZU BESTÄTIGEN{note ? `: ${note}` : ''}]</span>)
+  DEMO_MODE && show && (PRESENTATION_MODE ? fallback : <span class="tbc">[{t(locale).ui.tbc}{note ? `: ${note}` : ''}]</span>)
 }

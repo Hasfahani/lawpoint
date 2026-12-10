@@ -8,7 +8,7 @@ export const portrait = portraitOriginal;
  * Hero crop, 4:5 (large on desktop, small next to the caption on phones). The square original is trimmed at the sides only, so the face sits in
  * the upper third and head and glasses are never cut.
  */
-export const HERO_SIZES = '(min-width: 64rem) 26rem, (min-width: 40rem) 7rem, 5.5rem';
+export const HERO_SIZES = '(min-width: 72rem) 26rem, (min-width: 52rem) 39vw, 4.25rem';
 
 export function heroPortrait() {
   return getImage({

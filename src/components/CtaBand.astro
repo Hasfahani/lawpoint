@@ -27,7 +27,7 @@ const d = t(locale);
       <CtaButton href={firm.phone.value.href} variant="secondary" icon="phone">
         <span><span class="visually-hidden">{d.ui.call}: </span>{firm.phone.value.display}</span>
       </CtaButton>
-      <Tbc show={!firm.phone.confirmed} />
+      <Tbc locale={locale} show={!firm.phone.confirmed} />
     </div>
   </div>
 </section>

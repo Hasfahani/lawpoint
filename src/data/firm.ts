@@ -101,7 +101,7 @@ export const firm = {
   portraitCredit: { value: null, confirmed: false, source: 'Bildrechte nicht geklärt' } as Fact<string | null>,
 } as const;
 
-/** The only person named on the site. */
+/** Professional profile supplied by the firm’s website editor. */
 export const lawyer = {
   name: 'Dr. Metin Akyürek',
   honorificPrefix: 'Dr.',
@@ -110,9 +110,9 @@ export const lawyer = {
   alternateName: ['Metin Akyurek', 'Metin Akyuerek'],
   role: { value: 'Geschäftsführer und Gesellschafter', confirmed: false, source: REGISTER } as Fact<string>,
   alumniOf: 'Universität Salzburg',
-  /** Languages verified so far: German and English (website in both). Others from a directory only. */
-  languages: { value: ['de', 'en'], confirmed: false, source: DIRECTORY } as Fact<string[]>,
-  languagesToConfirm: ['Türkisch', 'Italienisch'],
+  profileUrl: 'https://www.linkedin.com/in/metin-akyuerek-b349baa1/',
+  languages: { value: ['de', 'en', 'tr', 'it', 'es'], confirmed: true, source: 'Public professional profile, supplied 11.12.2026. Levels specified for DE, EN and TR only.' } as Fact<string[]>,
+  languagesToConfirm: ['Italienisch und Spanisch als Beratungssprachen'],
   publication: {
     title:
       'Die Ausübung des „Freizügigkeitsrechtes“ als Maßstab für die Rechtsstellung drittstaatsangehöriger Familienmitglieder',
@@ -130,5 +130,5 @@ export const lawyer = {
 /** Formatted single-line address, e.g. for the footer. */
 export function addressLine(locale: 'de' | 'en' | string = 'de'): string {
   const a = firm.address.value;
-  return `${a.street}, ${a.postalCode} ${locale === 'de' ? a.locality : a.localityEn}`;
+  return `${a.street}, ${a.postalCode} ${locale === 'tr' ? 'Viyana' : locale === 'de' ? a.locality : a.localityEn}`;
 }

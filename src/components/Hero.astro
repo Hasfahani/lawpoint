@@ -1,234 +1,86 @@
 ---
-/**
- * Home hero.
- *   head:  practice-area line (keywords) + outcome-focused headline, both inside the H1
- *   media: portrait with a one-line caption – on phones a small portrait right under the H1,
- *          on large screens the big 4:5 portrait on the right
- *   body:  lead, primary CTA + phone, reassurance row (confidential · reply · languages)
- * The portrait is the LCP image: fetchpriority high, eager, preloaded by the layout.
- */
 import type { GetImageResult } from 'astro';
-import { firm, lawyer } from '../data/firm';
 import { t, type Locale } from '../i18n';
 import { pathFor } from '../i18n/routes';
 import CtaButton from './CtaButton.astro';
 import Icon from './Icon.astro';
-import Tbc from './Tbc.astro';
 
-interface Props {
-  locale: Locale;
-  image: GetImageResult;
-}
-
+interface Props { locale: Locale; image: GetImageResult }
 const { locale, image } = Astro.props;
 const d = t(locale);
 const h = d.home.hero;
-const r = h.reassurance;
 ---
 
 <section class="hero" aria-labelledby="hero-titel">
   <div class="container hero__grid">
     <div class="hero__head">
-      <h1 id="hero-titel">
-        <span class="eyebrow hero__kicker">{h.eyebrow}</span><span class="visually-hidden">: </span>
-        <span class="hero__title">{h.h1}</span>
-      </h1>
+      <span class="eyebrow">{h.eyebrow}</span>
+      <h1 id="hero-titel">{h.h1}</h1>
     </div>
-
     <figure class="hero__media">
-      <img
-        src={image.src}
-        srcset={image.srcSet.attribute}
-        sizes={image.attributes.sizes}
-        width={image.attributes.width}
-        height={image.attributes.height}
-        alt={h.portraitAlt}
-        fetchpriority="high"
-        loading="eager"
-        decoding="async"
-      />
-      <figcaption class="hero__caption">
-        <span class="hero__name">{h.caption.name}</span>
-        <span class="hero__line">{h.caption.line}</span>
+      <img src={image.src} srcset={image.srcSet.attribute} sizes={image.attributes.sizes}
+        width={image.attributes.width} height={image.attributes.height} alt={h.portraitAlt}
+        fetchpriority="high" loading="eager" decoding="async" />
+      <figcaption>
+        <a href={pathFor(locale, 'about')}>{h.caption.name}</a>
+        <span>{h.caption.line}</span>
       </figcaption>
     </figure>
-
     <div class="hero__body">
       <p class="lead">{h.lead}</p>
-
-      <div class="btn-row hero__ctas">
+      <nav class="routes" aria-label={h.routesLabel}>
+        {h.routes.map((route) => (
+          <a href={pathFor(locale, `practice/${route.practice}`, route.anchor)}>
+            {route.label}<Icon name="arrow" size={18} />
+          </a>
+        ))}
+      </nav>
+      <div class="btn-row hero__actions">
         <CtaButton href={pathFor(locale, 'contact', 'anfrage')} icon="arrow">{d.ui.appointment}</CtaButton>
-        <CtaButton href={firm.phone.value.href} variant="secondary" icon="phone">
-          <span><span class="visually-hidden">{d.ui.call}: </span>{firm.phone.value.display}</span>
-        </CtaButton>
+        <a class="fees" href="#kosten">{h.feeLink}</a>
       </div>
-      <Tbc show={!firm.phone.confirmed} note={d.ui.phone} />
-
-      <ul class="hero__assure" role="list">
-        <li><Icon name="lock" size={20} /><span>{r.confidential}</span></li>
-        <li>
-          <Icon name="clock" size={20} />
-          <span>{r.response} <Tbc show={!firm.responseTime.confirmed} note={r.responseTbc} /></span>
-        </li>
-        <li>
-          <Icon name="speech" size={20} />
-          <span>{r.languages} <Tbc show={!lawyer.languages.confirmed} note={r.languagesTbc} /></span>
-        </li>
-      </ul>
     </div>
   </div>
 </section>
 
 <style>
-  .hero {
-    padding-block: clamp(2rem, 5vw, 5rem) clamp(2.5rem, 5vw, 4.5rem);
-    background: var(--c-paper);
+  .hero { border-bottom: 1px solid var(--c-line); padding-block: clamp(1.45rem, 5vw, 4.5rem); }
+  .hero__grid { display: grid; grid-template-areas: 'head' 'media' 'body'; gap: 1rem; }
+  .hero__head { grid-area: head; min-width: 0; }
+  .hero h1 { margin-top: .4rem; max-width: 17ch; font-size: clamp(2.15rem, 1.32rem + 3.2vw, 4.25rem); line-height: 1.05; letter-spacing: -.035em; }
+  .hero__body { grid-area: body; max-width: 36rem; }
+  .hero__body .lead { font-size: clamp(1.08rem, 1.02rem + .35vw, 1.3rem); line-height: 1.48; }
+  .hero__media { grid-area: media; display: flex; gap: .85rem; align-items: center; margin: 0; }
+  .hero__media img { width: 4.25rem; height: 4.8rem; object-fit: cover; object-position: center 22%; border-radius: 2px; }
+  figcaption { display: grid; gap: .15rem; color: var(--c-muted); font-size: .92rem; line-height: 1.35; }
+  figcaption a { width: fit-content; color: var(--c-navy); font: 600 1.12rem/1.2 var(--ff-serif); text-decoration: none; }
+  figcaption a:hover { text-decoration: underline; }
+  .routes { display: grid; margin-block: 1.1rem; border-top: 1px solid var(--c-line); }
+  .routes a { display: flex; align-items: center; justify-content: space-between; gap: .65rem; min-height: 44px; padding: .45rem .15rem; border-bottom: 1px solid var(--c-line); color: var(--c-navy); font-size: 1.05rem; font-weight: 600; text-decoration: none; }
+  .routes a:hover { background: var(--c-stone); text-decoration: underline; }
+  .routes :global(svg) { flex-shrink: 0; color: var(--c-brass); }
+  .hero__actions { align-items: center; gap: .35rem 1rem; }
+  .fees { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
+  @media (max-width: 51.99rem) {
+    .hero h1 { max-width: 22ch; }
+    .hero__actions { flex-direction: row; }
   }
-
-  .hero__grid {
-    display: grid;
-    grid-template-areas: 'head' 'media' 'body';
-    gap: var(--s-5);
+  @media (max-height: 700px) and (max-width: 40rem) {
+    .hero { padding-block: 1rem; }
+    .hero__grid { gap: .65rem; }
+    .hero__media img { width: 3.15rem; height: 3.75rem; }
+    .hero__body { display: flex; flex-direction: column; }
+    .hero__actions { order: 1; margin-block-start: .7rem; }
+    .routes { order: 2; margin-block: .45rem 0; }
   }
-
-  .hero__head {
-    grid-area: head;
-  }
-  .hero__media {
-    grid-area: media;
-  }
-  .hero__body {
-    grid-area: body;
-  }
-
-  /* H1: keyword line + outcome headline. Never break inside a word. */
-  h1 {
-    hyphens: manual;
-    overflow-wrap: normal;
-  }
-
-  .hero__kicker {
-    margin-block-end: var(--s-4);
-    font-size: var(--fs-eyebrow);
-    line-height: 1.4;
-  }
-
-  /* Phones: brass rule above the line, so the long compound has the full width */
-  @media (max-width: 39.99rem) {
-    .hero__kicker {
-      display: block;
-    }
-    .hero__kicker::before {
-      display: block;
-      margin-block-end: var(--s-3);
-    }
-  }
-
-  .hero__title {
-    display: block;
-    text-wrap: balance;
-  }
-
-  /* Phones and tablets: small portrait with caption right under the H1 */
-  .hero__media {
-    display: flex;
-    align-items: center;
-    gap: var(--s-4);
-    margin: 0;
-  }
-
-  .hero__media img {
-    flex: none;
-    width: 5.5rem;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    /* face and glasses always fully visible */
-    object-position: 50% 20%;
-    border-radius: var(--radius);
-    background: var(--c-stone);
-  }
-
-  @media (min-width: 40rem) {
-    .hero__media img {
-      width: 7rem;
-    }
-  }
-
-  .hero__caption {
-    display: grid;
-    gap: 0.15rem;
-    padding-inline-start: var(--s-4);
-    border-inline-start: 3px solid var(--c-brass-light);
-    font-size: var(--fs-small);
-    line-height: 1.4;
-    color: var(--c-muted);
-  }
-
-  .hero__name {
-    font-family: var(--ff-serif);
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: var(--c-navy);
-  }
-
-  .hero__ctas {
-    margin-block-start: var(--s-6);
-  }
-
-  .hero__assure {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-3) var(--s-6);
-    margin: var(--s-6) 0 0;
-    padding: var(--s-4) 0 0;
-    border-block-start: 1px solid var(--c-line);
-    list-style: none;
-    font-size: var(--fs-small);
-    color: var(--c-muted);
-  }
-
-  .hero__assure li {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--s-2);
-  }
-
-  .hero__assure :global(svg) {
-    flex: none;
-    margin-block-start: 0.1rem;
-    color: var(--c-brass);
-  }
-
-  /* Large screens: text left, big portrait right */
-  @media (min-width: 64rem) {
-    .hero__grid {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      grid-template-rows: auto 1fr;
-      grid-template-areas:
-        'head media'
-        'body media';
-      column-gap: clamp(2rem, 5vw, 4rem);
-      row-gap: var(--s-5);
-    }
-
-    .hero__head {
-      align-self: end;
-    }
-
-    .hero__media {
-      flex-direction: column;
-      align-items: stretch;
-      justify-self: end;
-      align-self: center;
-      width: min(100%, 26rem);
-    }
-
-    .hero__media img {
-      width: 100%;
-    }
-
-    .hero__caption {
-      margin-block-start: var(--s-2);
-    }
+  @media (min-width: 52rem) {
+    .hero__grid { grid-template-columns: minmax(0, 1.22fr) minmax(0, .88fr); grid-template-rows: auto auto; grid-template-areas: 'head media' 'body media'; align-items: center; column-gap: clamp(2.5rem, 6vw, 6rem); row-gap: 1.1rem; }
+    .hero__head { align-self: end; }
+    .hero__body { align-self: start; }
+    .hero__media { display: grid; justify-self: end; width: min(100%, 26rem); gap: 1rem; }
+    .hero__media img { width: 100%; height: auto; aspect-ratio: 4 / 4.6; object-position: center 23%; }
+    figcaption { border-inline-start: 2px solid var(--c-brass); padding-inline-start: .85rem; }
+    .routes { margin-block: 1.35rem 1.5rem; }
+    .routes a { min-height: 47px; }
   }
 </style>

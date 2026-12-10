@@ -1,4 +1,5 @@
 ---
+import { DEMO_MODE } from '../config';
 import ContactBlock from '../components/ContactBlock.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Icon from '../components/Icon.astro';
@@ -39,7 +40,7 @@ const schema = buildSchema({
       <Icon name="clock" size={22} />
       <span>
         {c.deadlineHint}{' '}
-        <a href={firm.phone.value.href}>{firm.phone.value.display}</a><Tbc show={!firm.phone.confirmed} />
+        <a href={firm.phone.value.href}>{firm.phone.value.display}</a><Tbc locale={locale} show={!firm.phone.confirmed} />
       </span>
     </p>
   </PageHeader>
@@ -47,6 +48,9 @@ const schema = buildSchema({
   <div class="container contact">
     <section class="contact__form" id="anfrage" aria-labelledby="anfrage-titel">
       <h2 id="anfrage-titel">{c.formTitle}</h2>
+      <p class="meeting">{c.meeting}</p>
+      <p class="alternatives"><a href={firm.phone.value.href}>{firm.phone.value.display}</a> · <a href={`mailto:${firm.email.value}`}>{d.ui.writeEmail}</a></p>
+      {DEMO_MODE && <p class="preview-note">{c.preview}</p>}
       <ContactForm locale={locale} />
     </section>
 
@@ -64,6 +68,9 @@ const schema = buildSchema({
 </BaseLayout>
 
 <style>
+  .meeting { max-width: 57ch; }
+  .alternatives { margin-block: .6rem 1.4rem; }
+  .preview-note { font-size: .97rem; padding: .65rem 1rem; border-inline-start: 2px solid var(--c-brass); margin-block-end: 1.5rem; background: var(--c-stone); }
   .deadline {
     display: flex;
     gap: var(--s-3);
