@@ -173,7 +173,7 @@ export const en: Dict = {
           text: 'Bar examination passed with distinction in 2012, independent lawyer since 2013',
         },
       ],
-      sourceNote: 'Full details on the page',
+      sourceNote: 'Full background and publications',
     },
 
     process: {
@@ -694,6 +694,7 @@ export const en: Dict = {
         ],
       },
       {
+        id: 'karte',
         title: '7. Map (OpenStreetMap)',
         paragraphs: [
           'On the contact page and the home page you can load a map from OpenStreetMap. The map is loaded only when you click “Load map”. Data, in particular your IP address, is then transmitted to the OpenStreetMap Foundation, St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, United Kingdom.',

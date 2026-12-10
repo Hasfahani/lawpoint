@@ -262,6 +262,6 @@ export interface Dict {
     h1: string;
     updated: string;
     /** Each section: title + HTML paragraphs */
-    sections: Array<{ title: string; paragraphs: string[] }>;
+    sections: Array<{ id?: string; title: string; paragraphs: string[] }>;
   };
 }

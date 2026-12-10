@@ -1,0 +1,134 @@
+---
+/**
+ * Home hero: eyebrow, H1, lead, primary CTA + phone, credentials line, portrait (4:5).
+ * The portrait is the LCP image: fetchpriority high, eager, preloaded by the layout.
+ */
+import type { GetImageResult } from 'astro';
+import { firm } from '../data/firm';
+import { t, type Locale } from '../i18n';
+import { pathFor } from '../i18n/routes';
+import CtaButton from './CtaButton.astro';
+import Tbc from './Tbc.astro';
+
+interface Props {
+  locale: Locale;
+  image: GetImageResult;
+}
+
+const { locale, image } = Astro.props;
+const d = t(locale);
+const h = d.home.hero;
+---
+
+<section class="hero" aria-labelledby="hero-titel">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <span class="eyebrow">{h.eyebrow}</span>
+      <h1 id="hero-titel">{h.h1}</h1>
+      <p class="lead hero__lead">{h.lead}</p>
+
+      <div class="btn-row hero__ctas">
+        <CtaButton href={pathFor(locale, 'contact', 'anfrage')} icon="arrow">{d.ui.appointment}</CtaButton>
+        <CtaButton href={firm.phone.value.href} variant="secondary" icon="phone">
+          <span><span class="visually-hidden">{d.ui.call}: </span>{firm.phone.value.display}</span>
+        </CtaButton>
+      </div>
+      <Tbc show={!firm.phone.confirmed} note={d.ui.phone} />
+
+      <ul class="hero__creds" role="list">
+        {h.credentials.map((c) => <li>{c}</li>)}
+      </ul>
+    </div>
+
+    <div class="hero__media">
+      <img
+        src={image.src}
+        srcset={image.srcSet.attribute}
+        sizes={image.attributes.sizes}
+        width={image.attributes.width}
+        height={image.attributes.height}
+        alt={h.portraitAlt}
+        fetchpriority="high"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3rem, 6vw, 5.5rem);
+    background: var(--c-paper);
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  @media (min-width: 64rem) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+
+  .hero__lead {
+    margin-block-start: var(--s-5);
+  }
+
+  .hero__ctas {
+    margin-block-start: var(--s-6);
+  }
+
+  .hero__creds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+    margin-block-start: var(--s-6);
+    padding: var(--s-4) 0 0;
+    border-block-start: 1px solid var(--c-line);
+    list-style: none;
+    font-size: var(--fs-small);
+    color: var(--c-muted);
+  }
+
+  .hero__creds li {
+    position: relative;
+    padding-inline-start: 0.9rem;
+  }
+
+  .hero__creds li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.62em;
+    width: 0.4rem;
+    height: 0.4rem;
+    background: var(--c-brass);
+    border-radius: 50%;
+  }
+
+  .hero__media {
+    justify-self: center;
+    width: min(100%, 22rem);
+  }
+
+  @media (min-width: 64rem) {
+    .hero__media {
+      justify-self: end;
+      width: min(100%, 27rem);
+    }
+  }
+
+  .hero__media img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    /* face and glasses always fully visible */
+    object-position: 50% 20%;
+    border-radius: var(--radius);
+    background: var(--c-stone);
+  }
+</style>

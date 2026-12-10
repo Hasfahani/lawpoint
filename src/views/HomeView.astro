@@ -1,0 +1,383 @@
+---
+/**
+ * Homepage – section order fixed by the design system (research/notes.md):
+ * Hero · Situations · Credentials · Process · Costs · About · (Team, off) · FAQ · Location
+ */
+import ContactBlock from '../components/ContactBlock.astro';
+import CtaButton from '../components/CtaButton.astro';
+import Faq from '../components/Faq.astro';
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
+import MapConsent from '../components/MapConsent.astro';
+import PracticeAreaCard from '../components/PracticeAreaCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import Section from '../components/Section.astro';
+import Tbc from '../components/Tbc.astro';
+import TeamSection from '../components/TeamSection.astro';
+import { lawyer } from '../data/firm';
+import { t, type Locale } from '../i18n';
+import { absoluteUrl, pathFor } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { heroPortrait, squarePortrait } from '../lib/images';
+import { buildSchema } from '../lib/schema';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const h = d.home;
+
+const hero = await heroPortrait();
+const small = await squarePortrait('small');
+
+const schema = buildSchema({
+  locale,
+  pageKey: 'home',
+  title: d.pages.home.title,
+  description: d.pages.home.description,
+  breadcrumbs: [{ name: d.ui.home, path: pathFor(locale, 'home') }],
+  faq: h.faq,
+  imageUrl: absoluteUrl(hero.src),
+});
+---
+
+<BaseLayout
+  locale={locale}
+  pageKey="home"
+  title={d.pages.home.title}
+  description={d.pages.home.description}
+  schema={schema}
+  preloadImage={{ href: hero.src, srcset: hero.srcSet.attribute, sizes: String(hero.attributes.sizes) }}
+>
+  <!-- 1 Hero -->
+  <Hero locale={locale} image={hero} />
+
+  <!-- 2 Situations -->
+  <Section id="schwerpunkte" tone="stone" eyebrow={h.situations.eyebrow} title={h.situations.title} intro={h.situations.intro}>
+    <ul class="cards" role="list">
+      {
+        h.situations.items.map((item) => (
+          <li>
+            <PracticeAreaCard
+              title={item.title}
+              text={item.text}
+              icon={item.icon}
+              href={pathFor(locale, `practice/${item.practice}`, item.anchor)}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <!-- 3 Credentials -->
+  <Section id="werdegang" tone="navy" eyebrow={h.credentials.eyebrow} title={h.credentials.title} intro={h.credentials.intro}>
+    <ul class="creds" role="list">
+      {
+        h.credentials.items.map((c) => (
+          <li>
+            <h3>{c.label}</h3>
+            <p set:html={c.text} />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="creds__more">
+      <a href={pathFor(locale, 'about')}>{h.credentials.sourceNote}</a>
+    </p>
+  </Section>
+
+  <!-- 4 Process -->
+  <Section id="ablauf" tone="paper" eyebrow={h.process.eyebrow} title={h.process.title} intro={h.process.intro}>
+    <ProcessSteps steps={h.process.steps} />
+    <div class="bring">
+      <h3>{h.process.bringTitle}</h3>
+      <ul class="bring__list" role="list">
+        {
+          h.process.bring.map((b) => (
+            <li>
+              <Icon name="check" size={20} />
+              <span>{b}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="bring__note">{h.process.bringNote}</p>
+    </div>
+  </Section>
+
+  <!-- 5 Costs -->
+  <Section id="kosten" tone="stone" eyebrow={h.costs.eyebrow} title={h.costs.title} intro={h.costs.intro}>
+    <ul class="models" role="list">
+      {
+        h.costs.models.map((m) => (
+          <li class="model">
+            <h3>{m.title}</h3>
+            <p>{m.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="costs__notes prose">
+      <p>{h.costs.fees}</p>
+      <p>{h.costs.firstMeeting} <Tbc note={h.costs.tbcNote} /></p>
+    </div>
+  </Section>
+
+  <!-- 6 About -->
+  <Section id="ueber-mich" tone="paper">
+    <div class="about">
+      <img
+        class="about__img"
+        src={small.src}
+        srcset={small.srcSet.attribute}
+        sizes={String(small.attributes.sizes)}
+        width={small.attributes.width}
+        height={small.attributes.height}
+        alt={h.about.portraitAlt}
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="about__text">
+        <span class="eyebrow">{h.about.eyebrow}</span>
+        <h2 id="ueber-mich-titel">{h.about.title}</h2>
+        <div class="prose">
+          {h.about.paragraphs.map((p) => <p set:html={p} />)}
+          <p>
+            <strong>{h.about.languagesLabel}:</strong> {h.about.languages}
+            <Tbc show={!lawyer.languages.confirmed} note={h.about.languagesTbc} />
+          </p>
+        </div>
+        <p class="about__link">
+          <a href={pathFor(locale, 'about')}>{h.about.link}</a>
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- (optional) Team – switched off via FEATURES.team -->
+  <TeamSection />
+
+  <!-- 7 FAQ -->
+  <Section id="fragen" tone="stone" eyebrow={d.ui.faqEyebrow} title={d.ui.faqTitle}>
+    <Faq items={h.faq} note={d.ui.faqNote} />
+  </Section>
+
+  <!-- 8 Location & contact -->
+  <Section id="kontakt" tone="paper" eyebrow={h.location.eyebrow} title={h.location.title} intro={h.location.intro}>
+    <div class="location">
+      <div class="location__info">
+        <ContactBlock locale={locale} />
+        <div class="btn-row location__cta">
+          <CtaButton href={pathFor(locale, 'contact', 'anfrage')} icon="arrow">{d.ui.appointment}</CtaButton>
+        </div>
+        <p class="location__privacy small">{h.location.privacyNote}</p>
+      </div>
+      <MapConsent locale={locale} />
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .cards {
+    display: grid;
+    gap: var(--s-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 40rem) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .cards {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .cards > li {
+      grid-column: span 2;
+    }
+    .cards > li:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+  }
+
+  /* Credentials band */
+  .creds {
+    display: grid;
+    gap: var(--s-6) var(--s-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 40rem) {
+    .creds {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .creds {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .creds li {
+    padding-block-start: var(--s-4);
+    border-block-start: 2px solid var(--c-brass-light);
+  }
+
+  .creds h3 {
+    margin-block-end: var(--s-2);
+    font-size: 1.25rem;
+  }
+
+  .creds p {
+    font-size: 1.0625rem;
+  }
+
+  .creds__more {
+    margin-block-start: var(--s-7);
+    font-weight: 600;
+  }
+
+  /* What to bring */
+  .bring {
+    margin-block-start: var(--s-8);
+    padding: var(--s-6);
+    background: var(--c-white);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    max-width: 52rem;
+  }
+
+  .bring h3 {
+    font-size: 1.35rem;
+  }
+
+  .bring__list {
+    display: grid;
+    gap: var(--s-3);
+    margin: var(--s-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bring__list li {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: var(--s-3);
+  }
+
+  .bring__list :global(svg) {
+    margin-block-start: 0.25rem;
+    color: var(--c-brass);
+  }
+
+  .bring__note {
+    margin-block-start: var(--s-4);
+    color: var(--c-muted);
+  }
+
+  /* Costs */
+  .models {
+    display: grid;
+    gap: var(--s-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .models {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .model {
+    padding: var(--s-5);
+    background: var(--c-white);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+  }
+
+  .model h3 {
+    margin-block-end: var(--s-2);
+    font-size: 1.25rem;
+  }
+
+  .model p {
+    color: var(--c-muted);
+    font-size: 1.0625rem;
+  }
+
+  .costs__notes {
+    margin-block-start: var(--s-6);
+  }
+
+  /* About */
+  .about {
+    display: grid;
+    gap: var(--s-6);
+    align-items: start;
+  }
+
+  @media (min-width: 40rem) {
+    .about {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      gap: var(--s-7);
+    }
+  }
+
+  .about__img {
+    width: 10rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 25%;
+    border-radius: var(--radius);
+    background: var(--c-stone);
+  }
+
+  @media (min-width: 40rem) {
+    .about__img {
+      width: 14rem;
+    }
+  }
+
+  .about__text h2 {
+    margin-block-end: var(--s-4);
+  }
+
+  .about__link {
+    margin-block-start: var(--s-5);
+    font-weight: 600;
+  }
+
+  /* Location */
+  .location {
+    display: grid;
+    gap: var(--s-7);
+  }
+
+  @media (min-width: 64rem) {
+    .location {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+    }
+  }
+
+  .location__cta {
+    margin-block-start: var(--s-6);
+  }
+
+  .location__privacy {
+    margin-block-start: var(--s-4);
+    color: var(--c-muted);
+  }
+</style>

@@ -12,7 +12,7 @@ import type { FaqItem } from '../i18n/types';
  * All values come from src/data/firm.ts and the language files.
  */
 
-const stripHtml = (s: string) => s.replace(/<[^>]+>/g, '').replace(/ /g, ' ');
+const stripHtml = (s: string) => s.replace(/<[^>]+>/g, '').replace(/ /g, ' ').replace(/­/g, '');
 
 export function buildSchema(opts: {
   locale: Locale;
@@ -56,7 +56,7 @@ export function buildSchema(opts: {
       { '@type': 'Country', name: 'Österreich' },
     ],
     knowsLanguage: lawyer.languages.value,
-    knowsAbout: practiceAreas.map((p) => d.practice[p.key].h1),
+    knowsAbout: practiceAreas.map((p) => stripHtml(d.practice[p.key].h1)),
     founder: { '@id': personId },
     employee: { '@id': personId },
     ...(imageUrl ? { image: imageUrl } : {}),

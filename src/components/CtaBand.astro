@@ -1,0 +1,64 @@
+---
+/** Closing call to action on navy: appointment + phone. */
+import { firm } from '../data/firm';
+import { t, type Locale } from '../i18n';
+import { pathFor } from '../i18n/routes';
+import CtaButton from './CtaButton.astro';
+import Tbc from './Tbc.astro';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  text: string;
+}
+
+const { locale, title, text } = Astro.props;
+const d = t(locale);
+---
+
+<section class="ctaband on-navy" aria-labelledby="cta-titel">
+  <div class="container ctaband__inner">
+    <div>
+      <h2 id="cta-titel">{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="btn-row">
+      <CtaButton href={pathFor(locale, 'contact', 'anfrage')} icon="arrow">{d.ui.appointment}</CtaButton>
+      <CtaButton href={firm.phone.value.href} variant="secondary" icon="phone">
+        <span><span class="visually-hidden">{d.ui.call}: </span>{firm.phone.value.display}</span>
+      </CtaButton>
+      <Tbc show={!firm.phone.confirmed} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .ctaband {
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+    background: var(--c-navy);
+    color: var(--c-on-navy-muted);
+  }
+
+  .ctaband h2 {
+    color: var(--c-on-navy);
+    font-size: clamp(1.6rem, 1.4rem + 1vw, 2.1rem);
+  }
+
+  .ctaband p {
+    margin-block-start: var(--s-3);
+    font-size: var(--fs-lead);
+    max-width: 38rem;
+  }
+
+  .ctaband__inner {
+    display: grid;
+    gap: var(--s-6);
+    align-items: center;
+  }
+
+  @media (min-width: 64rem) {
+    .ctaband__inner {
+      grid-template-columns: 1fr auto;
+    }
+  }
+</style>

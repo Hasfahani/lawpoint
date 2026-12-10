@@ -1,7 +1,12 @@
 ---
+/**
+ * One route for all pages in all languages. Paths come from the language files
+ * (slugs) and src/data/practice-areas.ts – see src/i18n/routes.ts.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { t, type Locale } from '../i18n';
 import { allRoutes, type PageKey } from '../i18n/routes';
+import HomeView from '../views/HomeView.astro';
 
 export function getStaticPaths() {
   return allRoutes().map((r) => ({
@@ -13,6 +18,12 @@ export function getStaticPaths() {
 const { locale, pageKey } = Astro.props as { locale: Locale; pageKey: PageKey };
 const d = t(locale);
 ---
-<BaseLayout locale={locale} pageKey={pageKey} title={d.pages.home.title} description={d.pages.home.description}>
-  <h1>{pageKey}</h1>
-</BaseLayout>
+
+{pageKey === 'home' && <HomeView locale={locale} />}
+{
+  pageKey !== 'home' && (
+    <BaseLayout locale={locale} pageKey={pageKey} title={d.pages.home.title} description={d.pages.home.description}>
+      <h1>{pageKey}</h1>
+    </BaseLayout>
+  )
+}

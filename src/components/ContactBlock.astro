@@ -1,0 +1,123 @@
+---
+/** Address, phone, email, office hours and public transport – from src/data/firm.ts. */
+import { firm } from '../data/firm';
+import { t, type Locale } from '../i18n';
+import Icon from './Icon.astro';
+import Tbc from './Tbc.astro';
+
+interface Props {
+  locale: Locale;
+  showName?: boolean;
+}
+
+const { locale, showName = true } = Astro.props;
+const d = t(locale);
+const a = firm.address.value;
+---
+
+<div class="cblock">
+  {showName && <p class="cblock__name">{firm.legalName.value}</p>}
+  <ul class="cblock__list" role="list">
+    <li>
+      <Icon name="pin" size={22} />
+      <div>
+        <span class="cblock__label">{d.ui.address}</span>
+        <address>
+          {a.street}<br />
+          {a.postalCode} {locale === 'de' ? a.locality : a.localityEn}, {locale === 'de' ? a.country : a.countryEn}
+        </address>
+      </div>
+    </li>
+    <li>
+      <Icon name="phone" size={22} />
+      <div>
+        <span class="cblock__label">{d.ui.phone}</span>
+        <a href={firm.phone.value.href}>{firm.phone.value.display}</a><Tbc show={!firm.phone.confirmed} />
+      </div>
+    </li>
+    <li>
+      <Icon name="mail" size={22} />
+      <div>
+        <span class="cblock__label">{d.ui.email}</span>
+        <a href={`mailto:${firm.email.value}`}>{firm.email.value}</a><Tbc show={!firm.email.confirmed} />
+      </div>
+    </li>
+    <li>
+      <Icon name="clock" size={22} />
+      <div>
+        <span class="cblock__label">{d.ui.hours}</span>
+        {
+          firm.openingHours.value.length > 0 ? (
+            firm.openingHours.value.map((h) => (
+              <span class="cblock__line">
+                {h.days.join(', ')}: {h.opens}–{h.closes}
+              </span>
+            ))
+          ) : (
+            <Tbc note={d.ui.hoursMissing} />
+          )
+        }
+      </div>
+    </li>
+    <li>
+      <Icon name="transit" size={22} />
+      <div>
+        <span class="cblock__label">{d.ui.transit}</span>
+        {firm.transit.value}<Tbc show={!firm.transit.confirmed} />
+      </div>
+    </li>
+  </ul>
+</div>
+
+<style>
+  .cblock__name {
+    margin-block-end: var(--s-4);
+    font-family: var(--ff-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--c-navy);
+  }
+
+  .cblock__list {
+    display: grid;
+    gap: var(--s-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cblock__list li {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: var(--s-3);
+    align-items: start;
+  }
+
+  .cblock__list :global(svg) {
+    margin-block-start: 0.15rem;
+    color: var(--c-brass);
+  }
+
+  .cblock__label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  .cblock__line {
+    display: block;
+  }
+
+  .cblock a {
+    display: inline-block;
+    padding-block: 0.15rem;
+    font-weight: 600;
+  }
+</style>

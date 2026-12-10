@@ -1,0 +1,36 @@
+---
+/**
+ * Optional team section – switched off (FEATURES.team = false in src/config.ts).
+ * Removed from the homepage on 10.12.2026. When switched on it shows only neutral
+ * [PLATZHALTER] cards; no names, no stock faces.
+ */
+import { FEATURES } from '../config';
+import Section from './Section.astro';
+import TeamPlaceholderCard from './TeamPlaceholderCard.astro';
+
+interface Props {
+  count?: number;
+}
+
+const { count = 3 } = Astro.props;
+---
+
+{
+  FEATURES.team && (
+    <Section id="team" tone="paper" eyebrow="Team" title="[PLATZHALTER: Überschrift Team]">
+      <div class="team-grid">
+        {Array.from({ length: count }, () => (
+          <TeamPlaceholderCard />
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+<style>
+  .team-grid {
+    display: grid;
+    gap: var(--s-5);
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  }
+</style>

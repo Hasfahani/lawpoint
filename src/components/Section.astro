@@ -1,0 +1,82 @@
+---
+/** Page section with optional eyebrow, heading (h2) and intro. Tone = background. */
+interface Props {
+  id?: string;
+  tone?: 'paper' | 'stone' | 'navy';
+  eyebrow?: string;
+  title?: string;
+  intro?: string;
+  class?: string;
+  narrowHead?: boolean;
+}
+
+const { id, tone = 'paper', eyebrow, title, intro, class: className, narrowHead = true } = Astro.props;
+const headingId = id ? `${id}-titel` : undefined;
+---
+
+<section
+  id={id}
+  class:list={['section', `section--${tone}`, { 'on-navy': tone === 'navy' }, className]}
+  aria-labelledby={title ? headingId : undefined}
+>
+  <div class="container">
+    {
+      (eyebrow || title) && (
+        <header class:list={['section__head', { 'section__head--narrow': narrowHead }]}>
+          {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+          {title && <h2 id={headingId}>{title}</h2>}
+          {intro && <p class="section__intro">{intro}</p>}
+        </header>
+      )
+    }
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--section-y);
+  }
+
+  .section--paper {
+    background: var(--c-paper);
+  }
+
+  .section--stone {
+    background: var(--c-stone);
+  }
+
+  .section--navy {
+    background: var(--c-navy);
+    color: var(--c-on-navy-muted);
+  }
+
+  .section--navy :global(h2),
+  .section--navy :global(h3) {
+    color: var(--c-on-navy);
+  }
+
+  .section--navy :global(a) {
+    color: var(--c-on-navy);
+    text-decoration-color: var(--c-brass-light);
+  }
+
+  .section__head {
+    margin-block-end: clamp(2rem, 4vw, 3rem);
+  }
+
+  .section__head--narrow {
+    max-width: 44rem;
+  }
+
+  .section__intro {
+    margin-block-start: var(--s-4);
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+  }
+
+  .section--paper .section__intro,
+  .section--stone .section__intro {
+    color: var(--c-muted);
+  }
+</style>

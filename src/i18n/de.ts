@@ -97,7 +97,7 @@ export const de: Dict = {
   home: {
     hero: {
       eyebrow: 'Dr. Metin Akyürek · Rechtsanwalt',
-      h1: 'Fremden- und Staatsbürgerschaftsrecht in Wien',
+      h1: 'Fremden- und Staats\u00adbürger\u00adschafts\u00adrecht in Wien',
       lead: 'Ich begleite Sie bei Aufenthaltstiteln, Familienzusammenführung und Einbürgerung – von der ersten Einschätzung bis zur Vertretung vor der MA 35, dem BFA und den Verwaltungsgerichten.',
       credentials: [
         'Rechtsanwalt seit 2013',
@@ -173,7 +173,7 @@ export const de: Dict = {
           text: 'Rechtsanwaltsprüfung mit Auszeichnung 2012, selbständiger Rechtsanwalt seit 2013',
         },
       ],
-      sourceNote: 'Alle Angaben im Detail auf der Seite',
+      sourceNote: 'Werdegang und Publikationen im Detail',
     },
 
     process: {
@@ -392,7 +392,7 @@ export const de: Dict = {
           'Einbürgerung in Wien: Antrag, Verfahren vor der MA 35, Säumnisbeschwerde bei langer Wartezeit und Beschwerde an das Verwaltungsgericht Wien.',
       },
       eyebrow: 'Tätigkeitsschwerpunkt',
-      h1: 'Staatsbürgerschaft und Einbürgerung in Wien',
+      h1: 'Staats\u00adbürger\u00adschaft und Ein\u00adbürgerung in Wien',
       lead: 'Die Einbürgerung ist für viele der letzte Schritt eines langen Weges. Ich berate Sie zu den Voraussetzungen, begleite Ihr Verfahren bei der MA 35 und vertrete Sie, wenn es stockt oder ein negativer Bescheid ergeht.',
       sections: [
         {
@@ -696,6 +696,7 @@ export const de: Dict = {
         ],
       },
       {
+        id: 'karte',
         title: '7. Karte (OpenStreetMap)',
         paragraphs: [
           'Auf der Kontaktseite und der Startseite können Sie eine Karte von OpenStreetMap laden. Die Karte wird erst geladen, wenn Sie auf „Karte laden“ klicken. Dabei werden Daten, insbesondere Ihre IP-Adresse, an die OpenStreetMap Foundation, St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Vereinigtes Königreich, übermittelt.',
