@@ -63,7 +63,7 @@ export const de: Dict = {
     about: {
       title: 'Dr. Metin Akyürek – Rechtsanwalt in Wien',
       description:
-        'Rechtsanwalt seit 2013, zuvor Schriftführer am Verfassungsgerichtshof und Universitätsassistent in Salzburg. Schwerpunkte: Fremden- und Staatsbürgerschaftsrecht.',
+        'Rechtsanwalt seit 2013, zuvor Schriftführer am Verfassungsgerichtshof und Universitätsassistent in Salzburg. Fremden- und Staatsbürgerschaftsrecht.',
     },
     contact: {
       title: 'Kontakt & Termin – Rechtsanwalt in 1060 Wien | Dr. Akyürek',

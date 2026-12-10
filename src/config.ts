@@ -13,7 +13,13 @@
  *   3. Make sure every value in src/data/firm.ts has `confirmed: true`.
  *   4. Connect the contact form to a backend (see README, "Kontaktformular").
  */
-export const DEMO_MODE = true;
+export const DEMO_MODE: boolean = envFlag('DEMO_MODE') ?? true;
+
+/** Optional override at build time, e.g. `DEMO_MODE=false npm run build` (or in Cloudflare Pages settings). */
+function envFlag(name: string): boolean | undefined {
+  const v = typeof process !== 'undefined' ? process.env?.[name] : undefined;
+  return v === undefined || v === '' ? undefined : v !== 'false';
+}
 
 /** Final domain. [ZU BESTÄTIGEN: Domain – akyuerek.at is registered but currently not reachable] */
 export const SITE_URL: string =

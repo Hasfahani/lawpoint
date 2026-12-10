@@ -58,7 +58,7 @@ export const en: Dict = {
     home: {
       title: 'Immigration & Citizenship Lawyer Vienna | Dr. Akyürek',
       description:
-        'Lawyer in Vienna: residence permits, Red-White-Red Card, family reunification and Austrian citizenship – advice and representation before authorities and courts.',
+        'Lawyer in Vienna: residence permits, Red-White-Red Card, family reunification and citizenship – advice and representation before authorities and courts.',
     },
     about: {
       title: 'Dr. Metin Akyürek – Lawyer in Vienna',

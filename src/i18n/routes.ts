@@ -43,7 +43,10 @@ export function absoluteUrl(path: string): string {
 
 /** hreflang alternates for a page, including x-default (= German). */
 export function alternatesFor(key: PageKey): Array<{ hreflang: string; href: string }> {
-  const list = localeCodes.map((l) => ({ hreflang: locales[l].hreflang, href: absoluteUrl(pathFor(l, key)) }));
+  const list: Array<{ hreflang: string; href: string }> = localeCodes.map((l) => ({
+    hreflang: locales[l].hreflang,
+    href: absoluteUrl(pathFor(l, key)),
+  }));
   list.push({ hreflang: 'x-default', href: absoluteUrl(pathFor(defaultLocale, key)) });
   return list;
 }

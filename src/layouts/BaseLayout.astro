@@ -29,8 +29,9 @@ const loc = locales[locale];
 const canonical = pageKey ? absoluteUrl(pathFor(locale, pageKey)) : absoluteUrl(Astro.url.pathname);
 const alternates = pageKey ? alternatesFor(pageKey) : [];
 const og = await ogImage();
-// Preload only the Latin subset of the heading font (first variant in astro.config.ts).
-const serifLatin = fontData['--font-serif']?.[0]?.src[0]?.url;
+// Preload only the Latin subsets (first variant of each family in astro.config.ts) –
+// Latin Extended is fetched by the browser only when needed.
+const preloadFonts = [fontData['--font-serif']?.[0]?.src[0]?.url, fontData['--font-sans']?.[0]?.src[0]?.url].filter(Boolean);
 ---
 
 <!doctype html>
@@ -39,7 +40,7 @@ const serifLatin = fontData['--font-serif']?.[0]?.src[0]?.url;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>document.documentElement.classList.add('js');</script>
-    {serifLatin && <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />}
+    {preloadFonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <Font cssVariable="--font-serif" />
     <Font cssVariable="--font-sans" />
     {

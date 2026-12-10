@@ -54,12 +54,12 @@ export const firm = {
   },
 
   phone: {
-    value: { display: '+43 1 585 01 08', href: 'tel:+4315850108', e164: '+43-1-5850108' },
+    value: { display: '+43\u00a01\u00a0585\u00a001\u00a008', href: 'tel:+4315850108', e164: '+43-1-5850108' },
     confirmed: false,
     source: DIRECTORY,
   },
   fax: {
-    value: { display: '+43 1 585 01 08-20', e164: '+43-1-585010820' },
+    value: { display: '+43\u00a01\u00a0585\u00a001\u00a008-20', e164: '+43-1-585010820' },
     confirmed: false,
     source: DIRECTORY,
   },

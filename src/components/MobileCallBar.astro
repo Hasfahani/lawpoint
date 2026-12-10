@@ -58,6 +58,36 @@ const d = t(locale);
     color: var(--c-on-navy);
   }
 
+  /*
+   * The bar appears only after the first ~third of the screen has been scrolled (the hero already
+   * shows both actions), so it never covers content on arrival. CSS scroll-driven animation; browsers
+   * without support simply show the bar all the time.
+   */
+  @supports (animation-timeline: scroll()) {
+    .callbar {
+      animation: callbar-in linear both;
+    }
+
+    /* Separate rule on purpose: the CSS minifier would otherwise fold the timeline into the
+       `animation` shorthand, which browsers reject. Higher specificity wins over the shorthand reset. */
+    .callbar.callbar {
+      animation-timeline: scroll(root block);
+      animation-range: 0 35vh;
+    }
+
+    @keyframes callbar-in {
+      0%,
+      60% {
+        transform: translateY(110%);
+        visibility: hidden;
+      }
+      100% {
+        transform: translateY(0);
+        visibility: visible;
+      }
+    }
+  }
+
   @media (min-width: 64rem) {
     .callbar {
       display: none;
