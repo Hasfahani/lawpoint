@@ -1,0 +1,47 @@
+---
+/** Header of inner pages: breadcrumbs, eyebrow, H1, lead and optional slot (e.g. CTAs). */
+import Breadcrumbs from './Breadcrumbs.astro';
+
+interface Props {
+  breadcrumbLabel: string;
+  breadcrumbs: Array<{ name: string; path: string }>;
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+}
+
+const { breadcrumbLabel, breadcrumbs, eyebrow, title, lead } = Astro.props;
+---
+
+<header class="phead">
+  <div class="container">
+    <Breadcrumbs label={breadcrumbLabel} items={breadcrumbs} />
+    <div class="phead__body">
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1>{title}</h1>
+      {lead && <p class="lead phead__lead">{lead}</p>}
+      <slot />
+    </div>
+  </div>
+</header>
+
+<style>
+  .phead {
+    padding-block: var(--s-5) clamp(2.5rem, 5vw, 4rem);
+    background: var(--c-paper);
+    border-block-end: 1px solid var(--c-line);
+  }
+
+  .phead__body {
+    margin-block-start: clamp(2rem, 4vw, 3rem);
+    max-width: 50rem;
+  }
+
+  .phead__lead {
+    margin-block-start: var(--s-5);
+  }
+
+  .phead__body > :global(.btn-row) {
+    margin-block-start: var(--s-6);
+  }
+</style>

@@ -1,0 +1,252 @@
+---
+/**
+ * Contact form – front-end only in the demo (no backend, nothing is sent).
+ * Production: point `action` to a form endpoint (e.g. a Cloudflare Pages Function)
+ * and replace the demo handler below. See README, "Kontaktformular".
+ */
+import { t, type Locale } from '../i18n';
+import { pathFor } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const f = d.form;
+const consentHtml = f.consentText.replace('{privacy}', pathFor(locale, 'privacy'));
+---
+
+<form
+  id="contact-form"
+  class="form"
+  method="post"
+  action={pathFor(locale, 'contact')}
+  novalidate
+  data-err-summary={f.errorSummary}
+  data-demo={f.demoSuccess}
+>
+  <div id="form-status" class="form__status" role="status" aria-live="polite" tabindex="-1"></div>
+
+  <div class="form__grid">
+    <div class="field">
+      <label for="f-name">{f.name} <span class="req">({f.required})</span></label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" data-err={f.errors.name} />
+      <p id="f-name-err" class="field__err" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="f-email">{f.email} <span class="req">({f.required})</span></label>
+      <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err" data-err={f.errors.email} />
+      <p id="f-email-err" class="field__err" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="f-phone">{f.phone} <span class="opt">({f.optional})</span></label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+    </div>
+
+    <div class="field">
+      <label for="f-lang">{f.language} <span class="opt">({f.optional})</span></label>
+      <select id="f-lang" name="language">
+        {f.languages.map((l) => <option>{l}</option>)}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="f-topic">{f.topic} <span class="opt">({f.optional})</span></label>
+      <select id="f-topic" name="topic">
+        <option value="">{f.topicChoose}</option>
+        {f.topics.map((topic) => <option>{topic}</option>)}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="f-date">{f.deliveryDate} <span class="opt">({f.optional})</span></label>
+      <input id="f-date" name="delivery_date" type="date" aria-describedby="f-date-hint" />
+      <p id="f-date-hint" class="field__hint">{f.deliveryDateHint}</p>
+    </div>
+
+    <div class="field field--full">
+      <label for="f-msg">{f.message} <span class="req">({f.required})</span></label>
+      <p id="f-msg-hint" class="field__hint">{f.messageHint}</p>
+      <textarea id="f-msg" name="message" rows="6" required aria-describedby="f-msg-hint f-msg-err" data-err={f.errors.message}></textarea>
+      <p id="f-msg-err" class="field__err" hidden></p>
+    </div>
+
+    <div class="field field--full field--check">
+      <input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err" data-err={f.errors.consent} />
+      <label for="f-consent"><span set:html={consentHtml} /> <span class="req">({f.required})</span></label>
+      <p id="f-consent-err" class="field__err" hidden></p>
+    </div>
+  </div>
+
+  <p class="form__note">{f.noMandate}</p>
+  <button class="btn btn--primary" type="submit">{f.submit}</button>
+  <noscript><p class="form__note">{f.noscript}</p></noscript>
+</form>
+
+<script is:inline>
+  (function () {
+    var form = document.getElementById('contact-form');
+    if (!form) return;
+    var status = document.getElementById('form-status');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var first = null;
+      form.querySelectorAll('[data-err]').forEach(function (el) {
+        var ok = el.type === 'checkbox' ? el.checked : el.checkValidity() && el.value.trim() !== '';
+        var msg = document.getElementById(el.id + '-err');
+        el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        msg.textContent = ok ? '' : el.getAttribute('data-err');
+        msg.hidden = ok;
+        if (!ok && !first) first = el;
+      });
+      if (first) {
+        status.textContent = form.getAttribute('data-err-summary');
+        status.className = 'form__status is-error';
+        first.focus();
+        return;
+      }
+      // DEMO: nothing is sent.
+      status.textContent = form.getAttribute('data-demo');
+      status.className = 'form__status is-ok';
+      status.focus();
+    });
+  })();
+</script>
+
+<style>
+  .form {
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  .form__grid {
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  @media (min-width: 40rem) {
+    .form__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .field--full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .field {
+    display: grid;
+    gap: var(--s-2);
+    align-content: start;
+  }
+
+  label {
+    font-weight: 600;
+    color: var(--c-ink);
+  }
+
+  .req,
+  .opt {
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: var(--c-muted);
+  }
+
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--c-muted);
+    border-radius: var(--radius);
+    background: var(--c-white);
+    color: var(--c-ink);
+    font: inherit;
+    font-size: 1.0625rem;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 9rem;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--c-navy);
+    outline-offset: 1px;
+    border-color: var(--c-navy);
+  }
+
+  [aria-invalid='true'] {
+    border-color: var(--c-error) !important;
+    border-width: 2px !important;
+  }
+
+  .field__hint {
+    font-size: 0.95rem;
+    color: var(--c-muted);
+  }
+
+  .field__err {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--c-error);
+  }
+
+  .field--check {
+    grid-template-columns: auto 1fr;
+    column-gap: var(--s-3);
+    align-items: start;
+  }
+
+  .field--check input {
+    width: 1.375rem;
+    height: 1.375rem;
+    margin: 0.2rem 0 0;
+    accent-color: var(--c-navy);
+  }
+
+  .field--check label {
+    font-weight: 400;
+  }
+
+  .field--check .field__err {
+    grid-column: 2;
+  }
+
+  .form__note {
+    font-size: 0.95rem;
+    color: var(--c-muted);
+  }
+
+  .form .btn {
+    justify-self: start;
+  }
+
+  .form__status:empty {
+    display: none;
+  }
+
+  .form__status {
+    padding: var(--s-4) var(--s-5);
+    border-radius: var(--radius);
+    border-inline-start: 4px solid;
+    font-weight: 600;
+  }
+
+  .form__status.is-error {
+    background: #fbeeee;
+    border-color: var(--c-error);
+    color: var(--c-error);
+  }
+
+  .form__status.is-ok {
+    background: #edf5ef;
+    border-color: var(--c-ok);
+    color: var(--c-ok);
+  }
+</style>

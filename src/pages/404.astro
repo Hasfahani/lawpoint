@@ -1,0 +1,48 @@
+---
+/** 404 page (served by Cloudflare Pages for unknown paths). Bilingual, never indexed. */
+import { t } from '../i18n';
+import { pathFor } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const de = t('de').pages.notFound;
+const en = t('en').pages.notFound;
+---
+
+<BaseLayout locale="de" pageKey={null} title={de.title} description={de.description} noindex>
+  <div class="container nf">
+    <span class="eyebrow">404</span>
+    <h1>{de.h1}</h1>
+    <p class="lead">{de.text}</p>
+    <p><a class="btn btn--primary" href={pathFor('de', 'home')}>{de.back}</a></p>
+
+    <div lang="en" class="nf__en">
+      <h2>{en.h1}</h2>
+      <p>{en.text}</p>
+      <p><a href={pathFor('en', 'home')}>{en.back}</a></p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .nf {
+    padding-block: clamp(4rem, 10vw, 8rem);
+  }
+
+  .nf > * + * {
+    margin-block-start: var(--s-5);
+  }
+
+  .nf__en {
+    margin-block-start: var(--s-8);
+    padding-block-start: var(--s-6);
+    border-block-start: 1px solid var(--c-line);
+  }
+
+  .nf__en > * + * {
+    margin-block-start: var(--s-3);
+  }
+
+  .nf__en h2 {
+    font-size: 1.5rem;
+  }
+</style>

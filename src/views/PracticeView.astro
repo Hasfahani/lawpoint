@@ -1,0 +1,265 @@
+---
+/**
+ * Template for every practice-area page. Content: `practice.<key>` in the language files.
+ * Adding a practice area = one entry in src/data/practice-areas.ts + content per language.
+ */
+import CtaBand from '../components/CtaBand.astro';
+import CtaButton from '../components/CtaButton.astro';
+import Faq from '../components/Faq.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import Tbc from '../components/Tbc.astro';
+import { firm, lawyer } from '../data/firm';
+import type { PracticeKey } from '../data/practice-areas';
+import { t, type Locale } from '../i18n';
+import { absoluteUrl, pathFor } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { squarePortrait } from '../lib/images';
+import { buildSchema } from '../lib/schema';
+
+interface Props {
+  locale: Locale;
+  practice: PracticeKey;
+}
+
+const { locale, practice } = Astro.props;
+const d = t(locale);
+const p = d.practice[practice];
+const key = `practice/${practice}` as const;
+
+const breadcrumbs = [
+  { name: d.ui.home, path: pathFor(locale, 'home') },
+  { name: p.h1, path: pathFor(locale, key) },
+];
+
+const small = await squarePortrait('small');
+
+const schema = buildSchema({
+  locale,
+  pageKey: key,
+  title: p.meta.title,
+  description: p.meta.description,
+  breadcrumbs,
+  faq: p.faq,
+  imageUrl: absoluteUrl(small.src),
+});
+---
+
+<BaseLayout locale={locale} pageKey={key} title={p.meta.title} description={p.meta.description} schema={schema}>
+  <PageHeader breadcrumbLabel={d.ui.breadcrumb} breadcrumbs={breadcrumbs} eyebrow={p.eyebrow} title={p.h1} lead={p.lead}>
+    <div class="btn-row">
+      <CtaButton href={pathFor(locale, 'contact', 'anfrage')} icon="arrow">{d.ui.appointment}</CtaButton>
+      <CtaButton href={firm.phone.value.href} variant="secondary" icon="phone">
+        <span><span class="visually-hidden">{d.ui.call}: </span>{firm.phone.value.display}</span>
+      </CtaButton>
+    </div>
+  </PageHeader>
+
+  <div class="container practice">
+    <aside class="practice__aside">
+      <nav class="toc" aria-labelledby="toc-titel">
+        <h2 id="toc-titel" class="toc__title">{d.ui.onThisPage}</h2>
+        <ol role="list">
+          {p.sections.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>{s.title}</a>
+            </li>
+          ))}
+          <li>
+            <a href="#fragen">{d.ui.faqTitle}</a>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="person">
+        <img
+          src={small.src}
+          srcset={small.srcSet.attribute}
+          sizes="5rem"
+          width={small.attributes.width}
+          height={small.attributes.height}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <p class="person__label">{d.ui.contactPerson}</p>
+          <p class="person__name">{lawyer.name}</p>
+          <a class="person__phone" href={firm.phone.value.href}>{firm.phone.value.display}</a>
+          <Tbc show={!firm.phone.confirmed} />
+        </div>
+      </div>
+    </aside>
+
+    <div class="practice__content">
+      {
+        p.sections.map((s) => (
+          <section id={s.id} class="psec" aria-labelledby={`${s.id}-titel`}>
+            <h2 id={`${s.id}-titel`}>{s.title}</h2>
+            <div class="prose">
+              {s.paragraphs.map((para) => (
+                <p set:html={para} />
+              ))}
+              {s.list && (
+                <>
+                  {s.list.intro && <p class="psec__listintro">{s.list.intro}</p>}
+                  <ul>
+                    {s.list.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {s.note && <p class="psec__note" set:html={s.note} />}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+
+  <Section id="fragen" tone="stone" eyebrow={d.ui.faqEyebrow} title={d.ui.faqTitle}>
+    <Faq items={p.faq} note={d.ui.faqNote} />
+  </Section>
+
+  <CtaBand locale={locale} title={p.cta.title} text={p.cta.text} />
+</BaseLayout>
+
+<style>
+  .practice {
+    display: grid;
+    gap: var(--s-7);
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  @media (min-width: 64rem) {
+    .practice {
+      grid-template-columns: minmax(0, 1fr) 19rem;
+      gap: var(--s-9);
+      align-items: start;
+    }
+
+    .practice__aside {
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      inset-block-start: calc(var(--header-h) + 1.5rem);
+    }
+
+    .practice__content {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+
+  .practice > * {
+    min-width: 0;
+  }
+
+  .practice__aside {
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  .toc {
+    padding: var(--s-5);
+    background: var(--c-white);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+  }
+
+  .toc__title {
+    margin-block-end: var(--s-3);
+    font-family: var(--ff-sans);
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-brass);
+  }
+
+  .toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toc li + li {
+    border-block-start: 1px solid var(--c-line);
+  }
+
+  .toc a {
+    display: block;
+    padding-block: 0.55rem;
+    font-size: 1rem;
+    line-height: 1.35;
+    text-decoration: none;
+    color: var(--c-ink);
+  }
+
+  .toc a:hover {
+    color: var(--c-navy-2);
+    text-decoration: underline;
+  }
+
+  .person {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: var(--s-4);
+    align-items: center;
+    padding: var(--s-5);
+    background: var(--c-stone);
+    border-radius: var(--radius);
+  }
+
+  .person img {
+    width: 5rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    background: var(--c-paper);
+  }
+
+  .person__label {
+    font-size: 0.875rem;
+    color: var(--c-muted);
+  }
+
+  .person__name {
+    font-family: var(--ff-serif);
+    font-weight: 600;
+    color: var(--c-navy);
+  }
+
+  .person__phone {
+    display: inline-block;
+    padding-block: 0.25rem;
+    font-weight: 600;
+  }
+
+  .psec + .psec {
+    margin-block-start: var(--s-8);
+    padding-block-start: var(--s-7);
+    border-block-start: 1px solid var(--c-line);
+  }
+
+  .psec h2 {
+    margin-block-end: var(--s-5);
+    font-size: clamp(1.6rem, 1.4rem + 0.9vw, 2.1rem);
+  }
+
+  .psec__listintro {
+    font-weight: 600;
+  }
+
+  .psec__listintro + ul {
+    margin-block-start: var(--s-2);
+  }
+
+  .psec__note {
+    padding: var(--s-4) var(--s-5);
+    background: var(--c-stone);
+    border-inline-start: 3px solid var(--c-brass);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+</style>

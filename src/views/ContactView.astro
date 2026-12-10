@@ -1,0 +1,113 @@
+---
+import ContactBlock from '../components/ContactBlock.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import MapConsent from '../components/MapConsent.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Tbc from '../components/Tbc.astro';
+import { firm } from '../data/firm';
+import { t, type Locale } from '../i18n';
+import { pathFor } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildSchema } from '../lib/schema';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const c = d.contact;
+
+const breadcrumbs = [
+  { name: d.ui.home, path: pathFor(locale, 'home') },
+  { name: d.nav.contact, path: pathFor(locale, 'contact') },
+];
+
+const schema = buildSchema({
+  locale,
+  pageKey: 'contact',
+  title: d.pages.contact.title,
+  description: d.pages.contact.description,
+  breadcrumbs,
+});
+---
+
+<BaseLayout locale={locale} pageKey="contact" title={d.pages.contact.title} description={d.pages.contact.description} schema={schema}>
+  <PageHeader breadcrumbLabel={d.ui.breadcrumb} breadcrumbs={breadcrumbs} eyebrow={c.eyebrow} title={c.h1} lead={c.lead}>
+    <p class="deadline">
+      <Icon name="clock" size={22} />
+      <span>
+        {c.deadlineHint}{' '}
+        <a href={firm.phone.value.href}>{firm.phone.value.display}</a><Tbc show={!firm.phone.confirmed} />
+      </span>
+    </p>
+  </PageHeader>
+
+  <div class="container contact">
+    <section class="contact__form" id="anfrage" aria-labelledby="anfrage-titel">
+      <h2 id="anfrage-titel">{c.formTitle}</h2>
+      <ContactForm locale={locale} />
+    </section>
+
+    <div class="contact__side">
+      <section aria-labelledby="kanzlei-titel">
+        <h2 id="kanzlei-titel">{c.detailsTitle}</h2>
+        <ContactBlock locale={locale} />
+      </section>
+      <section aria-labelledby="anfahrt-titel">
+        <h2 id="anfahrt-titel">{c.mapTitle}</h2>
+        <MapConsent locale={locale} />
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .deadline {
+    display: flex;
+    gap: var(--s-3);
+    align-items: flex-start;
+    margin-block-start: var(--s-5);
+    padding: var(--s-4) var(--s-5);
+    background: var(--c-stone);
+    border-inline-start: 3px solid var(--c-brass);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    max-width: 44rem;
+  }
+
+  .deadline :global(svg) {
+    flex: none;
+    margin-block-start: 0.15rem;
+    color: var(--c-brass);
+  }
+
+  .deadline a {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .contact {
+    display: grid;
+    gap: var(--s-8);
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  @media (min-width: 64rem) {
+    .contact {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--s-9);
+      align-items: start;
+    }
+  }
+
+  .contact h2 {
+    margin-block-end: var(--s-5);
+    font-size: clamp(1.6rem, 1.4rem + 0.9vw, 2.1rem);
+  }
+
+  .contact__side {
+    display: grid;
+    gap: var(--s-8);
+  }
+</style>

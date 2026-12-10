@@ -1,0 +1,125 @@
+---
+/** Impressum / Legal notice: § 5 ECG, § 14 UGB, § 25 MedienG – data from src/data/firm.ts. */
+import PageHeader from '../components/PageHeader.astro';
+import Tbc from '../components/Tbc.astro';
+import { addressLine, firm, lawyer } from '../data/firm';
+import { t, type Locale } from '../i18n';
+import { pathFor } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildSchema } from '../lib/schema';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const i = d.imprint;
+const r = i.rows;
+
+const breadcrumbs = [
+  { name: d.ui.home, path: pathFor(locale, 'home') },
+  { name: i.h1, path: pathFor(locale, 'imprint') },
+];
+
+const schema = buildSchema({
+  locale,
+  pageKey: 'imprint',
+  title: d.pages.imprint.title,
+  description: d.pages.imprint.description,
+  breadcrumbs,
+});
+
+const country = locale === 'de' ? firm.address.value.country : firm.address.value.countryEn;
+---
+
+<BaseLayout locale={locale} pageKey="imprint" title={d.pages.imprint.title} description={d.pages.imprint.description} schema={schema}>
+  <PageHeader breadcrumbLabel={d.ui.breadcrumb} breadcrumbs={breadcrumbs} title={i.h1} lead={i.intro} />
+
+  <div class="container legal">
+    <dl class="rows">
+      <div><dt>{r.owner}</dt><dd>{firm.legalName.value}</dd></div>
+      <div><dt>{r.address}</dt><dd>{addressLine(locale)}, {country}</dd></div>
+      <div><dt>{r.legalForm}</dt><dd>{locale === 'de' ? firm.legalForm.value : 'Limited liability company (GmbH)'}</dd></div>
+      <div><dt>{r.seat}</dt><dd>{locale === 'de' ? firm.seat.value : 'Vienna'}</dd></div>
+      <div><dt>{r.register}</dt><dd>{firm.registerNumber.value}</dd></div>
+      <div><dt>{r.registerCourt}</dt><dd>{locale === 'de' ? firm.registerCourt.value : 'Commercial Court of Vienna (Handelsgericht Wien)'}</dd></div>
+      <div><dt>{r.vatId}</dt><dd>{firm.vatId.value ?? ''}<Tbc note={r.vatId} /></dd></div>
+      <div>
+        <dt>{r.contact}</dt>
+        <dd>
+          {d.ui.phone}: <a href={firm.phone.value.href}>{firm.phone.value.display}</a><Tbc show={!firm.phone.confirmed} /><br />
+          {d.ui.fax}: {firm.fax.value.display}<Tbc show={!firm.fax.confirmed} /><br />
+          {d.ui.email}: <a href={`mailto:${firm.email.value}`}>{firm.email.value}</a><Tbc show={!firm.email.confirmed} />
+        </dd>
+      </div>
+      <div><dt>{r.purpose}</dt><dd lang="de">{firm.purpose.value}</dd></div>
+      <div><dt>{r.management}</dt><dd>{lawyer.name}</dd></div>
+      <div><dt>{r.shareholder}</dt><dd>{r.shareholderValue}</dd></div>
+      <div><dt>{r.title}</dt><dd>{r.titleValue}</dd></div>
+      <div>
+        <dt>{r.chamber}</dt>
+        <dd>
+          <a href={firm.chamber.value.url} rel="noopener">{locale === 'de' ? firm.chamber.value.name : firm.chamber.value.nameEn}</a>
+          <Tbc show={!firm.chamber.confirmed} />
+        </dd>
+      </div>
+      <div><dt>{r.rules}</dt><dd set:html={r.rulesValue} /></div>
+      <div><dt>{r.insurance}</dt><dd>{firm.insurance.value ?? ''}<Tbc note={r.insurance} /></dd></div>
+      <div><dt>{r.direction}</dt><dd>{r.directionValue}</dd></div>
+    </dl>
+
+    <div class="prose legal__text">
+      <h2>{i.disclaimerTitle}</h2>
+      <p>{i.disclaimer}</p>
+      <h2>{i.linksTitle}</h2>
+      <p>{i.links}</p>
+      <h2>{i.creditsTitle}</h2>
+      <p>{i.creditsPortrait}: {firm.portraitCredit.value ?? ''}<Tbc note={locale === 'de' ? 'Bildrechte' : 'image rights'} /></p>
+      <p>{i.creditsFonts}</p>
+      <p>{i.creditsStock}</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal {
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  .rows {
+    max-width: 56rem;
+    border-block-start: 1px solid var(--c-line);
+  }
+
+  .rows > div {
+    display: grid;
+    gap: var(--s-1) var(--s-6);
+    padding-block: var(--s-4);
+    border-block-end: 1px solid var(--c-line);
+  }
+
+  @media (min-width: 48rem) {
+    .rows > div {
+      grid-template-columns: 17rem 1fr;
+    }
+  }
+
+  dt {
+    font-weight: 600;
+    color: var(--c-navy);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .legal__text {
+    margin-block-start: var(--s-8);
+  }
+
+  .legal__text h2 {
+    margin-block-start: var(--s-6);
+    font-size: 1.5rem;
+  }
+</style>

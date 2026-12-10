@@ -1,0 +1,66 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+import { t, type Locale } from '../i18n';
+import { pathFor } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildSchema } from '../lib/schema';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const p = d.privacy;
+
+const breadcrumbs = [
+  { name: d.ui.home, path: pathFor(locale, 'home') },
+  { name: p.h1, path: pathFor(locale, 'privacy') },
+];
+
+const schema = buildSchema({
+  locale,
+  pageKey: 'privacy',
+  title: d.pages.privacy.title,
+  description: d.pages.privacy.description,
+  breadcrumbs,
+});
+---
+
+<BaseLayout locale={locale} pageKey="privacy" title={d.pages.privacy.title} description={d.pages.privacy.description} schema={schema}>
+  <PageHeader breadcrumbLabel={d.ui.breadcrumb} breadcrumbs={breadcrumbs} title={p.h1} lead={p.updated} />
+
+  <div class="container legal">
+    <div class="prose">
+      {
+        p.sections.map((s, i) => (
+          <section id={s.id ?? `abschnitt-${i + 1}`} aria-labelledby={`${s.id ?? `abschnitt-${i + 1}`}-titel`}>
+            <h2 id={`${s.id ?? `abschnitt-${i + 1}`}-titel`}>{s.title}</h2>
+            {s.paragraphs.map((para) => (
+              <p set:html={para} />
+            ))}
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal {
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  section + section {
+    margin-block-start: var(--s-7);
+  }
+
+  h2 {
+    margin-block-end: var(--s-4);
+    font-size: 1.5rem;
+  }
+
+  section p + p {
+    margin-block-start: 1em;
+  }
+</style>
