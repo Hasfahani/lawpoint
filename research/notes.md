@@ -365,7 +365,7 @@ The site should look like a careful, academic lawyer: calm, precise, Viennese an
 | `--c-stone` | `#EFEAE1` | alternating section background | – |
 | `--c-white` | `#FFFFFF` | cards, form fields | – |
 | `--c-line` | `#D6CFC2` | decorative dividers only (not used for meaning) | 1.5 : 1 (decorative) |
-| `--c-field` | `#6B7280`-type field border → use `--c-muted` | borders of form fields (non-text contrast ≥ 3 : 1) | 7.4 : 1 |
+| (form field borders) | `--c-muted` | borders of form fields (non-text contrast ≥ 3 : 1) | 7.4 : 1 |
 | `--c-brass` | `#7A5820` | accent: thin rules, small labels, step numbers. < 5 % of the area | 6.1 : 1 on paper, 5.4 : 1 on stone |
 | `--c-brass-light` | `#C9A45C` | focus ring and accent on navy | 6.1 : 1 on navy |
 | `--c-error` | `#A1262B` | form errors | 7.0 : 1 |

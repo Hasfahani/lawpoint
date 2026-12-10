@@ -1,0 +1,16 @@
+---
+/**
+ * Demo marker for unconfirmed information. Rendered only while DEMO_MODE is on
+ * and only if `show` is true (e.g. show={!firm.phone.confirmed}).
+ */
+import { DEMO_MODE } from '../config';
+
+interface Props {
+  note?: string;
+  show?: boolean;
+}
+
+const { note, show = true } = Astro.props;
+---
+
+{DEMO_MODE && show && <span class="tbc">[ZU BESTÄTIGEN{note ? `: ${note}` : ''}]</span>}

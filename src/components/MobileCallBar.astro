@@ -1,0 +1,66 @@
+---
+/**
+ * Slim action bar on small screens. It sticks to the bottom of the viewport while the
+ * page content scrolls and comes to rest at the end of <main> (CSS only, no JS).
+ */
+import { firm } from '../data/firm';
+import { t, type Locale } from '../i18n';
+import { pathFor } from '../i18n/routes';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+---
+
+<div class="callbar">
+  <a class="callbar__btn callbar__btn--call" href={firm.phone.value.href}>
+    <Icon name="phone" size={20} />
+    {d.ui.call}
+  </a>
+  <a class="callbar__btn" href={pathFor(locale, 'contact', 'anfrage')}>
+    <Icon name="mail" size={20} />
+    {d.ui.appointmentShort}
+  </a>
+</div>
+
+<style>
+  .callbar {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-2);
+    padding: var(--s-2) var(--gutter) calc(var(--s-2) + env(safe-area-inset-bottom));
+    background: rgb(250 248 244 / 0.97);
+    border-block-start: 1px solid var(--c-line);
+  }
+
+  .callbar__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: 48px;
+    border: 2px solid var(--c-navy);
+    border-radius: var(--radius);
+    color: var(--c-navy);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .callbar__btn--call {
+    background: var(--c-navy);
+    color: var(--c-on-navy);
+  }
+
+  @media (min-width: 64rem) {
+    .callbar {
+      display: none;
+    }
+  }
+</style>

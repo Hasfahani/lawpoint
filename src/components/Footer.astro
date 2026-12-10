@@ -1,0 +1,141 @@
+---
+import { addressLine, firm } from '../data/firm';
+import { practiceAreas } from '../data/practice-areas';
+import { localeCodes, locales, t, type Locale } from '../i18n';
+import { pathFor, type PageKey } from '../i18n/routes';
+import Tbc from './Tbc.astro';
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey | null;
+}
+
+const { locale, pageKey } = Astro.props;
+const d = t(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-navy">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <p class="site-footer__name">{d.brand.name}</p>
+      <p>{d.brand.tagline}</p>
+      <address>
+        {firm.legalName.value}<br />
+        {addressLine(locale)}<br />
+        <a href={firm.phone.value.href}>{firm.phone.value.display}</a><Tbc show={!firm.phone.confirmed} /><br />
+        <a href={`mailto:${firm.email.value}`}>{firm.email.value}</a><Tbc show={!firm.email.confirmed} />
+      </address>
+    </div>
+
+    <div class="site-footer__nav">
+      <ul role="list">
+        {
+          practiceAreas.map((p) => (
+            <li>
+              <a href={pathFor(locale, `practice/${p.key}`)}>{d.practice[p.key].h1}</a>
+            </li>
+          ))
+        }
+        <li><a href={pathFor(locale, 'about')}>{d.nav.about}</a></li>
+        <li><a href={pathFor(locale, 'contact')}>{d.nav.contact}</a></li>
+      </ul>
+    </div>
+
+    <nav class="site-footer__nav" aria-label={d.ui.footerNav}>
+      <ul role="list">
+        <li><a href={pathFor(locale, 'imprint')}>{d.pages.imprint.title.split(' | ')[0]}</a></li>
+        <li><a href={pathFor(locale, 'privacy')}>{d.pages.privacy.title.split(' | ')[0]}</a></li>
+        <li>
+          <a href={firm.registerUrl} rel="noopener">{d.ui.registerLink}</a>
+        </li>
+        {
+          pageKey &&
+            localeCodes
+              .filter((l) => l !== locale)
+              .map((l) => (
+                <li>
+                  <a href={pathFor(l, pageKey)} hreflang={locales[l].hreflang} lang={locales[l].htmlLang}>
+                    {locales[l].label}
+                  </a>
+                </li>
+              ))
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <p>© {year} {d.ui.copyright} · {firm.registerNumber.value} · {firm.registerCourt.value}</p>
+    <p>{d.ui.noTracking}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--c-navy);
+    color: var(--c-on-navy-muted);
+    font-size: 1rem;
+    padding-block: var(--s-8) var(--s-6);
+  }
+
+  .site-footer a {
+    color: var(--c-on-navy);
+    text-decoration-color: rgb(255 255 255 / 0.45);
+  }
+
+  .site-footer a:hover {
+    color: var(--c-on-navy);
+    text-decoration-color: var(--c-brass-light);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    gap: var(--s-6);
+  }
+
+  @media (min-width: 48rem) {
+    .site-footer__grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+  }
+
+  .site-footer__name {
+    font-family: var(--ff-serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--c-on-navy);
+  }
+
+  address {
+    margin-block-start: var(--s-4);
+    font-style: normal;
+    line-height: 1.8;
+  }
+
+  .site-footer__nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__nav li + li {
+    margin-block-start: var(--s-2);
+  }
+
+  .site-footer__nav a {
+    display: inline-block;
+    padding-block: 0.3rem;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-5);
+    margin-block-start: var(--s-7);
+    padding-block-start: var(--s-5);
+    border-block-start: 1px solid rgb(255 255 255 / 0.18);
+    font-size: 0.9rem;
+  }
+</style>

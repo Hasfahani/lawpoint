@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t, type Locale } from '../i18n';
+import { allRoutes, type PageKey } from '../i18n/routes';
+
+export function getStaticPaths() {
+  return allRoutes().map((r) => ({
+    params: { path: r.path === '/' ? undefined : r.path.replace(/^\/|\/$/g, '') },
+    props: { locale: r.locale, pageKey: r.key },
+  }));
+}
+
+const { locale, pageKey } = Astro.props as { locale: Locale; pageKey: PageKey };
+const d = t(locale);
+---
+<BaseLayout locale={locale} pageKey={pageKey} title={d.pages.home.title} description={d.pages.home.description}>
+  <h1>{pageKey}</h1>
+</BaseLayout>

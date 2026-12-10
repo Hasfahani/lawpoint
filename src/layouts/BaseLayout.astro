@@ -1,0 +1,120 @@
+---
+import { Font, fontData } from 'astro:assets';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import MobileCallBar from '../components/MobileCallBar.astro';
+import Seo from '../components/Seo.astro';
+import { DEMO_MODE } from '../config';
+import { locales, t, type Locale } from '../i18n';
+import { absoluteUrl, alternatesFor, pathFor, type PageKey } from '../i18n/routes';
+import { ogImage } from '../lib/images';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey | null;
+  title: string;
+  description: string;
+  /** JSON-LD object (already built). */
+  schema?: Record<string, unknown>;
+  /** Image to preload with high priority (the hero/LCP image). */
+  preloadImage?: { srcset: string; sizes: string; href: string };
+  ogType?: 'website' | 'profile';
+  noindex?: boolean;
+}
+
+const { locale, pageKey, title, description, schema, preloadImage, ogType, noindex } = Astro.props;
+const d = t(locale);
+const loc = locales[locale];
+const canonical = pageKey ? absoluteUrl(pathFor(locale, pageKey)) : absoluteUrl(Astro.url.pathname);
+const alternates = pageKey ? alternatesFor(pageKey) : [];
+const og = await ogImage();
+// Preload only the Latin subset of the heading font (first variant in astro.config.ts).
+const serifLatin = fontData['--font-serif']?.[0]?.src[0]?.url;
+---
+
+<!doctype html>
+<html lang={loc.htmlLang} dir={loc.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {serifLatin && <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />}
+    <Font cssVariable="--font-serif" />
+    <Font cssVariable="--font-sans" />
+    {
+      preloadImage && (
+        <link
+          rel="preload"
+          as="image"
+          href={preloadImage.href}
+          imagesrcset={preloadImage.srcset}
+          imagesizes={preloadImage.sizes}
+          fetchpriority="high"
+        />
+      )
+    }
+    <Seo
+      title={title}
+      description={description}
+      canonical={canonical}
+      alternates={alternates}
+      locale={locale}
+      type={ogType}
+      noindex={noindex}
+      image={{ url: absoluteUrl(og.src), width: 1200, height: 630, alt: d.home.hero.portraitAlt }}
+    />
+    <meta name="theme-color" content="#1c2a4a" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#inhalt">{d.ui.skipLink}</a>
+    {
+      DEMO_MODE && (
+        <div class="demo-banner" role="note">
+          <p class="container">{d.ui.demoBanner}</p>
+        </div>
+      )
+    }
+    <Header locale={locale} pageKey={pageKey} />
+    <main id="inhalt" tabindex="-1">
+      <slot />
+      <MobileCallBar locale={locale} />
+    </main>
+    <Footer locale={locale} pageKey={pageKey} />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    inset-inline-start: var(--s-4);
+    inset-block-start: -10rem;
+    z-index: 100;
+    padding: var(--s-3) var(--s-4);
+    background: var(--c-navy);
+    color: var(--c-on-navy);
+    font-weight: 600;
+    border-radius: var(--radius);
+  }
+  .skip-link:focus {
+    inset-block-start: var(--s-4);
+    outline: 3px solid var(--c-brass-light);
+  }
+  main:focus {
+    outline: none;
+  }
+  .demo-banner {
+    background: #f3e7c6;
+    border-block-end: 1px solid var(--c-line);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--c-ink);
+  }
+  .demo-banner p {
+    padding-block: 0.5rem;
+  }
+</style>

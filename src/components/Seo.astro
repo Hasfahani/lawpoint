@@ -1,0 +1,49 @@
+---
+/** <head> SEO: title, description, canonical, hreflang, robots, Open Graph. */
+import { DEMO_MODE } from '../config';
+import { locales, localeCodes, type Locale } from '../i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  alternates: Array<{ hreflang: string; href: string }>;
+  locale: Locale;
+  image?: { url: string; width: number; height: number; alt: string };
+  type?: 'website' | 'profile';
+  noindex?: boolean;
+}
+
+const { title, description, canonical, alternates, locale, image, type = 'website', noindex = false } = Astro.props;
+const loc = locales[locale];
+const otherLocales = localeCodes.filter((l) => l !== locale);
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+
+{
+  /* DEMO_MODE: keep the demo out of search engines. Production: set DEMO_MODE = false in src/config.ts. */
+  (DEMO_MODE || noindex) && <meta name="robots" content="noindex, nofollow" />
+}
+
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content="Dr. Metin Akyürek – Akyürek Rechtsanwalts GmbH" />
+<meta property="og:locale" content={loc.ogLocale} />
+{otherLocales.map((l) => <meta property="og:locale:alternate" content={locales[l].ogLocale} />)}
+{
+  image && (
+    <>
+      <meta property="og:image" content={image.url} />
+      <meta property="og:image:width" content={String(image.width)} />
+      <meta property="og:image:height" content={String(image.height)} />
+      <meta property="og:image:alt" content={image.alt} />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>
+  )
+}
