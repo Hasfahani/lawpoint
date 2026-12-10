@@ -11,7 +11,7 @@
  *   1. Set DEMO_MODE to false.
  *   2. Set SITE_URL to the final domain (or the environment variable SITE_URL in Cloudflare Pages).
  *   3. Make sure every value in src/data/firm.ts has `confirmed: true`.
- *   4. Connect the contact form to a backend (see README, "Kontaktformular").
+ *   4. Set up the contact form's mail service (see README, "Contact form").
  */
 export const DEMO_MODE: boolean = envFlag('DEMO_MODE') ?? true;
 
@@ -24,6 +24,20 @@ function envFlag(name: string): boolean | undefined {
 /** Final domain. [ZU BESTÄTIGEN: Domain – akyuerek.at is registered but currently not reachable] */
 export const SITE_URL: string =
   (typeof process !== 'undefined' && process.env?.SITE_URL) || 'https://www.akyuerek.at';
+
+/**
+ * Optional sub-path the site is served from, without trailing slash, e.g. "/lawpoint" for a
+ * GitHub Pages project preview (https://<user>.github.io/lawpoint/). Empty = served from the
+ * domain root (Cloudflare Pages, local preview). Set via the environment variable BASE_PATH.
+ */
+export const BASE_PATH: string = (
+  (typeof process !== 'undefined' && process.env?.BASE_PATH) || ''
+).replace(/\/+$/, '').replace(/^(?=[^/])/, '/');
+
+/** Prefixes a root-relative path ("/favicon.svg") with BASE_PATH. */
+export function withBase(path: string): string {
+  return `${BASE_PATH}${path}`;
+}
 
 /** Optional sections that can be switched on later. */
 export const FEATURES = {

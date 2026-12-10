@@ -1,6 +1,6 @@
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
-import { SITE_URL } from './src/config';
+import { BASE_PATH, SITE_URL } from './src/config';
 import { defaultLocale, localeCodes } from './src/i18n/locales';
 import { sitemapLinks } from './src/i18n/routes';
 
@@ -16,6 +16,7 @@ const sans = '@fontsource-variable/source-sans-3/files/source-sans-3';
 
 export default defineConfig({
   site: SITE_URL,
+  base: BASE_PATH || '/',
   trailingSlash: 'always',
   build: {
     format: 'directory',

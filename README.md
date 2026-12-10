@@ -79,6 +79,21 @@ The design system (colours, type, spacing, components, tone) is documented in
 X-Frame-Options) and long cache lifetimes for the hashed files in `/_astro/`. If you add a third-party
 service, its domain must be added to the Content-Security-Policy there.
 
+## Preview on GitHub Pages
+
+For sharing a demo link before Cloudflare is set up, `.github/workflows/pages.yml` builds the site
+on every push to `main` and publishes it to `https://<owner>.github.io/<repo>/`
+(repository → Settings → Pages → Source: **GitHub Actions**).
+
+- The workflow sets `BASE_PATH` (the `/<repo>` sub-path) and `SITE_URL` from the Pages settings;
+  all links, images and fonts are prefixed accordingly. Without `BASE_PATH` (Cloudflare, local
+  builds) nothing changes.
+- Demo mode is forced on: `noindex` on every page, no indexing of the preview.
+- Limits of this preview: GitHub Pages serves static files only, so the contact form shows its
+  "not active – please call or email" message, and `_headers` (CSP etc.) is not applied.
+- To test the sub-path build locally: `BASE_PATH=lawpoint npm run build` (in Git Bash write the
+  name without the leading slash; the config adds it).
+
 ## Adding a practice area
 
 1. Add an entry in `src/data/practice-areas.ts`, e.g.

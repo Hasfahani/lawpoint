@@ -1,4 +1,4 @@
-import { SITE_URL } from '../config';
+import { BASE_PATH, SITE_URL } from '../config';
 import { practiceAreas, type PracticeKey } from '../data/practice-areas';
 import { dictionaries } from './index';
 import { defaultLocale, localeCodes, locales, type Locale } from './locales';
@@ -29,11 +29,16 @@ function slugFor(locale: Locale, key: PageKey): string {
   return d.slugs[key as keyof typeof d.slugs];
 }
 
-/** Root-relative path with trailing slash, e.g. "/kontakt/" or "/en/contact/". */
-export function pathFor(locale: Locale, key: PageKey, hash?: string): string {
+/** Route path without BASE_PATH, e.g. "/kontakt/" or "/en/contact/". */
+function routePath(locale: Locale, key: PageKey): string {
   const prefix = locale === defaultLocale ? '' : `/${locale}`;
   const slug = slugFor(locale, key);
-  const path = `${prefix}/${slug ? `${slug}/` : ''}`;
+  return `${prefix}/${slug ? `${slug}/` : ''}`;
+}
+
+/** Link path with trailing slash, e.g. "/kontakt/" or "/en/contact/" (prefixed with BASE_PATH if set). */
+export function pathFor(locale: Locale, key: PageKey, hash?: string): string {
+  const path = BASE_PATH + routePath(locale, key);
   return hash ? `${path}#${hash}` : path;
 }
 
@@ -51,14 +56,14 @@ export function alternatesFor(key: PageKey): Array<{ hreflang: string; href: str
   return list;
 }
 
-/** All static paths: one per language and page. Used by src/pages/[...path].astro. */
+/** All static paths (without BASE_PATH): one per language and page. Used by src/pages/[...path].astro. */
 export function allRoutes(): Array<{ locale: Locale; key: PageKey; path: string }> {
-  return localeCodes.flatMap((locale) => pageKeys().map((key) => ({ locale, key, path: pathFor(locale, key) })));
+  return localeCodes.flatMap((locale) => pageKeys().map((key) => ({ locale, key, path: routePath(locale, key) })));
 }
 
 /** For @astrojs/sitemap: language alternates of a given absolute URL. */
 export function sitemapLinks(url: string): Array<{ lang: string; url: string }> {
-  const path = new URL(url).pathname;
+  const path = new URL(url).pathname.slice(BASE_PATH.length);
   const match = allRoutes().find((r) => r.path === path);
   if (!match) return [];
   return alternatesFor(match.key).map((a) => ({ lang: a.hreflang, url: a.href }));

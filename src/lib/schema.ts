@@ -1,4 +1,4 @@
-import { SITE_URL } from '../config';
+import { SITE_URL, withBase } from '../config';
 import { firm, lawyer } from '../data/firm';
 import { practiceAreas } from '../data/practice-areas';
 import { t, type Locale } from '../i18n';
@@ -98,7 +98,7 @@ export function buildSchema(opts: {
   const website = {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
-    url: absoluteUrl('/'),
+    url: absoluteUrl(withBase('/')),
     name: `${lawyer.name} – ${firm.legalName.value}`,
     publisher: { '@id': firmId },
     inLanguage: ['de-AT', 'en'],

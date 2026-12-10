@@ -8,6 +8,7 @@
  */
 import { t, type Locale } from '../i18n';
 import { pathFor } from '../i18n/routes';
+import { withBase } from '../config';
 
 interface Props {
   locale: Locale;
@@ -23,7 +24,7 @@ const consentHtml = f.consentText.replace('{privacy}', pathFor(locale, 'privacy'
   id="contact-form"
   class="form"
   method="post"
-  action="/api/contact"
+  action={withBase('/api/contact')}
   novalidate
   data-err-summary={f.errorSummary}
   data-unavailable={f.unavailable}

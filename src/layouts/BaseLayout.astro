@@ -4,7 +4,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import MobileCallBar from '../components/MobileCallBar.astro';
 import Seo from '../components/Seo.astro';
-import { DEMO_MODE } from '../config';
+import { DEMO_MODE, withBase } from '../config';
 import { locales, t, type Locale } from '../i18n';
 import { absoluteUrl, alternatesFor, pathFor, type PageKey } from '../i18n/routes';
 import { ogImage } from '../lib/images';
@@ -67,8 +67,8 @@ const preloadFonts = [fontData['--font-serif']?.[0]?.src[0]?.url, fontData['--fo
     />
     <meta name="theme-color" content="#1c2a4a" />
     <meta name="format-detection" content="telephone=no" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body>
