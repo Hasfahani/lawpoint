@@ -134,7 +134,7 @@ export const de: Dict = {
           icon: 'work',
         },
         {
-          title: 'Einbürgerung – die MA 35 entscheidet nicht',
+          title: 'Einbürgerung – wenn die MA 35 nicht entscheidet',
           text: 'Antrag auf Staatsbürgerschaft, lange Verfahrensdauer und Säumnisbeschwerde.',
           practice: 'staatsbuergerschaft',
           anchor: 'saeumnis',
@@ -665,7 +665,7 @@ export const de: Dict = {
       {
         title: '2. Grundsätze',
         paragraphs: [
-          'Wir verarbeiten personenbezogene Daten ausschließlich auf Grundlage der Datenschutz-Grundverordnung (DSGVO) und des österreichischen Datenschutzgesetzes (DSG). Als Rechtsanwälte unterliegen wir zusätzlich der Verschwiegenheitspflicht nach § 9 Rechtsanwaltsordnung (RAO).',
+          'Wir verarbeiten personenbezogene Daten ausschließlich auf Grundlage der Datenschutz-Grundverordnung (DSGVO) und des österreichischen Datenschutzgesetzes (DSG). Zusätzlich gilt für uns die anwaltliche Verschwiegenheitspflicht nach § 9 Rechtsanwaltsordnung (RAO).',
         ],
       },
       {

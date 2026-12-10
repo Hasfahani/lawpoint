@@ -134,7 +134,7 @@ export const en: Dict = {
           icon: 'work',
         },
         {
-          title: 'Naturalisation – MA 35 has not decided',
+          title: 'Naturalisation – when MA 35 does not decide',
           text: 'Citizenship applications, long processing times and complaints about delay.',
           practice: 'staatsbuergerschaft',
           anchor: 'saeumnis',
@@ -663,7 +663,7 @@ export const en: Dict = {
       {
         title: '2. Principles',
         paragraphs: [
-          'We process personal data only in accordance with the General Data Protection Regulation (GDPR) and the Austrian Data Protection Act (DSG). As lawyers, we are also bound by professional secrecy under § 9 of the Austrian Lawyers’ Act (RAO).',
+          'We process personal data only in accordance with the General Data Protection Regulation (GDPR) and the Austrian Data Protection Act (DSG). We are also bound by lawyers’ professional secrecy under § 9 of the Austrian Lawyers’ Act (RAO).',
         ],
       },
       {
