@@ -595,10 +595,14 @@ export const de: Dict = {
       message: 'Bitte schreiben Sie kurz, worum es geht.',
       consent: 'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.',
     },
-    demoSuccess:
-      'Demo-Version: Das Formular ist noch nicht aktiv, Ihre Nachricht wurde nicht übermittelt. Bitte kontaktieren Sie die Kanzlei telefonisch oder per E-Mail.',
-    noscript:
-      'Das Formular benötigt JavaScript. Sie erreichen die Kanzlei auch telefonisch oder per E-Mail.',
+    unavailable:
+      'Das Formular ist derzeit nicht aktiv, Ihre Nachricht wurde nicht übermittelt. Bitte kontaktieren Sie die Kanzlei telefonisch oder per E-Mail.',
+    sending: 'Ihre Anfrage wird gesendet …',
+    success:
+      'Vielen Dank, Ihre Anfrage ist eingegangen. Ich melde mich so bald wie möglich bei Ihnen. Läuft eine Frist, rufen Sie bitte zusätzlich an.',
+    sendError:
+      'Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es später erneut oder kontaktieren Sie die Kanzlei telefonisch oder per E-Mail.',
+    honeypot: 'Dieses Feld bitte leer lassen',
   },
 
   map: {
@@ -685,9 +689,10 @@ export const de: Dict = {
         title: '5. Kontaktaufnahme',
         paragraphs: [
           'Wenn Sie uns per E-Mail, telefonisch oder über das Kontaktformular kontaktieren, verarbeiten wir Ihre Angaben (etwa Name, Kontaktdaten, Thema und Nachricht), um Ihre Anfrage zu beantworten. Rechtsgrundlage ist die Durchführung vorvertraglicher Maßnahmen (Art 6 Abs 1 lit b DSGVO) und, soweit Sie uns besondere Kategorien von Daten mitteilen, die Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen (Art 9 Abs 2 lit f DSGVO).',
+          'Anfragen über das Kontaktformular nimmt eine Funktion unseres Hosting-Anbieters Cloudflare (siehe Punkt 4) entgegen; der E-Mail-Versanddienst Resend (Resend, Inc., USA) stellt sie an das Postfach der Kanzlei zu. Beide sind als Auftragsverarbeiter für uns tätig (Art 28 DSGVO). Die Website selbst speichert die Formulardaten nicht.',
           'Kommt kein Mandat zustande, löschen wir Ihre Anfrage, sobald sie erledigt ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.',
-          'Hinweis zur Demo-Version: Das Kontaktformular ist derzeit nicht aktiv; es werden keine Daten übertragen.',
         ],
+        tbc: 'Auftragsverarbeitungsvertrag und Grundlage der Übermittlung an Resend (USA)',
       },
       {
         title: '6. Mandatsverhältnis',

@@ -60,7 +60,7 @@ These statements are written carefully and reflect the law as I researched it in
 20. **Hosting**: Cloudflare Pages, Cloudflare Inc. certified under the EU-US Data Privacy Framework. Please confirm the hosting choice and check the current DPF listing before launch.
 21. **Map**: OpenStreetMap Foundation (UK), relying on the Commission's adequacy decision for the United Kingdom. The original 2021 decision had an expiry clause, so please check that an adequacy decision for the UK is in force at launch; otherwise section 7 needs a different transfer basis.
 22. **Retention**: § 12 RAO (files) and § 132 BAO (tax). Please adjust if the office uses longer retention periods.
-23. **Contact form**: legal basis Art 6 Abs 1 lit b DSGVO and Art 9 Abs 2 lit f DSGVO. When a real form backend is added, the privacy policy must name the processor (e.g. the mail service) and the demo note in § 5 must be removed.
+23. **Contact form**: legal basis Art 6 Abs 1 lit b DSGVO and Art 9 Abs 2 lit f DSGVO. Enquiries are delivered by Cloudflare (function) and Resend, Inc., USA (e-mail delivery) as processors. Please confirm the data processing agreement with Resend and the basis for the transfer to the USA (e.g. Data Privacy Framework certification or standard contractual clauses) and add it to § 5.
 
 ## 4. Copy decisions worth knowing about
 

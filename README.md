@@ -30,6 +30,7 @@ The build must finish with 0 errors, 0 warnings and 0 hints.
 assets/raw/                  Original images (never overwritten; crops are generated)
   akyuerek-portrait.jpg      Portrait, 2560 × 2560
   freepik/                   Stock images (empty), see research/missing-images.md
+functions/api/contact.ts     Cloudflare Pages Function: receives the contact form, e-mails it to the firm
 public/                      Copied as-is: favicon.svg, apple-touch-icon.png, _headers (Cloudflare)
 research/                    Research, design system, QA reports, open items
 src/
@@ -70,6 +71,8 @@ The design system (colours, type, spacing, components, tone) is documented in
    - `NODE_VERSION` = `24` (anything ≥ 22.23.4)
    - `SITE_URL` = `https://www.your-domain.at` (canonical, hreflang, sitemap and schema use it)
    - `DEMO_MODE` = `true` for the preview, `false` for production (see below)
+   - Contact form: `RESEND_API_KEY` (as an encrypted **secret**), `CONTACT_TO`, `CONTACT_FROM`
+     (see [Contact form](#contact-form))
 5. Custom domain: Pages project → Custom domains → add the domain and follow the DNS steps.
 
 `public/_headers` sets the security headers (CSP, HSTS, nosniff, Referrer-Policy, Permissions-Policy,
@@ -126,9 +129,7 @@ Demo mode controls `noindex`, `robots.txt`, the demo banner and the `[ZU BESTÄT
    - in Cloudflare Pages: environment variable `DEMO_MODE=false` (recommended), or
    - in code: `src/config.ts`, change the fallback `?? true` to `?? false`.
 3. Set `SITE_URL` to the final domain.
-4. Contact form: it is front-end only. Connect a backend first (e.g. a Cloudflare Pages Function that
-   sends an e-mail), then remove the demo texts (`form.demoSuccess`, privacy policy § 5 note) and name
-   the e-mail processor in the privacy policy.
+4. Contact form: set it up as described in [Contact form](#contact-form) and send a test enquiry.
 5. Build and check:
    - `grep -r "ZU BESTÄTIGEN\|PLATZHALTER" dist` returns nothing
    - `dist/robots.txt` contains `Allow: /` and the sitemap URL
@@ -138,6 +139,42 @@ Demo mode controls `noindex`, `robots.txt`, the demo banner and the `[ZU BESTÄT
 
 Local test of the production variant:
 `DEMO_MODE=false npx astro build --outDir dist-prod` (the folder is git-ignored).
+
+## Contact form
+
+The form posts to `/api/contact`, a Cloudflare Pages Function in `functions/api/contact.ts`. Cloudflare
+deploys it automatically together with the site. The function validates the enquiry and sends it as a
+plain-text e-mail to the firm's inbox through the [Resend](https://resend.com) e-mail API. **Reply-To**
+is the visitor's address, so answering the e-mail answers the enquiry. Nothing is stored.
+
+Setup (done by the firm; the API key never goes into the code):
+
+1. Create a Resend account and add and verify the sending domain (e.g. `akyuerek.at`) with the DNS records
+   Resend shows. Sign the data processing agreement in the Resend account.
+2. Create an API key with "sending access" only.
+3. Cloudflare Pages → Settings → Variables and Secrets (Production):
+   - `RESEND_API_KEY`: the key, type **Secret**
+   - `CONTACT_TO`: the inbox that receives enquiries, e.g. `m.akyuerek@akyuerek.at` (several: comma-separated)
+   - `CONTACT_FROM`: a sender on the verified domain, e.g. `Website <formular@akyuerek.at>`
+4. Redeploy, send a test enquiry, check that it arrives and that replying reaches the sender.
+5. Recommended: Cloudflare → Security → WAF → Rate limiting rule for the path `/api/contact`
+   (e.g. 5 requests per minute per IP).
+
+Behaviour:
+- **With JavaScript:** the page validates the fields, sends in the background and shows the result in place
+  (success, "please check the fields", or "please call or e-mail").
+- **Without JavaScript:** the browser posts the form; the function answers with a short confirmation page
+  in the visitor's language.
+- **Not configured yet / local preview:** the endpoint answers "not configured" (or does not exist), and the
+  form asks the visitor to call or e-mail. No enquiry is lost silently.
+- **Spam protection without cookies or third-party scripts:** a hidden honeypot field, a minimum fill-in time
+  of 3 seconds and a same-origin check. Bots get an "ok" answer, but nothing is sent.
+
+Local test of the function: `npx wrangler pages dev dist` (Wrangler is not a project dependency); without the
+three variables it answers "not configured".
+
+Another e-mail service: only the `fetch(...)` call in `functions/api/contact.ts` needs changing. Then update
+the processor named in the privacy policy (`privacy.sections[4]` in `de.ts` and `en.ts`).
 
 ## Optional team section
 

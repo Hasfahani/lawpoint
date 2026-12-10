@@ -36,7 +36,7 @@ Status: 10.12.2026. Everything below needs an answer from Dr. Akyürek before th
 | 18 | Areas of practice | About "Schwerpunkte" | Confirm the list. A directory also lists Baurecht; it is not on the site. Asylum law is mentioned only via BFA procedures |
 | 19 | Personal background (parents came from Ankara in 1972, Matura 1994) | not used | Use only with his express consent. It would strengthen the About page. Never publish his date of birth |
 | 20 | Legal statements | see `proofreading.md` § 3 (23 items) | Review and sign off |
-| 21 | Contact form backend | form is front-end only (`src/components/ContactForm.astro`) | Choose a backend (e.g. Cloudflare Pages Function + mail service); then update privacy policy § 5 and remove the demo notes in `form.demoSuccess` and the privacy text |
+| 21 | Contact form delivery | Built: `functions/api/contact.ts` e-mails enquiries via Resend (README, "Contact form") | The firm creates the Resend account, verifies the domain, signs the data processing agreement and sets `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` in Cloudflare. Confirm Resend as processor and the transfer basis to the USA in privacy policy § 5 (shown as `[ZU BESTÄTIGEN]`). If another mail service is preferred, swap the API call and the processor name |
 
 ## 3. Images
 

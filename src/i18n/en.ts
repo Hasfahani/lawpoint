@@ -595,9 +595,14 @@ export const en: Dict = {
       message: 'Please briefly describe what it is about.',
       consent: 'Please agree to the processing of your details.',
     },
-    demoSuccess:
-      'Demo version: the form is not active yet, so your message was not sent. Please contact the office by phone or email.',
-    noscript: 'The form requires JavaScript. You can also reach the office by phone or email.',
+    unavailable:
+      'The form is not active at the moment, so your message was not sent. Please contact the office by phone or email.',
+    sending: 'Sending your enquiry …',
+    success:
+      'Thank you, your enquiry has been received. I will get back to you as soon as possible. If a deadline is running, please also call.',
+    sendError:
+      'Your enquiry could not be sent. Please try again later or contact the office by phone or email.',
+    honeypot: 'Please leave this field empty',
   },
 
   map: {
@@ -683,9 +688,10 @@ export const en: Dict = {
         title: '5. Contacting us',
         paragraphs: [
           'If you contact us by email, phone or the contact form, we process your details (such as name, contact details, topic and message) to answer your enquiry. The legal basis is taking steps prior to entering into a contract (Art 6(1)(b) GDPR) and, where you share special categories of data with us, the establishment, exercise or defence of legal claims (Art 9(2)(f) GDPR).',
+          'Enquiries sent through the contact form are received by a function of our hosting provider Cloudflare (see section 4) and delivered to the firm’s inbox by the email delivery service Resend (Resend, Inc., USA). Both act as our processors (Art 28 GDPR). The website itself does not store form data.',
           'If no engagement follows, we delete your enquiry once it has been dealt with, unless statutory retention obligations apply.',
-          'Note on the demo version: the contact form is currently not active; no data is transmitted.',
         ],
+        tbc: 'data processing agreement and transfer basis for Resend (USA)',
       },
       {
         title: '6. Client engagements',

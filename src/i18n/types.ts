@@ -209,8 +209,13 @@ export interface Dict {
     submit: string;
     errorSummary: string;
     errors: { name: string; email: string; message: string; consent: string };
-    demoSuccess: string;
-    noscript: string;
+    /** Endpoint missing or not configured: ask the visitor to call or e-mail. */
+    unavailable: string;
+    sending: string;
+    success: string;
+    sendError: string;
+    /** Label of the hidden anti-spam field (never visible). */
+    honeypot: string;
   };
 
   map: {
@@ -262,6 +267,6 @@ export interface Dict {
     h1: string;
     updated: string;
     /** Each section: title + HTML paragraphs */
-    sections: Array<{ id?: string; title: string; paragraphs: string[] }>;
+    sections: Array<{ id?: string; title: string; paragraphs: string[]; /** Demo badge text */ tbc?: string }>;
   };
 }
