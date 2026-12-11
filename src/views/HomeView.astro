@@ -1,7 +1,7 @@
 ---
 /**
  * Homepage – section order fixed by the design system (research/notes.md):
- * Hero · Facts · Situations · Deadline band · Credentials · Process · Costs · About · (Team, off) · FAQ · Location
+ * Hero · Facts · Situations · Deadline band · About + career · Process · Costs · (Team, off) · FAQ · Location
  *
  * Credentials appear in full only in the navy band; the hero caption and the About block
  * carry a short version.
@@ -94,22 +94,61 @@ const schema = buildSchema({
   <!-- 2b Deadline band, right after the situations (the featured card is the Bescheid case) -->
   <DeadlineBand locale={locale} />
 
-  <!-- 3 Credentials -->
-  <Section id="werdegang" tone="navy" eyebrow={h.credentials.eyebrow} title={h.credentials.title} intro={h.credentials.intro}>
-    <ul class="creds" role="list">
-      {
-        h.credentials.items.map((c) => (
-          <li>
-            <p class="creds__year">{c.year}</p>
-            <h3>{c.label}</h3>
-            <p set:html={c.text} />
-          </li>
-        ))
-      }
-    </ul>
-    <p class="creds__more">
-      <a href={pathFor(locale, 'about')}>{h.credentials.sourceNote}</a>
-    </p>
+  <!-- 3 About and career: architecture of the firm's building + verifiable career steps -->
+  <Section defer id="ueber-mich" tone="paper">
+    <div class="about">
+      <div class="about__media">
+        <figure class="about__fig about__fig--corner">
+          <Image
+            class="about__img"
+            src={photos.corner.src}
+            alt={h.aboutCard.cornerAlt}
+            widths={[360, 540, 720, 960, 1200]}
+            sizes="(min-width: 72rem) 20rem, (min-width: 48rem) 28vw, 55vw"
+            format="webp"
+            quality={78}
+            loading="lazy"
+            decoding="async"
+          />
+          <PhotoCredit photo={photos.corner} label={d.ui.photo} class="about__credit" />
+        </figure>
+        <figure class="about__fig about__fig--medallion">
+          <Image
+            class="about__img"
+            src={photos.medallion.src}
+            alt={h.aboutCard.facadeAlt}
+            widths={[240, 360, 540, 720]}
+            sizes="(min-width: 72rem) 13rem, (min-width: 48rem) 19vw, 37vw"
+            format="webp"
+            quality={78}
+            loading="lazy"
+            decoding="async"
+          />
+          <PhotoCredit photo={photos.medallion} label={d.ui.photo} class="about__credit" />
+        </figure>
+      </div>
+      <div class="about__text">
+        <span class="eyebrow">{h.about.eyebrow}</span>
+        <h2 id="ueber-mich-titel">{h.credentials.title}</h2>
+        <div class="prose">
+          {h.about.paragraphs.map((p) => <p set:html={p} />)}
+        </div>
+        <ol class="creds" role="list">
+          {
+            h.credentials.items.map((c) => (
+              <li>
+                <span class="creds__year">{c.year}</span>
+                <span class="creds__body">
+                  <strong>{c.label}</strong>
+                  <span set:html={c.text} />
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="about__link"><a href={pathFor(locale, 'about')}>{h.credentials.sourceNote} <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
   </Section>
 
   <!-- 4 Process -->
@@ -151,47 +190,6 @@ const schema = buildSchema({
       <p class="costs__cta">
         <a href={pathFor(locale, 'contact', 'anfrage')}>{d.ui.appointment} →</a>
       </p>
-    </div>
-  </Section>
-
-  <!-- 6 About -->
-  <Section defer id="ueber-mich" tone="paper">
-    <div class="about">
-      <figure class="about__media">
-        <Image
-          class="about__img"
-          src={photos.medallion.src}
-          alt={h.aboutCard.facadeAlt}
-          widths={[480, 720, 960, 1280, 1600]}
-          sizes="(min-width: 64rem) 30rem, (min-width: 48rem) 42vw, 92vw"
-          format="webp"
-          quality={80}
-          loading="lazy"
-          decoding="async"
-        />
-        <PhotoCredit photo={photos.medallion} label={d.ui.photo} class="about__credit" />
-      </figure>
-      <div class="about__text">
-        <span class="eyebrow">{h.about.eyebrow}</span>
-        <h2 id="ueber-mich-titel">{h.about.title}</h2>
-        <div class="prose">
-          {h.about.paragraphs.map((p) => <p set:html={p} />)}
-        </div>
-        <div class="firm-facts" role="group" aria-label={h.aboutCard.label}>
-          <p class="firm-facts__name">{d.brand.name}</p>
-          <ul role="list">
-            {
-              h.aboutCard.items.map((line, i) => (
-                <li>
-                  <Icon name={(['pin', 'speech', 'citizenship'] as const)[i] ?? 'check'} size={20} />
-                  <span>{line}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-        <p class="about__link"><a href={pathFor(locale, 'about')}>{h.about.link} <span aria-hidden="true">→</span></a></p>
-      </div>
     </div>
   </Section>
 
@@ -268,107 +266,6 @@ const schema = buildSchema({
   }
   .cards > li:not(.cards__featured) :global(.card:hover) {
     border-color: var(--c-brass-light);
-  }
-
-  /* Credentials band */
-  .creds {
-    display: grid;
-    gap: var(--s-6) var(--s-5);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  @media (min-width: 40rem) {
-    .creds {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .creds {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  .creds li {
-    padding-block-start: var(--s-4);
-    border-block-start: 3px solid var(--c-brass-light);
-  }
-
-  .creds .creds__year {
-    margin-block-end: var(--s-3);
-    color: var(--c-brass-light);
-    font-family: var(--ff-serif);
-    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.4rem);
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.01em;
-    font-variant-numeric: lining-nums;
-  }
-
-  .creds h3 {
-    margin-block-end: var(--s-2);
-    font-size: 1.25rem;
-  }
-
-  .creds p {
-    font-size: 1.0625rem;
-  }
-
-  .creds__more {
-    margin-block-start: var(--s-7);
-    font-weight: 600;
-  }
-
-  /* Phones: career as a timeline (brass dots on a rail) instead of ruled blocks */
-  @media (max-width: 39.999rem) {
-    .creds {
-      gap: 0;
-    }
-
-    .creds li {
-      position: relative;
-      padding: 0 0 var(--s-6) var(--s-6);
-      border: 0;
-    }
-
-    .creds li:last-child {
-      padding-block-end: 0;
-    }
-
-    .creds li::before {
-      content: '';
-      position: absolute;
-      inset-block-start: 0.4rem;
-      inset-inline-start: 0;
-      width: 0.75rem;
-      height: 0.75rem;
-      border-radius: 50%;
-      background: var(--c-brass-light);
-    }
-
-    .creds li::after {
-      content: '';
-      position: absolute;
-      inset-block: 1.6rem 0.4rem;
-      inset-inline-start: calc(0.375rem - 1px);
-      width: 2px;
-      background: rgb(201 164 92 / 0.35);
-    }
-
-    .creds li:last-child::after {
-      display: none;
-    }
-
-    .creds .creds__year {
-      margin-block-end: var(--s-2);
-      font-size: 1.5rem;
-    }
-
-    .creds__more {
-      margin-block-start: var(--s-6);
-    }
   }
 
   /* What to bring */
@@ -496,85 +393,92 @@ const schema = buildSchema({
     font-weight: 600;
   }
 
-  /* About: editorial split, large architectural image + text with firm facts */
+  /* About: two photos of the firm's Otto Wagner building next to the career steps */
   .about {
     display: grid;
-    gap: var(--s-6);
+    gap: var(--s-7);
     align-items: center;
   }
 
   @media (min-width: 48rem) {
     .about {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: clamp(2.5rem, 6vw, 5.5rem);
     }
   }
 
   .about__media {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--s-4);
+    align-items: end;
+  }
+
+  .about__fig {
     position: relative;
     margin: 0;
   }
 
   .about__img {
-    position: relative;
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
-    object-position: 52% 50%;
     border-radius: var(--radius);
     background: var(--c-stone);
   }
 
-  @media (max-width: 47.999rem) {
-    .about__img {
-      aspect-ratio: 4 / 3;
-      object-position: 50% 45%;
-    }
+  .about__fig--medallion .about__img {
+    object-position: 50% 40%;
   }
 
   .about__text h2 {
     margin-block-end: var(--s-4);
   }
 
-  .firm-facts {
-    margin-block-start: var(--s-6);
-    padding: var(--s-5);
-    background: var(--c-stone);
-    border-inline-start: 3px solid var(--c-brass-light);
-    border-radius: 0 var(--radius) var(--radius) 0;
+  /* Career steps as a ruled list: year | what and where */
+  .creds {
+    margin: var(--s-6) 0 0;
+    padding: 0;
+    list-style: none;
+    border-block-end: 1px solid var(--c-line);
   }
 
-  .firm-facts__name {
-    margin-block-end: var(--s-3);
+  .creds li {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--s-4);
+    padding-block: var(--s-4);
+    border-block-start: 1px solid var(--c-line);
+  }
+
+  .creds__year {
+    color: var(--c-brass);
     font-family: var(--ff-serif);
     font-size: 1.2rem;
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.4;
+    font-variant-numeric: lining-nums;
+  }
+
+  .creds__body {
+    display: grid;
+    gap: 0.15rem;
+    color: var(--c-muted);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .creds__body strong {
     color: var(--c-navy);
   }
 
-  .firm-facts ul {
-    display: grid;
-    gap: var(--s-3);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .firm-facts li {
-    display: grid;
-    grid-template-columns: 1.25rem 1fr;
-    gap: var(--s-3);
-    align-items: start;
-    font-size: 1.0625rem;
-    line-height: 1.45;
-  }
-
-  .firm-facts :global(svg) {
-    margin-block-start: 0.15rem;
-    color: var(--c-brass);
+  @media (max-width: 29.999rem) {
+    .creds li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.1rem;
+    }
   }
 
   .about__link {

@@ -131,9 +131,8 @@ export interface Dict {
       portraitAlt: string;
     };
     aboutCard: {
-      label: string;
       facadeAlt: string;
-      items: string[];
+      cornerAlt: string;
     };
     /** Four checkable facts in a band under the hero (no invented figures). */
     facts: {
@@ -166,9 +165,7 @@ export interface Dict {
       }>;
     };
     credentials: {
-      eyebrow: string;
       title: string;
-      intro: string;
       /** HTML in `text` */
       /** `year`: large key date shown above the label */
       items: Array<{ year: string; label: string; text: string }>;
@@ -194,7 +191,6 @@ export interface Dict {
     };
     about: {
       eyebrow: string;
-      title: string;
       /** HTML */
       paragraphs: string[];
       link: string;

@@ -187,10 +187,7 @@ export const en: Dict = {
     },
 
     credentials: {
-      eyebrow: 'Background',
       title: 'Experience you can verify',
-      intro:
-        'Immigration and citizenship law is rooted in Austrian public and constitutional law. My path led from university research and the Constitutional Court to my own practice.',
       items: [
         {
           year: '2003',
@@ -273,18 +270,12 @@ export const en: Dict = {
     },
 
     aboutCard: {
-      label: 'The firm at a glance',
       facadeAlt: 'Gilded medallion of a woman’s head by Koloman Moser between golden palm fronds on the facade of the Otto Wagner building at Linke Wienzeile 38',
-      items: [
-        'Köstlergasse 1/23, 1060 Vienna, in the Otto Wagner building by the Naschmarkt',
-        'Consultations in German, English and Turkish',
-        'Member of the Vienna Bar Association',
-      ],
+      cornerAlt: 'The Otto Wagner building on the corner of Linke Wienzeile and Köstlergasse, home of the firm',
     },
 
     about: {
       eyebrow: 'About',
-      title: 'Dr. Metin Akyürek',
       paragraphs: [
         'My years at the University of Salzburg and at Austria’s Constitutional Court continue to shape my legal work today. I approach every case from its statutory and constitutional foundations and represent clients from the first application through to administrative court proceedings.',
       ],

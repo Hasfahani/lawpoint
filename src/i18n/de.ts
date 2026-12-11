@@ -187,10 +187,7 @@ export const de: Dict = {
     },
 
     credentials: {
-      eyebrow: 'Werdegang',
       title: 'Erfahrung, die Sie nachprüfen können',
-      intro:
-        'Fremden- und Staatsbürgerschaftsrecht ist öffentliches Recht. Mein beruflicher Weg führte über die Universität und den Verfassungsgerichtshof in die eigene Kanzlei.',
       items: [
         {
           year: '2003',
@@ -273,18 +270,12 @@ export const de: Dict = {
     },
 
     aboutCard: {
-      label: 'Kanzlei auf einen Blick',
       facadeAlt: 'Vergoldetes Frauenmedaillon von Koloman Moser zwischen goldenen Palmzweigen an der Fassade des Otto-Wagner-Hauses Linke Wienzeile 38',
-      items: [
-        'Köstlergasse 1/23, 1060 Wien, im Otto-Wagner-Haus am Naschmarkt',
-        'Beratung auf Deutsch, Englisch und Türkisch',
-        'Mitglied der Rechtsanwaltskammer Wien',
-      ],
+      cornerAlt: 'Otto-Wagner-Haus an der Ecke Linke Wienzeile und Köstlergasse, Sitz der Kanzlei',
     },
 
     about: {
       eyebrow: 'Über mich',
-      title: 'Dr. Metin Akyürek',
       paragraphs: [
         'Meine Jahre an der Universität Salzburg und am Verfassungsgerichtshof prägen meine Arbeit bis heute. Ich prüfe jedes Verfahren konsequent vom Gesetz und von der Verfassung her und begleite Sie vom ersten Antrag bis zur Vertretung vor Behörden und Verwaltungsgerichten.',
       ],
