@@ -5,10 +5,11 @@ import portraitOriginal from '../../assets/raw/akyuerek-portrait.jpg';
 export const portrait = portraitOriginal;
 
 /**
- * Hero crop, 4:5 for the desktop layout (from 56rem), where the portrait fills the right 42 % of the hero edge to edge.
- * The square original is trimmed at the sides only, so the face sits in the upper third and head and glasses are never cut.
+ * Desktop hero (from 56rem): the whole square original, never cropped, so both shoulders stay in frame.
+ * It stands at the bottom of the hero and is as tall as the hero (roughly 50 to 60rem), on a background
+ * that matches the grey of the studio backdrop, so no edge of the photo is visible.
  */
-export const HERO_SIZES = '42vw';
+export const HERO_SIZES = '(min-width: 90rem) 60rem, 56rem';
 
 /** Media query for the phone/tablet hero (square portrait above the heading). Keep in sync with Hero.astro. */
 export const HERO_MOBILE_MEDIA = '(max-width: 55.999rem)';
@@ -31,9 +32,9 @@ export function heroPortraitMobile() {
 export function heroPortrait() {
   return getImage({
     src: portraitOriginal,
-    width: 960,
+    width: 1200,
     height: 1200,
-    widths: [480, 640, 800, 960, 1200, 1440],
+    widths: [720, 960, 1200, 1600, 1920],
     sizes: HERO_SIZES,
     fit: 'cover',
     position: 'center',
