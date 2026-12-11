@@ -17,13 +17,16 @@ interface Props {
   description: string;
   /** JSON-LD object (already built). */
   schema?: Record<string, unknown>;
-  /** Image to preload with high priority (the hero/LCP image). */
-  preloadImage?: { srcset: string; sizes: string; href: string };
+  /** Image(s) to preload with high priority (the hero/LCP image); `media` limits a preload to one layout. */
+  preloadImage?: PreloadImage | PreloadImage[];
   ogType?: 'website' | 'profile';
   noindex?: boolean;
 }
 
+type PreloadImage = { srcset: string; sizes: string; href: string; media?: string };
+
 const { locale, pageKey, title, description, schema, preloadImage, ogType, noindex } = Astro.props;
+const preloads: PreloadImage[] = preloadImage ? ([] as PreloadImage[]).concat(preloadImage) : [];
 const d = t(locale);
 const loc = locales[locale];
 const canonical = pageKey ? absoluteUrl(pathFor(locale, pageKey)) : undefined;
@@ -44,16 +47,17 @@ const preloadFonts = [fontData['--font-serif']?.[0]?.src[0]?.url, fontData['--fo
     <Font cssVariable="--font-serif" />
     <Font cssVariable="--font-sans" />
     {
-      preloadImage && (
+      preloads.map((p) => (
         <link
           rel="preload"
           as="image"
-          href={preloadImage.href}
-          imagesrcset={preloadImage.srcset}
-          imagesizes={preloadImage.sizes}
+          href={p.href}
+          imagesrcset={p.srcset}
+          imagesizes={p.sizes}
+          media={p.media}
           fetchpriority="high"
         />
-      )
+      ))
     }
     <Seo
       title={title}
@@ -70,6 +74,19 @@ const preloadFonts = [fontData['--font-serif']?.[0]?.src[0]?.url, fontData['--fo
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <!-- Instant navigation: Chromium browsers prerender a same-site page as soon as a link is touched or hovered. Others ignore this. -->
+    <script
+      type="speculationrules"
+      is:inline
+      set:html={JSON.stringify({
+        prerender: [
+          {
+            where: { and: [{ href_matches: '/*' }, { not: { selector_matches: '[rel~=nofollow], [download], [data-no-prerender]' } }] },
+            eagerness: 'moderate',
+          },
+        ],
+      })}
+    />
   </head>
   <body>
     <a class="skip-link" href="#inhalt">{d.ui.skipLink}</a>

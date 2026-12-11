@@ -5,10 +5,28 @@ import portraitOriginal from '../../assets/raw/akyuerek-portrait.jpg';
 export const portrait = portraitOriginal;
 
 /**
- * Hero crop, 4:5 (large on desktop, small next to the caption on phones). The square original is trimmed at the sides only, so the face sits in
+ * Hero crop, 4:5 for the desktop layout (from 56rem). The square original is trimmed at the sides only, so the face sits in
  * the upper third and head and glasses are never cut.
  */
-export const HERO_SIZES = '(min-width: 72rem) 25rem, (min-width: 56rem) 38vw, (min-width: 40rem) 6.5rem, 5.25rem';
+export const HERO_SIZES = '(min-width: 72rem) 25rem, 38vw';
+
+/** Media query for the phone/tablet hero (square portrait above the heading). Keep in sync with Hero.astro. */
+export const HERO_MOBILE_MEDIA = '(max-width: 55.999rem)';
+
+/** Phones and tablets: the square original, shown large above the heading. */
+export function heroPortraitMobile() {
+  return getImage({
+    src: portraitOriginal,
+    width: 960,
+    height: 960,
+    widths: [360, 540, 720, 960, 1200],
+    sizes: '(min-width: 40rem) 26rem, 100vw',
+    fit: 'cover',
+    position: 'center',
+    format: 'webp',
+    quality: 76,
+  });
+}
 
 export function heroPortrait() {
   return getImage({
