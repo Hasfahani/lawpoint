@@ -151,22 +151,24 @@ const schema = buildSchema({
     </div>
   </Section>
 
-  <!-- 4 Process -->
-  <Section defer id="ablauf" tone="paper" eyebrow={h.process.eyebrow} title={h.process.title} intro={h.process.intro}>
-    <ProcessSteps steps={h.process.steps} />
-    <div class="bring">
-      <h3>{h.process.bringTitle}</h3>
-      <ul class="bring__list" role="list">
-        {
-          h.process.bring.map((b) => (
-            <li>
-              <Icon name="check" size={20} />
-              <span>{b}</span>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="bring__note">{h.process.bringNote}</p>
+  <!-- 4 Process: navy band, steps beside the checklist of what to bring (lowers the effort of the first meeting) -->
+  <Section id="ablauf" tone="navy" eyebrow={h.process.eyebrow} title={h.process.title} intro={h.process.intro}>
+    <div class="process">
+      <ProcessSteps steps={h.process.steps} />
+      <div class="bring">
+        <h3>{h.process.bringTitle}</h3>
+        <ul class="bring__list" role="list">
+          {
+            h.process.bring.map((b) => (
+              <li>
+                <Icon name="check" size={20} />
+                <span>{b}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="bring__note">{h.process.bringNote}</p>
+      </div>
     </div>
   </Section>
 
@@ -268,25 +270,37 @@ const schema = buildSchema({
     border-color: var(--c-brass-light);
   }
 
-  /* What to bring */
-  /* Checklist: stone panel with a brass edge, not another white box */
-  .bring {
-    margin-block-start: var(--s-8);
-    padding: var(--s-6);
-    background: var(--c-stone);
-    border-inline-start: 4px solid var(--c-brass-light);
-    border-radius: 0 var(--radius) var(--radius) 0;
+  /* Process: steps on the left, checklist card on the right */
+  .process {
+    display: grid;
+    gap: var(--s-7);
   }
 
-  @media (min-width: 48rem) {
-    .bring__list {
+  @media (min-width: 64rem) {
+    .process {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: var(--s-8);
+      align-items: start;
+    }
+
+    .process :global(.steps) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: var(--s-7);
+      gap: var(--s-7) var(--s-6);
     }
   }
 
+  /* What to bring: a light card on the navy band */
+  .bring {
+    padding: var(--s-6);
+    background: var(--c-paper);
+    border-radius: var(--radius);
+    color: var(--c-ink);
+  }
+
   .bring h3 {
+    color: var(--c-navy);
     font-size: 1.35rem;
+    line-height: 1.25;
   }
 
   .bring__list {
@@ -297,10 +311,18 @@ const schema = buildSchema({
     list-style: none;
   }
 
+  @media (min-width: 48rem) and (max-width: 63.999rem) {
+    .bring__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--s-7);
+    }
+  }
+
   .bring__list li {
     display: grid;
     grid-template-columns: 1.25rem 1fr;
     gap: var(--s-3);
+    font-size: 1.0625rem;
   }
 
   .bring__list :global(svg) {
@@ -309,8 +331,11 @@ const schema = buildSchema({
   }
 
   .bring__note {
-    margin-block-start: var(--s-4);
+    margin-block-start: var(--s-5);
+    padding-block-start: var(--s-4);
+    border-block-start: 1px solid var(--c-line);
     color: var(--c-muted);
+    font-size: 1rem;
   }
 
   /* Costs */

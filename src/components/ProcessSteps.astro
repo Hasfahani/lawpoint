@@ -115,4 +115,27 @@ const { steps } = Astro.props;
       font-size: 1.25rem;
     }
   }
+
+  /* On the navy band: light brass lines and numbers, muted white text */
+  :global(.on-navy) .step {
+    border-block-start-color: var(--c-brass-light);
+  }
+
+  :global(.on-navy) .step__num {
+    color: var(--c-brass-light);
+  }
+
+  :global(.on-navy) .step__text {
+    color: var(--c-on-navy-muted);
+  }
+
+  @media (max-width: 39.999rem) {
+    :global(.on-navy) .step::before {
+      background: rgb(201 164 92 / 0.35);
+    }
+
+    :global(.on-navy) .step__num {
+      border-color: var(--c-brass-light);
+    }
+  }
 </style>
