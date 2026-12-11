@@ -123,8 +123,6 @@ export interface Dict {
       lead: string;
       /** Short caption next to / under the portrait. */
       caption: { name: string; line: string };
-      routesLabel: string;
-      routes: Array<{ label: string; practice: PracticeKey; anchor: string }>;
       reassurance: {
         confidential: string;
         languages: string;

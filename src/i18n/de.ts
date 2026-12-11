@@ -105,13 +105,6 @@ export const de: Dict = {
         name: 'Dr. Metin Akyürek',
         line: 'Rechtsanwalt seit 2013 · zuvor Schriftführer am Verfassungsgerichtshof',
       },
-      routesLabel: 'Direkt zu Ihrem Anliegen',
-      routes: [
-        { label: 'Aufenthaltstitel beantragen oder verlängern', practice: 'fremdenrecht', anchor: 'aufenthaltstitel' },
-        { label: 'Österreichische Staatsbürgerschaft beantragen', practice: 'staatsbuergerschaft', anchor: 'voraussetzungen' },
-        { label: 'Ich warte auf eine Entscheidung der MA\u00a035', practice: 'fremdenrecht', anchor: 'wartezeit' },
-        { label: 'Ich habe einen Bescheid erhalten', practice: 'fremdenrecht', anchor: 'beschwerde' },
-      ],
       reassurance: {
         confidential: 'Anwaltliche Verschwiegenheit',
         languages: 'Beratung auf Deutsch, Englisch und Türkisch',

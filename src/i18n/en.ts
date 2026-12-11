@@ -105,13 +105,6 @@ export const en: Dict = {
         name: 'Dr. Metin Akyürek',
         line: 'Austrian lawyer since 2013 · former clerk at the Constitutional Court',
       },
-      routesLabel: 'Go straight to your situation',
-      routes: [
-        { label: 'Apply for or renew a residence permit', practice: 'fremdenrecht', anchor: 'aufenthaltstitel' },
-        { label: 'Apply for Austrian citizenship', practice: 'staatsbuergerschaft', anchor: 'voraussetzungen' },
-        { label: 'I’m still waiting for MA\u00a035 to decide', practice: 'fremdenrecht', anchor: 'wartezeit' },
-        { label: 'I’ve received a decision or refusal', practice: 'fremdenrecht', anchor: 'beschwerde' },
-      ],
       reassurance: {
         confidential: 'Protected by legal professional secrecy',
         languages: 'Advice in German, English and Turkish',
