@@ -235,15 +235,6 @@ a:hover {
   color: var(--c-brass);
 }
 
-/* Short brass rule before every eyebrow: guides the eye to the section start. */
-.eyebrow::before {
-  content: '';
-  flex: none;
-  width: 1.75rem;
-  height: 2px;
-  background: var(--c-brass-light);
-}
-
 .on-navy .eyebrow {
   color: var(--c-brass-light);
 }

@@ -397,19 +397,6 @@ const schema = buildSchema({
     background: var(--c-stone);
   }
 
-  /* offset stone plate + brass hairline, as on the hero portrait */
-  @media (min-width: 48rem) {
-    .about__img {
-      box-shadow:
-        1.1rem 1.1rem 0 0 var(--c-stone),
-        1.1rem 1.1rem 0 1px var(--c-brass-line);
-    }
-
-    .about__media :global(.about__credit) {
-      margin-block-start: 1.6rem;
-    }
-  }
-
   .about__text h2 {
     margin-block-end: var(--s-4);
   }
