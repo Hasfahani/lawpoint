@@ -99,7 +99,7 @@ export const de: Dict = {
   home: {
     hero: {
       eyebrow: 'Rechtsanwaltskanzlei in Wien · 1060 Mariahilf',
-      h1: 'Aufenthalt und Staatsbürgerschaft in Österreich',
+      h1: 'Aufenthalt und Staats\u00adbürger\u00adschaft in Österreich',
       lead: 'Ich prüfe Ihren Antrag, gehe Verzögerungen bei der MA\u00a035 nach und vertrete Sie vor Gericht, wenn Sie einen Bescheid anfechten möchten.',
       caption: {
         name: 'Dr. Metin Akyürek',
