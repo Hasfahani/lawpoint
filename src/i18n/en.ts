@@ -29,7 +29,7 @@ export const en: Dict = {
     faqTitle: 'Frequently asked questions',
     faqEyebrow: 'Questions and answers',
     faqNote:
-      'As of December 2026. These answers provide general guidance and do not replace legal advice tailored to your individual case.',
+      'As of December 2026. These answers provide general guidance and are no substitute for advice on your specific case.',
     demoBanner:
       'Draft preview: details marked “TO CONFIRM” are under final review prior to launch.',
     tbc: 'TO CONFIRM',
@@ -44,7 +44,6 @@ export const en: Dict = {
     externalLink: '(opens external website)',
     legal: 'Legal',
     copyright: 'Akyürek Rechtsanwalts GmbH',
-    noTracking: 'This website uses no cookies and no tracking.',
     registerLink: 'Company register entry',
     byAppointment: 'Appointments by arrangement',
     toBeAdded: 'to be added',
@@ -81,7 +80,7 @@ export const en: Dict = {
     privacy: {
       title: 'Privacy Policy | Akyürek Rechtsanwalts GmbH',
       description:
-        'Data protection at Akyürek Rechtsanwalts GmbH: no cookies, no tracking, two-click map only on request, and your rights under the GDPR.',
+        'Privacy policy of Akyürek Rechtsanwalts GmbH: what data is processed, the map that loads only on request, and your rights under the GDPR.',
     },
     notFound: {
       title: 'Page not found | Akyürek Rechtsanwalts GmbH',
@@ -131,7 +130,7 @@ export const en: Dict = {
     situations: {
       eyebrow: 'Areas of practice',
       title: 'How I can assist you',
-      intro: 'Select your situation for practical details or open a pre-filled consultation request right away.',
+      intro: 'Choose your situation to read more, or send a consultation request with the topic already filled in.',
       items: [
         {
           title: 'Received a refusal: what happens next?',
@@ -217,7 +216,7 @@ export const en: Dict = {
     process: {
       eyebrow: 'Working together',
       title: 'How your case moves forward',
-      intro: 'Four clear steps ensure you always know where your case stands and what comes next.',
+      intro: 'From the first enquiry to representation, you always know where your case stands.',
       steps: [
         {
           title: 'Initial enquiry',
@@ -228,8 +227,8 @@ export const en: Dict = {
           text: 'I examine official letters, decisions and draft filings to establish the exact deadline and identify any missing evidence.',
         },
         {
-          title: 'Strategy and fee clarity',
-          text: 'You receive a candid assessment of your legal options along with transparent fee terms before any further work begins.',
+          title: 'Assessment and fees',
+          text: 'You get a realistic view of your options and know in advance what the work will cost.',
         },
         {
           title: 'Representation',
@@ -243,7 +242,7 @@ export const en: Dict = {
         'available proof of income, lease or housing rights, and health insurance',
         'birth and marriage certificates together with any existing translations',
       ],
-      bringNote: 'Missing a document? Come to the consultation anyway. Together we will map out what can be obtained and submitted afterwards.',
+      bringNote: 'Missing a document? Come to the consultation anyway. We will work out together what can be submitted later.',
     },
 
     costs: {
@@ -326,7 +325,7 @@ export const en: Dict = {
       eyebrow: 'Office',
       title: 'Practice in 1060 Vienna',
       intro: 'Our office is in Otto Wagner’s building on the corner of Köstlergasse and Linke Wienzeile in Vienna’s 6th district, right by the Naschmarkt and a few minutes’ walk from Kettenbrückengasse underground station (U4). Meetings are arranged by appointment.',
-      privacyNote: 'This site sets no cookies and uses no tracking scripts. The street map loads only if you click to open it.',
+      privacyNote: 'The street map loads only if you click to open it.',
     },
   },
 
@@ -341,7 +340,7 @@ export const en: Dict = {
       },
       eyebrow: 'Area of practice',
       h1: 'Immigration and residence law',
-      lead: 'Whether you plan to relocate to Austria, hire international talent, reunite your family or challenge a refusal, I help you select the right permit, prepare a complete file and represent you before authorities and courts.',
+      lead: 'If you want to live or work in Austria, bring your family here or hire staff from abroad, I work out the right permit with you, prepare the file and represent you if a decision has to be challenged.',
       imageAlt: 'Corner tower of the Otto Wagner building at Linke Wienzeile 38 with gilded facade ornament against a blue sky',
       keyFactsTitle: 'Key statutory deadlines at a glance',
       keyFacts: [
@@ -502,12 +501,12 @@ export const en: Dict = {
         },
         {
           id: 'ablauf',
-          title: 'Navigating the MA\u00a035 procedure',
+          title: 'The MA\u00a035 procedure',
           paragraphs: [
             'In Vienna, MA\u00a035 handles citizenship applications. Once an application has been lodged, the authority checks every period of residence, the income calculation and criminal-record information from several agencies. Incomplete paperwork or miscalculated income averages frequently add many months to processing times.',
           ],
           list: {
-            intro: 'How I support your application from start to finish:',
+            intro: 'How I support your application:',
             items: [
               'auditing your complete residence history, 36-month income window and administrative record prior to filing',
               'structuring documents and clarifying apostille, legalisation and certified-translation requirements',
@@ -555,7 +554,7 @@ export const en: Dict = {
         },
         {
           q: 'What official fees apply to naturalisation?',
-          a: 'Both federal fees and Vienna provincial charges apply, varying according to the statutory provision under which citizenship is granted. Certificate, apostille and certified translation costs also arise. I include current government fee schedules when we map out your application.',
+          a: 'Both federal fees and Vienna provincial charges apply, varying according to the statutory provision under which citizenship is granted. Certificate, apostille and certified translation costs also arise. I go through the current fee rates with you at our first meeting.',
         },
         {
           q: 'Do I have to give up my current citizenship?',
@@ -568,7 +567,7 @@ export const en: Dict = {
       ],
       cta: {
         title: 'Planning to apply for citizenship or waiting on MA\u00a035?',
-        text: 'I review your documents and give you a clear assessment of where you stand and how to proceed.',
+        text: 'I review your documents and give you a reliable assessment of your next steps.',
       },
     },
   },
@@ -624,7 +623,7 @@ export const en: Dict = {
     principlesTitle: 'How I work',
     principles: [
       {
-        title: 'Clear orientation',
+        title: 'An honest assessment',
         text: 'You know where your case stands, which deadlines apply and what legal fees to expect before decisions are made.',
       },
       {
@@ -633,7 +632,7 @@ export const en: Dict = {
       },
       {
         title: 'Plain language',
-        text: 'I explain Austrian administrative law in clear, practical English or German so you can make confident decisions.',
+        text: 'I explain each legal step without jargon, so you can follow every decision.',
       },
     ],
     languagesTitle: 'Languages',
@@ -645,7 +644,7 @@ export const en: Dict = {
       'Member of the Vienna Bar Association (Rechtsanwaltskammer Wien), governed by the Austrian Lawyers’ Act (RAO) and the Professional Guidelines for Lawyers (RL-BA).',
     cta: {
       title: 'Let’s discuss your case',
-      text: 'In an initial consultation we review your position and establish the clearest path forward.',
+      text: 'In the initial consultation we look at your situation and agree on the concrete next steps.',
     },
   },
 
@@ -780,9 +779,10 @@ export const en: Dict = {
         ],
       },
       {
-        title: '3. Zero cookies and zero analytics',
+        title: '3. Cookies and analytics',
         paragraphs: [
-          'Visiting this website sets no cookies and loads no analytics, tracking pixels or external font servers. Third-party servers are contacted only if you actively click to load the interactive street map.',
+          'At present this website sets no cookies and loads no analytics, tracking pixels or external font servers. Third-party servers are contacted only if you actively click to load the interactive street map.',
+          'Cookies and analytics tools are planned for the future. Any that are not strictly necessary will be used only with your prior consent, which you can withdraw at any time (§\u00a0165(3) of the Austrian Telecommunications Act 2021 (TKG\u00a02021), Art\u00a06(1)(a) GDPR). Before they are introduced, this privacy policy will be updated to name the specific services.',
         ],
       },
       {

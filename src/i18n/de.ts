@@ -44,7 +44,6 @@ export const de: Dict = {
     externalLink: '(öffnet externe Website)',
     legal: 'Rechtliches',
     copyright: 'Akyürek Rechtsanwalts GmbH',
-    noTracking: 'Diese Website verwendet keine Cookies und kein Tracking.',
     registerLink: 'Eintrag im Firmenbuch',
     backToTop: 'Nach oben',
     byAppointment: 'Termine nach Vereinbarung',
@@ -81,7 +80,7 @@ export const de: Dict = {
     privacy: {
       title: 'Datenschutzerklärung | Akyürek Rechtsanwalts GmbH',
       description:
-        'Datenschutz bei der Akyürek Rechtsanwalts GmbH: keine Cookies, kein Tracking, Karte erst nach Klick. Ihre Rechte nach der DSGVO.',
+        'Datenschutzerklärung der Akyürek Rechtsanwalts GmbH: welche Daten verarbeitet werden, die Karte erst nach Klick und Ihre Rechte nach der DSGVO.',
     },
     notFound: {
       title: 'Seite nicht gefunden | Akyürek Rechtsanwalts GmbH',
@@ -131,7 +130,7 @@ export const de: Dict = {
     situations: {
       eyebrow: 'Tätigkeitsschwerpunkte',
       title: 'Wobei ich Sie unterstütze',
-      intro: 'Wählen Sie Ihr Anliegen für nähere Informationen oder senden Sie direkt eine Anfrage.',
+      intro: 'Wählen Sie Ihr Anliegen, um mehr zu erfahren, oder senden Sie gleich eine Anfrage.',
       items: [
         {
           title: 'Bescheid erhalten: Was ist jetzt zu tun?',
@@ -217,7 +216,7 @@ export const de: Dict = {
     process: {
       eyebrow: 'Ablauf',
       title: 'So arbeiten wir zusammen',
-      intro: 'Vier klare Schritte sorgen dafür, dass Sie jederzeit wissen, wo Ihr Verfahren steht.',
+      intro: 'Von der ersten Anfrage bis zur Vertretung wissen Sie jederzeit, wo Ihr Verfahren steht.',
       steps: [
         {
           title: 'Anfrage',
@@ -326,7 +325,7 @@ export const de: Dict = {
       eyebrow: 'Standort',
       title: 'Kanzlei in 1060 Wien',
       intro: 'Die Kanzlei liegt im 6. Bezirk im Otto-Wagner-Haus an der Ecke Köstlergasse und Linke Wienzeile, unmittelbar beim Naschmarkt. Termine finden nach Vereinbarung statt.',
-      privacyNote: 'Diese Website setzt keine Cookies und kein Tracking ein. Die Straßenkarte wird erst nach Ihrem Klick geladen.',
+      privacyNote: 'Die Straßenkarte wird erst nach Ihrem Klick geladen.',
     },
   },
 
@@ -624,7 +623,7 @@ export const de: Dict = {
     principlesTitle: 'Meine Arbeitsweise',
     principles: [
       {
-        title: 'Klare Orientierung',
+        title: 'Offene Einschätzung',
         text: 'Sie erfahren offen, wie Ihre Rechtslage aussieht, welche Fristen gelten und welche Kosten entstehen.',
       },
       {
@@ -781,9 +780,10 @@ export const de: Dict = {
         ],
       },
       {
-        title: '3. Keine Cookies und keine Analysewerkzeuge',
+        title: '3. Cookies und Analysewerkzeuge',
         paragraphs: [
-          'Beim Besuch dieser Website werden weder Cookies gespeichert noch Reichweitenmessungen, Tracking-Skripte oder externe Schriftdienste geladen. Drittinhalte werden ausschließlich dann nachgeladen, wenn Sie aktiv die interaktive Straßenkarte anfordern.',
+          'Derzeit speichert diese Website keine Cookies und lädt weder Reichweitenmessung noch Tracking-Skripte oder externe Schriftdienste. Drittinhalte werden nur nachgeladen, wenn Sie aktiv die interaktive Straßenkarte anfordern.',
+          'Künftig sollen Cookies und Analysewerkzeuge eingesetzt werden. Soweit diese nicht technisch notwendig sind, geschieht das nur mit Ihrer vorherigen Einwilligung, die Sie jederzeit widerrufen können (§\u00a0165\u00a0Abs\u00a03\u00a0TKG\u00a02021, Art\u00a06\u00a0Abs\u00a01\u00a0lit\u00a0a DSGVO). Vor dem Einsatz wird diese Datenschutzerklärung um die konkreten Dienste ergänzt.',
         ],
       },
       {

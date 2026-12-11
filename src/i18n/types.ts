@@ -91,7 +91,6 @@ export interface Dict {
     externalLink: string;
     legal: string;
     copyright: string;
-    noTracking: string;
     registerLink: string;
     backToTop: string;
     /** Presentation mode: neutral text where opening hours are not yet known. */
