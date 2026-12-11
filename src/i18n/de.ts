@@ -191,18 +191,22 @@ export const de: Dict = {
         'Fremden- und Staatsbürgerschaftsrecht ist öffentliches Recht. Mein beruflicher Weg führte über die Universität und den Verfassungsgerichtshof in die eigene Kanzlei.',
       items: [
         {
-          label: 'Verfassungsgerichtshof',
-          text: 'Schriftführer am Verfassungsgerichtshof in Wien von 2006 bis 2008',
-        },
-        {
+          year: '2003',
           label: 'Universität Salzburg',
           text: 'Doktorat der Rechtswissenschaften 2003; Universitätsassistent am Fachbereich Öffentliches Recht',
         },
         {
+          year: '2006–2008',
+          label: 'Verfassungsgerichtshof',
+          text: 'Schriftführer am Verfassungsgerichtshof in Wien von 2006 bis 2008',
+        },
+        {
+          year: '2007',
           label: 'Fachpublikation',
           text: '<a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener">Beitrag zur Rechtsstellung drittstaatsangehöriger Familienmitglieder</a>, Zeitschrift für öffentliches Recht, 2007',
         },
         {
+          year: 'seit 2013',
           label: 'Rechtsanwalt',
           text: 'Rechtsanwaltsprüfung mit Auszeichnung 2012, selbständiger Rechtsanwalt seit 2013',
         },
@@ -312,6 +316,11 @@ export const de: Dict = {
         a: 'Wir besprechen das Honorar offen, bevor ich für Sie tätig werde. Für klar abgegrenzte Verfahrensschritte biete ich nach Möglichkeit ein Pauschalhonorar an. Behördliche Gebühren kommen gesondert hinzu.',
       },
     ],
+
+    faqAside: {
+      title: 'Ihre Frage ist nicht dabei?',
+      text: 'Rufen Sie an oder schildern Sie Ihr Anliegen kurz im Formular. Sie erhalten eine Rückmeldung zu den nächsten Schritten.',
+    },
 
     location: {
       eyebrow: 'Standort',
@@ -595,8 +604,8 @@ export const de: Dict = {
         tbc: 'aktueller Stand der Lehrtätigkeit',
       },
       { when: '2006 bis 2008', what: 'Schriftführer am Verfassungsgerichtshof; Dienstprüfung 2008' },
-      { when: '2001 bis 2009', what: 'Universitätsassistent an der Universität Salzburg (mit Unterbrechung)' },
       { when: '2003', what: 'Doktorat der Rechtswissenschaften (Dr. iur.), Universität Salzburg' },
+      { when: '2001 bis 2009', what: 'Universitätsassistent an der Universität Salzburg (mit Unterbrechung)' },
       { when: '2000', what: 'Diplomstudium der Rechtswissenschaften (Mag. iur.), Universität Salzburg' },
     ],
     publicationsTitle: 'Ausgewählte Publikationen',

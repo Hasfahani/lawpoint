@@ -97,7 +97,7 @@ const schema = buildSchema({
     </div>
   </Section>
 
-  <Section id="werdegang" tone="paper" title={a.cvTitle}>
+  <Section split id="werdegang" tone="paper" title={a.cvTitle}>
     <ol class="cv" role="list">
       {
         a.cv.map((row) => (
@@ -113,7 +113,7 @@ const schema = buildSchema({
     </ol>
   </Section>
 
-  <Section id="publikationen" tone="stone" title={a.publicationsTitle}>
+  <Section split id="publikationen" tone="stone" title={a.publicationsTitle}>
     <ul class="pubs" role="list">
       {
         a.publications.map((p) => (
@@ -224,7 +224,7 @@ const schema = buildSchema({
     margin: 0;
     padding: 0;
     list-style: none;
-    max-width: 52rem;
+    border-block-start: 3px solid var(--c-brass-light);
   }
 
   .cv__row {
@@ -253,7 +253,6 @@ const schema = buildSchema({
     margin: 0;
     padding: 0;
     list-style: none;
-    max-width: 52rem;
   }
 
   .pubs li {

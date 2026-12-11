@@ -10,9 +10,13 @@ interface Props {
   narrowHead?: boolean;
   /** Below the fold: skip layout/paint until near the viewport (content-visibility). */
   defer?: boolean;
+  /** Desktop: heading column left, content right (editorial split). Slot "aside" goes under the heading. */
+  split?: boolean;
+  /** Below the split breakpoint: show the aside after the content instead of under the heading. */
+  asideLast?: boolean;
 }
 
-const { id, tone = 'paper', eyebrow, title, intro, class: className, narrowHead = true, defer = false } = Astro.props;
+const { id, tone = 'paper', eyebrow, title, intro, class: className, narrowHead = true, defer = false, split = false, asideLast = false } = Astro.props;
 const headingId = id ? `${id}-titel` : undefined;
 ---
 
@@ -21,17 +25,39 @@ const headingId = id ? `${id}-titel` : undefined;
   class:list={['section', `section--${tone}`, { 'on-navy': tone === 'navy', 'section--defer': defer }, className]}
   aria-labelledby={title ? headingId : undefined}
 >
-  <div class="container">
+  <div class:list={['container', { 'section__split': split }]}>
     {
-      (eyebrow || title) && (
-        <header class:list={['section__head', { 'section__head--narrow': narrowHead }]}>
-          {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-          {title && <h2 id={headingId}>{title}</h2>}
-          {intro && <p class="section__intro">{intro}</p>}
-        </header>
+      split ? (
+        <>
+          <div class:list={['section__lead', { 'section__lead--aside-last': asideLast }]}>
+            <header class="section__head">
+              {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+              {title && <h2 id={headingId}>{title}</h2>}
+              {intro && <p class="section__intro">{intro}</p>}
+            </header>
+            {Astro.slots.has('aside') && (
+              <div class="section__aside">
+                <slot name="aside" />
+              </div>
+            )}
+          </div>
+          <div class="section__body">
+            <slot />
+          </div>
+        </>
+      ) : (
+        <>
+          {(eyebrow || title) && (
+            <header class:list={['section__head', { 'section__head--narrow': narrowHead }]}>
+              {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+              {title && <h2 id={headingId}>{title}</h2>}
+              {intro && <p class="section__intro">{intro}</p>}
+            </header>
+          )}
+          <slot />
+        </>
       )
     }
-    <slot />
   </div>
 </section>
 
@@ -70,6 +96,49 @@ const headingId = id ? `${id}-titel` : undefined;
 
   .section__head {
     margin-block-end: clamp(2rem, 4vw, 3rem);
+  }
+
+  .section__aside {
+    margin-block-end: clamp(2rem, 4vw, 3rem);
+  }
+
+  /* Phones/tablets: optionally move the aside below the content (lead dissolves into the flex column). */
+  @media (max-width: 63.999rem) {
+    .section__split:has(.section__lead--aside-last) {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section__lead--aside-last {
+      display: contents;
+    }
+
+    .section__lead--aside-last > .section__aside {
+      order: 2;
+      margin-block: clamp(2rem, 4vw, 3rem) 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .section__split {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+
+    .section__lead {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+    }
+
+    .section__lead > .section__head:not(:last-child) {
+      margin-block-end: var(--s-6);
+    }
+
+    .section__lead > :last-child {
+      margin-block-end: 0;
+    }
   }
 
   .section__head--narrow {

@@ -168,7 +168,8 @@ export interface Dict {
       title: string;
       intro: string;
       /** HTML in `text` */
-      items: Array<{ label: string; text: string }>;
+      /** `year`: large key date shown above the label */
+      items: Array<{ year: string; label: string; text: string }>;
       sourceNote: string;
     };
     process: {
@@ -198,6 +199,8 @@ export interface Dict {
       portraitAlt: string;
     };
     faq: FaqItem[];
+    /** Side panel next to the homepage FAQ */
+    faqAside: { title: string; text: string };
     location: {
       eyebrow: string;
       title: string;

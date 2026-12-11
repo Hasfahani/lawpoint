@@ -16,6 +16,7 @@ import Icon from '../components/Icon.astro';
 import MapConsent from '../components/MapConsent.astro';
 import PhotoCredit from '../components/PhotoCredit.astro';
 import PracticeAreaCard from '../components/PracticeAreaCard.astro';
+import { firm } from '../data/firm';
 import { photos } from '../data/photos';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import Section from '../components/Section.astro';
@@ -91,6 +92,7 @@ const schema = buildSchema({
       {
         h.credentials.items.map((c) => (
           <li>
+            <p class="creds__year">{c.year}</p>
             <h3>{c.label}</h3>
             <p set:html={c.text} />
           </li>
@@ -122,8 +124,10 @@ const schema = buildSchema({
   </Section>
 
   <!-- 5 Costs -->
-  <Section defer id="kosten" tone="stone" eyebrow={h.costs.eyebrow} title={h.costs.title} intro={h.costs.intro}>
-    <p class="first-meeting">{h.costs.firstMeeting} <Tbc locale={locale} note={h.costs.tbcNote} /></p>
+  <Section defer split id="kosten" tone="stone" eyebrow={h.costs.eyebrow} title={h.costs.title} intro={h.costs.intro}>
+    <Fragment slot="aside">
+      <p class="first-meeting">{h.costs.firstMeeting} <Tbc locale={locale} note={h.costs.tbcNote} /></p>
+    </Fragment>
     <ul class="models" role="list">
       {
         h.costs.models.map((m) => (
@@ -187,7 +191,19 @@ const schema = buildSchema({
   <TeamSection />
 
   <!-- 7 FAQ -->
-  <Section defer id="fragen" tone="stone" eyebrow={d.ui.faqEyebrow} title={d.ui.faqTitle}>
+  <Section defer split asideLast id="fragen" tone="stone" eyebrow={d.ui.faqEyebrow} title={d.ui.faqTitle}>
+    <Fragment slot="aside">
+      <div class="faq-aside">
+        <p class="faq-aside__title">{h.faqAside.title}</p>
+        <p class="faq-aside__text">{h.faqAside.text}</p>
+        <div class="btn-row faq-aside__actions">
+          <CtaButton href={pathFor(locale, 'contact', 'anfrage')} icon="arrow">{d.ui.appointment}</CtaButton>
+          <CtaButton href={firm.phone.value.href} variant="secondary" icon="phone">
+            <span><span class="visually-hidden">{d.ui.call}: </span>{firm.phone.value.display}</span>
+          </CtaButton>
+        </div>
+      </div>
+    </Fragment>
     <Faq items={h.faq} note={d.ui.faqNote} />
   </Section>
 
@@ -272,6 +288,17 @@ const schema = buildSchema({
     border-block-start: 3px solid var(--c-brass-light);
   }
 
+  .creds .creds__year {
+    margin-block-end: var(--s-3);
+    color: var(--c-brass-light);
+    font-family: var(--ff-serif);
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    font-variant-numeric: lining-nums;
+  }
+
   .creds h3 {
     margin-block-end: var(--s-2);
     font-size: 1.25rem;
@@ -294,7 +321,13 @@ const schema = buildSchema({
     background: var(--c-stone);
     border-inline-start: 4px solid var(--c-brass-light);
     border-radius: 0 var(--radius) var(--radius) 0;
-    max-width: 52rem;
+  }
+
+  @media (min-width: 48rem) {
+    .bring__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--s-7);
+    }
   }
 
   .bring h3 {
@@ -326,31 +359,70 @@ const schema = buildSchema({
   }
 
   /* Costs */
-  .first-meeting { max-width: 62ch; margin-block-end: 2rem; padding-inline-start: 1rem; border-inline-start: 2px solid var(--c-brass); }
+  .first-meeting {
+    max-width: 62ch;
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid var(--c-brass);
+  }
 
+  /* Fee models: a calm ruled list in the right-hand column */
   .models {
     display: grid;
-    gap: var(--s-4);
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  @media (min-width: 48rem) {
-    .models {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  /* Fee models: open columns with a brass rule (no boxes) */
-  .model {
-    padding-block-start: var(--s-4);
     border-block-start: 3px solid var(--c-brass-light);
+  }
+
+  .model {
+    padding-block: var(--s-5);
+    border-block-end: 1px solid var(--c-line);
+  }
+
+  @media (min-width: 40rem) {
+    .model {
+      display: grid;
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: var(--s-5);
+      align-items: baseline;
+    }
   }
 
   .model h3 {
     margin-block-end: var(--s-2);
     font-size: 1.25rem;
+  }
+
+  @media (min-width: 40rem) {
+    .model h3 {
+      margin-block-end: 0;
+    }
+  }
+
+  /* FAQ side panel: catches the visitor whose question is not listed */
+  .faq-aside {
+    padding: var(--s-5);
+    background: var(--c-paper);
+    border-block-start: 3px solid var(--c-brass-light);
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  .faq-aside__title {
+    color: var(--c-navy);
+    font-family: var(--ff-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .faq-aside__text {
+    margin-block-start: var(--s-2);
+    color: var(--c-muted);
+  }
+
+  .faq-aside__actions {
+    margin-block-start: var(--s-4);
+    gap: var(--s-3);
   }
 
   .model p {

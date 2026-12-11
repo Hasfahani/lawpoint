@@ -191,18 +191,22 @@ export const en: Dict = {
         'Immigration and citizenship law is rooted in Austrian public and constitutional law. My path led from university research and the Constitutional Court to my own practice.',
       items: [
         {
-          label: 'Constitutional Court',
-          text: 'Clerk (Schriftführer) at Austria’s Constitutional Court in Vienna from 2006 to 2008',
-        },
-        {
+          year: '2003',
           label: 'University of Salzburg',
           text: 'Doctorate in law (Dr. iur.) in 2003; university assistant in public law, with research and teaching',
         },
         {
+          year: '2006–2008',
+          label: 'Constitutional Court',
+          text: 'Clerk (Schriftführer) at Austria’s Constitutional Court in Vienna from 2006 to 2008',
+        },
+        {
+          year: '2007',
           label: 'Academic publication',
           text: '<a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener" hreflang="de">Article on the legal status of third-country family members</a> (in German), Journal of Public Law (ZÖR), 2007',
         },
         {
+          year: 'since 2013',
           label: 'Independent lawyer',
           text: 'Austrian bar examination passed with distinction in 2012, independent practice in Vienna since 2013',
         },
@@ -312,6 +316,11 @@ export const en: Dict = {
         a: 'We agree on the billing arrangement before I take any billable steps on your behalf. Wherever the scope of a procedure is clearly predictable, a fixed fee can be discussed. Official government charges apply separately.',
       },
     ],
+
+    faqAside: {
+      title: 'Can’t find your question?',
+      text: 'Call the office or describe your situation briefly in the enquiry form. You will hear back about the next steps.',
+    },
 
     location: {
       eyebrow: 'Office',
@@ -595,8 +604,8 @@ export const en: Dict = {
         tbc: 'current teaching status',
       },
       { when: '2006 to 2008', what: 'Clerk at Austria’s Constitutional Court (Verfassungsgerichtshof); civil service examination 2008' },
-      { when: '2001 to 2009', what: 'University assistant in public law, University of Salzburg (with interruption)' },
       { when: '2003', what: 'Doctorate in law (Dr. iur.), University of Salzburg' },
+      { when: '2001 to 2009', what: 'University assistant in public law, University of Salzburg (with interruption)' },
       { when: '2000', what: 'Law degree (Mag. iur.), University of Salzburg' },
     ],
     publicationsTitle: 'Selected publications',
