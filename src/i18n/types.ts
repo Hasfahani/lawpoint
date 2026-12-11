@@ -135,6 +135,11 @@ export interface Dict {
       facadeAlt: string;
       items: string[];
     };
+    /** Four checkable facts in a band under the hero (no invented figures). */
+    facts: {
+      label: string;
+      items: Array<{ value: string; label: string }>;
+    };
     deadline: {
       title: string;
       text: string;

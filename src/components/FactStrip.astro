@@ -1,0 +1,99 @@
+---
+/**
+ * Band right under the home hero: four facts a visitor can check (Stanford Web Credibility guidelines:
+ * real people, verifiable credentials, membership of a professional body). No invented figures or reviews.
+ */
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const f = t(locale).home.facts;
+---
+
+<section class="facts" aria-label={f.label}>
+  <ul class="container facts__list" role="list">
+    {
+      f.items.map((item) => (
+        <li>
+          <span class="facts__value">{item.value}</span>
+          <span class="facts__label">{item.label}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .facts {
+    background: var(--c-white);
+    border-block-end: 1px solid var(--c-line);
+  }
+
+  .facts__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block: 0;
+    list-style: none;
+  }
+
+  .facts__list li {
+    display: grid;
+    align-content: start;
+    gap: 0.2rem;
+    padding: 1.1rem 0.9rem 1.1rem 0;
+  }
+
+  /* 2 × 2 on phones: hairline between the columns and between the rows */
+  .facts__list li:nth-child(even) {
+    padding-inline-start: 0.9rem;
+    border-inline-start: 1px solid var(--c-stone);
+  }
+
+  .facts__list li:nth-child(n + 3) {
+    border-block-start: 1px solid var(--c-stone);
+  }
+
+  .facts__value {
+    color: var(--c-navy);
+    font-family: var(--ff-serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.15;
+    font-variant-numeric: lining-nums;
+  }
+
+  .facts__label {
+    color: var(--c-muted);
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  @media (min-width: 56rem) {
+    .facts__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .facts__list li,
+    .facts__list li:nth-child(even) {
+      padding: 1.75rem 1.5rem;
+      border-block-start: 0;
+      border-inline-start: 1px solid var(--c-stone);
+    }
+
+    .facts__list li:first-child {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+
+    .facts__value {
+      font-size: 1.75rem;
+    }
+
+    .facts__label {
+      font-size: 0.95rem;
+    }
+  }
+</style>

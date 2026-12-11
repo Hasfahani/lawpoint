@@ -1,7 +1,7 @@
 ---
 /**
  * Homepage – section order fixed by the design system (research/notes.md):
- * Hero · Deadline band · Situations · Credentials · Process · Costs · About · (Team, off) · FAQ · Location
+ * Hero · Facts · Situations · Deadline band · Credentials · Process · Costs · About · (Team, off) · FAQ · Location
  *
  * Credentials appear in full only in the navy band; the hero caption and the About block
  * carry a short version.
@@ -10,6 +10,7 @@ import { Image } from 'astro:assets';
 import ContactBlock from '../components/ContactBlock.astro';
 import CtaButton from '../components/CtaButton.astro';
 import DeadlineBand from '../components/DeadlineBand.astro';
+import FactStrip from '../components/FactStrip.astro';
 import Faq from '../components/Faq.astro';
 import Hero from '../components/Hero.astro';
 import Icon from '../components/Icon.astro';
@@ -64,8 +65,8 @@ const schema = buildSchema({
   <!-- 1 Hero -->
   <Hero locale={locale} image={hero} mobileImage={heroMobile} />
 
-  <!-- 1b Deadline band -->
-  <DeadlineBand locale={locale} />
+  <!-- 1b Checkable facts -->
+  <FactStrip locale={locale} />
 
   <!-- 2 Situations -->
   <Section id="schwerpunkte" tone="paper" eyebrow={h.situations.eyebrow} title={h.situations.title} intro={h.situations.intro}>
@@ -89,6 +90,9 @@ const schema = buildSchema({
       }
     </ul>
   </Section>
+
+  <!-- 2b Deadline band, right after the situations (the featured card is the Bescheid case) -->
+  <DeadlineBand locale={locale} />
 
   <!-- 3 Credentials -->
   <Section id="werdegang" tone="navy" eyebrow={h.credentials.eyebrow} title={h.credentials.title} intro={h.credentials.intro}>

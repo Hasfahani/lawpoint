@@ -113,6 +113,16 @@ export const de: Dict = {
       portraitAlt: 'Dr. Metin Akyürek, Rechtsanwalt in Wien, im dunkelblauen Sakko vor hellem Hintergrund',
     },
 
+    facts: {
+      label: 'Auf einen Blick',
+      items: [
+        { value: 'seit 2013', label: 'selbständiger Rechtsanwalt in Wien' },
+        { value: 'VfGH', label: 'Schriftführer am Verfassungsgerichtshof 2006–2008' },
+        { value: 'RAK Wien', label: 'Mitglied der Rechtsanwaltskammer Wien' },
+        { value: '3 Sprachen', label: 'Beratung auf Deutsch, Englisch und Türkisch' },
+      ],
+    },
+
     deadline: {
       title: 'Läuft eine Rechtsmittelfrist?',
       text: 'Die genaue Frist steht in der Rechtsmittelbelehrung am Ende Ihres Bescheids. Halten Sie beim Anruf bitte auch das Kuvert oder den Zustellnachweis bereit.',
@@ -121,8 +131,8 @@ export const de: Dict = {
     },
 
     situations: {
-      eyebrow: 'Tätigkeitsschwerpunkte',
-      title: 'Wobei ich Sie unterstütze',
+      eyebrow: 'Ihr Anliegen',
+      title: 'Was trifft auf Sie zu?',
       intro: 'Wählen Sie Ihr Anliegen, um mehr zu erfahren, oder senden Sie gleich eine Anfrage.',
       items: [
         {

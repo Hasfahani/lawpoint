@@ -113,6 +113,16 @@ export const en: Dict = {
       portraitAlt: 'Dr. Metin Akyürek, Austrian lawyer in Vienna, wearing a navy jacket against a light background',
     },
 
+    facts: {
+      label: 'At a glance',
+      items: [
+        { value: 'Since 2013', label: 'independent lawyer in Vienna' },
+        { value: 'VfGH', label: 'clerk at the Austrian Constitutional Court 2006–2008' },
+        { value: 'Vienna Bar', label: 'member of the Vienna Bar Association' },
+        { value: '3 languages', label: 'advice in German, English and Turkish' },
+      ],
+    },
+
     deadline: {
       title: 'Is an appeal deadline running?',
       text: 'Check the appeal instructions (Rechtsmittelbelehrung) at the end of your decision letter. When you call, please keep the envelope or proof of delivery to hand.',
@@ -121,8 +131,8 @@ export const en: Dict = {
     },
 
     situations: {
-      eyebrow: 'Areas of practice',
-      title: 'How I can assist you',
+      eyebrow: 'Your situation',
+      title: 'Which of these applies to you?',
       intro: 'Choose your situation to read more, or send a consultation request with the topic already filled in.',
       items: [
         {
