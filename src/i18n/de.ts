@@ -674,7 +674,7 @@ export const de: Dict = {
     topicPrefilledHint: 'Das Thema wurde passend zu Ihrer Auswahl vorausgewählt.',
     deliveryDate: 'Zustelldatum des Bescheids',
     deliveryDateHint: 'Falls Ihnen bereits ein Bescheid zugestellt wurde, hilft das Datum bei der Fristberechnung.',
-    language: 'Bevorzugte Beratungssprache',
+    language: 'Beratungssprache',
     languages: ['Deutsch', 'Englisch', 'Türkisch'],
     message: 'Wie kann ich Ihnen helfen?',
     messageHint: 'Einige kurze Sätze genügen. Nennen Sie bitte allfällige Fristen und bringen Sie Dokumente erst zum Termin mit.',

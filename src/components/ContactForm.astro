@@ -199,6 +199,19 @@ const consentHtml = f.consentText.replace('{privacy}', pathFor(locale, 'privacy'
     .field--full {
       grid-column: 1 / -1;
     }
+    /* Paired fields share label / control / message rows, so the controls line up
+       even when one label wraps to two lines. */
+    @supports (grid-template-rows: subgrid) {
+      .field:not(.field--full) {
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+        row-gap: var(--s-2);
+        align-content: normal;
+      }
+      .field:not(.field--full) > label {
+        align-self: end;
+      }
+    }
   }
 
   .field {
