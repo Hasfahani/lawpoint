@@ -303,6 +303,38 @@ const schema = buildSchema({
     text-decoration: underline;
   }
 
+  /* Scroll-spy: the section currently being read (set by the script below) */
+  .toc a {
+    position: relative;
+    transition: color 0.2s ease;
+  }
+
+  .toc a::before {
+    content: '';
+    position: absolute;
+    inset-block: 0.45rem;
+    inset-inline-start: calc(-1 * var(--s-5));
+    width: 3px;
+    background: var(--c-brass-light);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .toc a[aria-current='location'] {
+    color: var(--c-navy);
+  }
+
+  .toc a[aria-current='location']::before {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toc a,
+    .toc a::before {
+      transition: none;
+    }
+  }
+
   .person {
     display: grid;
     grid-template-columns: 5rem 1fr;
@@ -400,3 +432,38 @@ const schema = buildSchema({
     transform: translateX(3px);
   }
 </style>
+
+<script>
+  // Marks the table-of-contents entry for the section currently in view.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a[href^="#"]')];
+  const targets = links
+    .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (targets.length === links.length && targets.length > 0) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = window.innerHeight * 0.3;
+      let active = -1;
+      targets.forEach((el, i) => {
+        if (el.getBoundingClientRect().top <= line) active = i;
+      });
+      // At the very bottom the last section counts as read, even if short.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = targets.length - 1;
+      links.forEach((a, i) => {
+        if (i === active) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
+</script>
