@@ -58,9 +58,9 @@ export const de: Dict = {
 
   pages: {
     home: {
-      title: 'Aufenthalt & Staatsbürgerschaft Wien | Dr. Metin Akyürek',
+      title: 'Rechtsanwalt für öffentliches Recht Wien | Dr. Metin Akyürek',
       description:
-        'Rechtsanwalt in Wien für Privatklienten und Unternehmen: Niederlassung, Rot-Weiß-Rot-Karte, Blaue Karte EU, Familiennachzug und Staatsbürgerschaft.',
+        'Rechtsanwalt in Wien für Verwaltungsrecht, Aufenthalt und Niederlassung, Staatsbürgerschaft und Unternehmensansiedelung. Vertretung bis zu den Höchstgerichten.',
     },
     about: {
       title: 'Dr. Metin Akyürek | Rechtsanwalt in 1060 Wien',
@@ -99,8 +99,8 @@ export const de: Dict = {
   home: {
     hero: {
       eyebrow: 'Rechtsanwaltskanzlei in Wien · Otto-Wagner-Haus',
-      h1: 'Aufenthalt und Staats\u00adbürger\u00adschaft für Privatklienten und Unternehmen',
-      lead: 'Ich berate international tätige Privatpersonen, ihre Familien und Unternehmen beim Weg nach Österreich: vom passenden Aufenthaltstitel bis zur Staatsbürgerschaft und, wo nötig, vor den Höchstgerichten.',
+      h1: 'Öffentliches Recht, Aufenthalt und Staats\u00adbürger\u00adschaft',
+      lead: 'Ich berate und vertrete Sie im Verwaltungsrecht, im Aufenthalts- und Staatsbürgerschaftsrecht und bei der Ansiedelung von Unternehmen in Österreich, vor Behörden ebenso wie vor den Höchstgerichten.',
       caption: {
         name: 'Dr. Metin Akyürek',
         line: 'Rechtsanwalt seit 2013 · zuvor Schriftführer am Verfassungsgerichtshof',
@@ -120,51 +120,58 @@ export const de: Dict = {
     },
 
     clients: {
-      eyebrow: 'Mandanten',
-      title: 'Wen ich berate',
-      intro: 'Die meisten Mandate betreffen Menschen, die ihren Lebensmittelpunkt nach Österreich verlegen, und die Unternehmen, die sie hierher holen.',
+      eyebrow: 'Tätigkeit',
+      title: 'Tätigkeitsschwerpunkte',
+      intro: 'Mein Schwerpunkt ist das öffentliche Recht: überall dort, wo Behörden über Aufenthalt, Staatsbürgerschaft oder unternehmerische Tätigkeit entscheiden.',
       groups: [
         {
-          title: 'Privatklienten und Familien',
-          text: 'Für Menschen, die von eigenem Vermögen oder Einkommen leben und mit ihrer Familie nach Österreich ziehen.',
+          title: 'Aufenthalt und Niederlassung',
+          text: 'Aufenthaltstitel für Einzelpersonen und Familien, vom Erstantrag bis zum Daueraufenthalt.',
           items: [
             'Niederlassung ohne Erwerbstätigkeit (§\u00a044\u00a0NAG)',
-            'Familiennachzug für Ehepartner und Kinder',
-            'Daueraufenthalt EU nach fünf Jahren',
-            'Staatsbürgerschaft und ihre Beibehaltung',
+            'Familiennachzug',
+            'Verlängerung und Zweckänderung',
+            'Daueraufenthalt EU',
           ],
           practice: 'fremdenrecht',
           anchor: 'privat',
-          topicKey: 'private',
-          linkLabel: 'Mehr für Privatklienten',
+          linkLabel: 'Aufenthalt und Niederlassung',
         },
         {
-          title: 'Führungskräfte und Spezialisten',
-          text: 'Für Geschäftsführer, Führungskräfte und Fachleute, die ein Unternehmen nach Österreich holt oder die hier selbst gründen.',
+          title: 'Unternehmen und Fachkräfte',
+          text: 'Ansiedelung in Österreich und Aufenthaltstitel für Geschäftsführer, Führungskräfte und Spezialisten.',
           items: [
-            'Rot-Weiß-Rot-Karte, auch für besonders Hochqualifizierte',
-            'Blaue Karte EU',
-            'Konzerninterne Versetzung (Aufenthaltsbewilligung ICT)',
-            'Selbständige Schlüsselkräfte und Start-up-Gründer',
-          ],
-          practice: 'fremdenrecht',
-          anchor: 'rot-weiss-rot-karte',
-          topicKey: 'rwr',
-          linkLabel: 'Mehr für Führungskräfte',
-        },
-        {
-          title: 'Unternehmen',
-          text: 'Für Unternehmen, die sich in Österreich ansiedeln oder regelmäßig Personal aus Drittstaaten beschäftigen.',
-          items: [
-            'Ansiedelung, Zweigniederlassung und Tochtergesellschaft',
-            'Entsendung von Personal nach Österreich',
-            'Koordinierte Verfahren für Beschäftigte und ihre Familien',
-            'Laufende Betreuung mit einem festen Ansprechpartner',
+            'Rot-Weiß-Rot-Karte und Blaue Karte EU',
+            'Konzerninterne Versetzung (ICT)',
+            'Zweigniederlassung und Tochtergesellschaft',
+            'Entsendung von Personal',
           ],
           practice: 'fremdenrecht',
           anchor: 'unternehmen',
-          topicKey: 'business',
-          linkLabel: 'Mehr für Unternehmen',
+          linkLabel: 'Unternehmen und Fachkräfte',
+        },
+        {
+          title: 'Staatsbürgerschaft',
+          text: 'Einbürgerung, Sonderwege und der Erhalt der österreichischen Staatsbürgerschaft.',
+          items: [
+            'Einbürgerung bei der MA\u00a035',
+            'Verleihung im besonderen Interesse der Republik',
+            'Beibehaltung für Österreicher im Ausland',
+            'Feststellungsverfahren',
+          ],
+          practice: 'staatsbuergerschaft',
+          linkLabel: 'Staatsbürgerschaft',
+        },
+        {
+          title: 'Verwaltungs- und Europarecht',
+          text: 'Verfahren vor Behörden und Verwaltungsgerichten, auch außerhalb des Fremdenrechts.',
+          items: [
+            'Verwaltungsverfahren und Bescheidbeschwerden',
+            'Öffentliches Wirtschaftsrecht',
+            'Europarecht und Grundfreiheiten',
+            'Revision und Verfassungsgerichtshofbeschwerde',
+          ],
+          linkLabel: 'Werdegang und Schwerpunkte',
         },
       ],
     },
@@ -328,7 +335,7 @@ export const de: Dict = {
       meta: {
         title: 'Aufenthalt & Niederlassung in Österreich | Dr. Akyürek',
         description:
-          'Niederlassung ohne Erwerbstätigkeit, Rot-Weiß-Rot-Karte, Blaue Karte EU, ICT und Familiennachzug: Beratung für Privatklienten und Unternehmen in Wien.',
+          'Niederlassung ohne Erwerbstätigkeit, Rot-Weiß-Rot-Karte, Blaue Karte EU, ICT und Familiennachzug: Beratung und Vertretung in Wien.',
       },
       eyebrow: 'Tätigkeitsschwerpunkt',
       h1: 'Aufenthalt und Niederlassung in Österreich',
@@ -344,7 +351,7 @@ export const de: Dict = {
       sections: [
         {
           id: 'privat',
-          title: 'Privatklienten: in Österreich leben, ohne hier zu arbeiten',
+          title: 'In Österreich leben, ohne hier zu arbeiten',
           paragraphs: [
             'Wer von eigenem Vermögen, Kapitalerträgen oder einer Pension lebt, kann als Drittstaatsangehöriger die Niederlassungsbewilligung „ausgenommen Erwerbstätigkeit“ erhalten (§\u00a044\u00a0NAG). Verlangt werden feste und regelmäßige eigene Einkünfte in doppelter Höhe des Richtsatzes nach §\u00a0293\u00a0ASVG, ein Rechtsanspruch auf eine ortsübliche Unterkunft und voller Krankenversicherungsschutz.',
             'Der Titel ist quotenpflichtig: Pro Jahr steht nur eine begrenzte Zahl an Plätzen zur Verfügung. Der Erstantrag wird in der Regel vor der Einreise bei der österreichischen Botschaft oder dem Konsulat gestellt. Eine Erwerbstätigkeit in Österreich ist mit diesem Titel nicht erlaubt.',
@@ -359,7 +366,7 @@ export const de: Dict = {
             ],
           },
           topicKey: 'private',
-          enquireLabel: 'Beratungstermin für Privatklienten anfragen',
+          enquireLabel: 'Beratungstermin zur Niederlassung anfragen',
         },
         {
           id: 'familie',
@@ -598,12 +605,12 @@ export const de: Dict = {
   about: {
     eyebrow: 'Über mich',
     h1: 'Dr. Metin Akyürek',
-    lead: 'Rechtsanwalt in Wien für Aufenthalt, Niederlassung und Staatsbürgerschaft von Privatklienten und Unternehmen.',
+    lead: 'Rechtsanwalt in Wien für öffentliches Recht, insbesondere Aufenthalt, Niederlassung und Staatsbürgerschaft.',
     portraitAlt: 'Dr. Metin Akyürek, Rechtsanwalt in Wien, im dunkelblauen Sakko',
     intro: [
       'Seit 2013 bin ich selbständiger Rechtsanwalt in Wien. Seit 2026 führe ich meine Kanzlei als Akyürek Rechtsanwalts GmbH. Mein Schwerpunkt liegt im österreichischen öffentlichen Recht, insbesondere bei Aufenthaltstiteln und der Staatsbürgerschaft.',
       'Vor meiner Zulassung als Rechtsanwalt war ich Universitätsassistent am Fachbereich Öffentliches Recht der Universität Salzburg sowie Schriftführer am Verfassungsgerichtshof in Wien. Dort habe ich aus nächster Nähe erfahren, nach welchen Maßstäben Behörden und Höchstgerichte Verfahren beurteilen. Diese Erfahrung bringe ich heute in jedes Mandat ein.',
-      'Ich berate international tätige Privatpersonen und ihre Familien ebenso wie Unternehmen, die sich in Österreich ansiedeln oder Führungskräfte aus Drittstaaten beschäftigen.',
+      'Darüber hinaus berate ich Unternehmen bei der Ansiedelung in Österreich und bei Aufenthaltstiteln für Führungskräfte und Fachkräfte.',
     ],
     focusTitle: 'Tätigkeitsschwerpunkte',
     focus: [
@@ -693,7 +700,7 @@ export const de: Dict = {
     topic: 'Ihr Anliegen',
     topicChoose: 'Bitte Thema wählen',
     topics: [
-      { key: 'private', label: 'Privatklienten: Niederlassung ohne Erwerbstätigkeit' },
+      { key: 'private', label: 'Niederlassung ohne Erwerbstätigkeit' },
       { key: 'family', label: 'Familiennachzug' },
       { key: 'rwr', label: 'Führungskräfte und Spezialisten (Rot-Weiß-Rot-Karte, Blaue Karte EU, ICT)' },
       { key: 'business', label: 'Unternehmen: Ansiedelung, Entsendung, laufende Betreuung' },

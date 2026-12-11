@@ -64,8 +64,8 @@ const schema = buildSchema({
   <!-- 1b Checkable facts -->
   <FactStrip locale={locale} />
 
-  <!-- 2 Client groups: three columns divided by hairlines, no tiles or icons -->
-  <Section id="mandanten" tone="paper" eyebrow={h.clients.eyebrow} title={h.clients.title} intro={h.clients.intro}>
+  <!-- 2 Areas of practice: four columns divided by hairlines, no tiles or icons -->
+  <Section id="schwerpunkte" tone="paper" eyebrow={h.clients.eyebrow} title={h.clients.title} intro={h.clients.intro}>
     <ul class="clients" role="list">
       {
         h.clients.groups.map((g) => (
@@ -76,7 +76,7 @@ const schema = buildSchema({
               {g.items.map((item) => <li>{item}</li>)}
             </ul>
             <p class="client__links">
-              <a href={pathFor(locale, `practice/${g.practice}`, g.anchor)}>{g.linkLabel} <span aria-hidden="true">→</span></a>
+              <a href={g.practice ? pathFor(locale, `practice/${g.practice}`, g.anchor) : pathFor(locale, 'about')}>{g.linkLabel} <span aria-hidden="true">→</span></a>
             </p>
           </li>
         ))
@@ -226,7 +226,7 @@ const schema = buildSchema({
 </BaseLayout>
 
 <style>
-  /* Client groups: ruled columns */
+  /* Areas of practice: ruled columns (one on phones, 2 × 2 on tablets, four on desktop) */
   .clients {
     display: grid;
     gap: var(--s-7);
@@ -235,14 +235,21 @@ const schema = buildSchema({
     list-style: none;
   }
 
-  @media (min-width: 56rem) {
+  @media (min-width: 44rem) {
     .clients {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s-7) clamp(2rem, 5vw, 3.5rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .clients {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0;
     }
 
     .client {
-      padding-inline: clamp(1.5rem, 3vw, 2.75rem);
+      padding-inline: clamp(1.25rem, 2.2vw, 2rem);
       border-inline-start: 1px solid var(--c-line);
     }
 
@@ -264,7 +271,7 @@ const schema = buildSchema({
   }
 
   .client__title {
-    font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.85rem);
+    font-size: clamp(1.4rem, 1.25rem + 0.45vw, 1.65rem);
     font-weight: 400;
   }
 

@@ -137,7 +137,7 @@ export interface Dict {
       label: string;
       items: Array<{ value: string; label: string }>;
     };
-    /** The three client groups the practice serves. */
+    /** Areas of practice on the homepage. Without `practice` the column links to the About page. */
     clients: {
       eyebrow: string;
       title: string;
@@ -146,9 +146,8 @@ export interface Dict {
         title: string;
         text: string;
         items: string[];
-        practice: PracticeKey;
-        anchor: string;
-        topicKey: TopicKey;
+        practice?: PracticeKey;
+        anchor?: string;
         linkLabel: string;
       }>;
     };

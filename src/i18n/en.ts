@@ -58,9 +58,9 @@ export const en: Dict = {
 
   pages: {
     home: {
-      title: 'Residence & Citizenship Lawyer Vienna | Akyürek GmbH',
+      title: 'Public Law & Immigration Lawyer Vienna | Akyürek GmbH',
       description:
-        'Lawyer in Vienna for private clients and companies: residence, Red-White-Red\u00a0Card, EU Blue Card, family reunification and Austrian citizenship.',
+        'Lawyer in Vienna for administrative law, residence, Austrian citizenship and establishing businesses. Representation up to the highest courts.',
     },
     about: {
       title: 'Dr. Metin Akyürek | Public & Immigration Lawyer in Vienna',
@@ -99,8 +99,8 @@ export const en: Dict = {
   home: {
     hero: {
       eyebrow: 'Law firm in Vienna · Otto Wagner building',
-      h1: 'Residence and citizenship in Austria for private clients and companies',
-      lead: 'I advise internationally mobile individuals, their families and companies on settling in Austria: from the right residence permit to citizenship and, where needed, before the highest courts.',
+      h1: 'Public law, residence and citizenship in Austria',
+      lead: 'I advise and represent clients in administrative law, residence and citizenship matters and on establishing businesses in Austria, before the authorities and up to the highest courts.',
       caption: {
         name: 'Dr. Metin Akyürek',
         line: 'Austrian lawyer since 2013 · former clerk at the Constitutional Court',
@@ -120,51 +120,58 @@ export const en: Dict = {
     },
 
     clients: {
-      eyebrow: 'Clients',
-      title: 'Whom I advise',
-      intro: 'Most of my mandates concern people who are moving their life to Austria, and the companies that bring them here.',
+      eyebrow: 'Practice',
+      title: 'Areas of practice',
+      intro: 'My focus is public law: wherever authorities decide on residence, citizenship or business activity.',
       groups: [
         {
-          title: 'Private clients and families',
-          text: 'For people who live on their own wealth or income and are moving to Austria with their family.',
+          title: 'Residence and settlement',
+          text: 'Residence permits for individuals and families, from the first application to permanent residence.',
           items: [
             'Residence without employment (§\u00a044\u00a0NAG)',
-            'Family reunification for spouses and children',
-            'EU long-term residence after five years',
-            'Citizenship and keeping it',
+            'Family reunification',
+            'Renewals and change of purpose',
+            'EU long-term residence',
           ],
           practice: 'fremdenrecht',
           anchor: 'privat',
-          topicKey: 'private',
-          linkLabel: 'More for private clients',
+          linkLabel: 'Residence and settlement',
         },
         {
-          title: 'Executives and specialists',
-          text: 'For managing directors, executives and specialists whom a company brings to Austria, or who found a business here themselves.',
+          title: 'Companies and key staff',
+          text: 'Establishing a business in Austria, and permits for managing directors, executives and specialists.',
           items: [
-            'Red-White-Red\u00a0Card, including for very highly qualified people',
-            'EU Blue Card',
-            'Intra-corporate transfer (ICT permit)',
-            'Self-employed key workers and start-up founders',
-          ],
-          practice: 'fremdenrecht',
-          anchor: 'rot-weiss-rot-karte',
-          topicKey: 'rwr',
-          linkLabel: 'More for executives',
-        },
-        {
-          title: 'Companies',
-          text: 'For companies that are establishing themselves in Austria or regularly employ staff from outside the EU.',
-          items: [
-            'Establishment, branch office and subsidiary',
+            'Red-White-Red\u00a0Card and EU Blue Card',
+            'Intra-corporate transfer (ICT)',
+            'Branch office and subsidiary',
             'Posting staff to Austria',
-            'Coordinated applications for employees and their families',
-            'Ongoing support with one point of contact',
           ],
           practice: 'fremdenrecht',
           anchor: 'unternehmen',
-          topicKey: 'business',
-          linkLabel: 'More for companies',
+          linkLabel: 'Companies and key staff',
+        },
+        {
+          title: 'Citizenship',
+          text: 'Naturalisation, special routes, and keeping Austrian citizenship.',
+          items: [
+            'Naturalisation at MA\u00a035',
+            'Citizenship in the special interest of the Republic',
+            'Retention for Austrians abroad',
+            'Declaratory proceedings',
+          ],
+          practice: 'staatsbuergerschaft',
+          linkLabel: 'Citizenship',
+        },
+        {
+          title: 'Administrative and EU law',
+          text: 'Proceedings before authorities and administrative courts, beyond immigration as well.',
+          items: [
+            'Administrative procedure and appeals',
+            'Public commercial law',
+            'EU law and fundamental freedoms',
+            'Supreme Administrative and Constitutional Court',
+          ],
+          linkLabel: 'Background and areas of focus',
         },
       ],
     },
@@ -328,7 +335,7 @@ export const en: Dict = {
       meta: {
         title: 'Residence & Relocation to Austria | Dr. Metin Akyürek',
         description:
-          'Residence without employment, Red-White-Red\u00a0Card, EU Blue Card, ICT and family reunification: advice for private clients and companies in Vienna.',
+          'Residence without employment, Red-White-Red\u00a0Card, EU Blue Card, ICT and family reunification: advice and representation in Vienna.',
       },
       eyebrow: 'Area of practice',
       h1: 'Residence and relocation to Austria',
@@ -344,7 +351,7 @@ export const en: Dict = {
       sections: [
         {
           id: 'privat',
-          title: 'Private clients: living in Austria without working here',
+          title: 'Living in Austria without working here',
           paragraphs: [
             'Non-EU nationals who live on their own wealth, investment income or a pension can obtain a settlement permit without employment (Niederlassungsbewilligung „ausgenommen Erwerbstätigkeit“, §\u00a044\u00a0NAG). You need regular income of your own of at least twice the reference rate under §\u00a0293\u00a0ASVG, a legal right to suitable accommodation and full health insurance.',
             'The permit is subject to an annual quota, so only a limited number of places are available each year. The first application is normally filed at the Austrian embassy or consulate before you enter Austria. The permit does not allow employment in Austria.',
@@ -359,7 +366,7 @@ export const en: Dict = {
             ],
           },
           topicKey: 'private',
-          enquireLabel: 'Request a consultation for private clients',
+          enquireLabel: 'Request a consultation on residence',
         },
         {
           id: 'familie',
@@ -598,12 +605,12 @@ export const en: Dict = {
   about: {
     eyebrow: 'About',
     h1: 'Dr. Metin Akyürek',
-    lead: 'Austrian lawyer in Vienna advising private clients and companies on residence, relocation and citizenship.',
+    lead: 'Austrian lawyer in Vienna focusing on public law, in particular residence, settlement and citizenship.',
     portraitAlt: 'Dr. Metin Akyürek, lawyer in Vienna, smiling in a navy jacket',
     intro: [
       'I have practised as an independent lawyer in Vienna since 2013 and have run my practice as Akyürek Rechtsanwalts GmbH since 2026. My work centres on Austrian public law, in particular residence rights and Austrian citizenship.',
       'Before my admission to the bar, I served as a university assistant in the Department of Public Law at the University of Salzburg and as a clerk (Schriftführer) at Austria’s Constitutional Court in Vienna. My time at the Constitutional Court showed me first-hand how authorities and the highest courts assess public-law cases. I bring that insight to every case today.',
-      'I advise internationally mobile individuals and their families as well as companies that are establishing themselves in Austria or employ executives from outside the EU.',
+      'I also advise companies on establishing themselves in Austria and on residence permits for executives and specialists.',
     ],
     focusTitle: 'Areas of focus',
     focus: [
@@ -693,7 +700,7 @@ export const en: Dict = {
     topic: 'Your matter',
     topicChoose: 'Please select a topic',
     topics: [
-      { key: 'private', label: 'Private clients: residence without employment' },
+      { key: 'private', label: 'Residence without employment' },
       { key: 'family', label: 'Family reunification' },
       { key: 'rwr', label: 'Executives and specialists (Red-White-Red\u00a0Card, EU Blue Card, ICT)' },
       { key: 'business', label: 'Companies: establishment, postings, ongoing support' },
