@@ -5,8 +5,8 @@
  * pre-filled consultation enquiry link at the end of every individual service section.
  */
 import { Image } from 'astro:assets';
-import consultationImg from '../../assets/raw/vienna-consultation-table.jpg';
-import viennaAvenueImg from '../../assets/raw/vienna-morning-avenue.jpg';
+import PhotoCredit from '../components/PhotoCredit.astro';
+import { photos } from '../data/photos';
 import CtaBand from '../components/CtaBand.astro';
 import CtaButton from '../components/CtaButton.astro';
 import Faq from '../components/Faq.astro';
@@ -31,7 +31,8 @@ const { locale, practice } = Astro.props;
 const d = t(locale);
 const p = d.practice[practice];
 const key = `practice/${practice}` as const;
-const editorialImage = practice === 'fremdenrecht' ? consultationImg : viennaAvenueImg;
+const banner = practice === 'fremdenrecht' ? photos.corner : photos.rathaus;
+const bannerFocus = practice === 'fremdenrecht' ? '50% 45%' : '50% 22%';
 
 const breadcrumbs = [
   { name: d.ui.home, path: pathFor(locale, 'home') },
@@ -102,15 +103,17 @@ const schema = buildSchema({
     <div class="practice__content">
       <figure class="practice__banner">
         <Image
-          src={editorialImage}
+          src={banner.src}
           alt={p.imageAlt}
-          widths={[480, 800, 1200]}
+          style={`object-position: ${bannerFocus}`}
+          widths={[480, 800, 1200, 1600]}
           sizes="(min-width: 64rem) 46rem, 92vw"
           format="webp"
           quality={80}
           loading="lazy"
           decoding="async"
         />
+        <PhotoCredit photo={banner} label={d.ui.photo} />
       </figure>
 
       <aside class="keyfacts" aria-labelledby="keyfacts-titel">
@@ -204,17 +207,16 @@ const schema = buildSchema({
 
   .practice__banner {
     margin: 0 0 var(--s-6);
-    overflow: hidden;
-    border-radius: var(--radius);
-    border: 1px solid var(--c-line);
-    background: var(--c-stone);
   }
 
   .practice__banner :global(img) {
+    display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+    border-radius: var(--radius);
+    background: var(--c-stone);
   }
 
   .keyfacts {

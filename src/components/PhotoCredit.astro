@@ -1,0 +1,29 @@
+---
+/** Compact attribution line for a Commons photograph (author · licence, both linked). */
+import type { Photo } from '../data/photos';
+
+interface Props {
+  photo: Photo;
+  label: string;
+  class?: string;
+}
+
+const { photo, label, class: className } = Astro.props;
+---
+
+<p class:list={['photo-credit', className]}>
+  {label}: <a href={photo.sourceUrl} rel="noopener">{photo.author}</a> · <a href={photo.licenseUrl} rel="noopener license">{photo.license}</a>
+</p>
+
+<style>
+  .photo-credit {
+    margin-block-start: 0.45rem;
+    color: var(--c-muted);
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .photo-credit a {
+    color: inherit;
+  }
+</style>

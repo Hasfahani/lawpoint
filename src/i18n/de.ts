@@ -49,6 +49,7 @@ export const de: Dict = {
     backToTop: 'Nach oben',
     byAppointment: 'Termine nach Vereinbarung',
     toBeAdded: 'wird ergänzt',
+    photo: 'Foto',
   },
 
   nav: {
@@ -267,9 +268,9 @@ export const de: Dict = {
 
     aboutCard: {
       label: 'Kanzlei auf einen Blick',
-      facadeAlt: 'Wiener Jugendstilfassade mit hellem Putz, feinem vergoldetem Lorbeerrelief und dunkelblauem Kastenfenster',
+      facadeAlt: 'Vergoldetes Frauenmedaillon von Koloman Moser zwischen goldenen Palmzweigen an der Fassade des Otto-Wagner-Hauses Linke Wienzeile 38',
       items: [
-        'Köstlergasse 1/23, 1060 Wien (nahe Naschmarkt)',
+        'Köstlergasse 1/23, 1060 Wien, im Otto-Wagner-Haus am Naschmarkt',
         'Beratung auf Deutsch, Englisch und Türkisch',
         'Mitglied der Rechtsanwaltskammer Wien',
       ],
@@ -315,7 +316,7 @@ export const de: Dict = {
     location: {
       eyebrow: 'Standort',
       title: 'Kanzlei in 1060 Wien',
-      intro: 'Die Kanzlei liegt in der Köstlergasse im 6. Bezirk unmittelbar beim Naschmarkt. Termine finden nach Vereinbarung statt.',
+      intro: 'Die Kanzlei liegt im 6. Bezirk im Otto-Wagner-Haus an der Ecke Köstlergasse und Linke Wienzeile, unmittelbar beim Naschmarkt. Termine finden nach Vereinbarung statt.',
       privacyNote: 'Diese Website setzt keine Cookies und kein Tracking ein. Die Straßenkarte wird erst nach Ihrem Klick geladen.',
     },
   },
@@ -332,7 +333,7 @@ export const de: Dict = {
       eyebrow: 'Tätigkeitsschwerpunkt',
       h1: 'Fremden- und Aufenthaltsrecht',
       lead: 'Wenn Sie in Österreich leben, arbeiten oder Ihre Familie nachholen möchten, kläre ich mit Ihnen den passenden Aufenthaltstitel, bereite die Unterlagen vor und vertrete Sie in Beschwerdeverfahren.',
-      imageAlt: 'Heller Besprechungstisch mit einer Dokumentenmappe in einem Wiener Altbauzimmer (Symbolbild)',
+      imageAlt: 'Eckturm des Otto-Wagner-Hauses Linke Wienzeile 38 mit vergoldetem Fassadenschmuck vor blauem Himmel',
       keyFactsTitle: 'Wichtige gesetzliche Fristen im Überblick',
       keyFacts: [
         { term: 'Verlängerungsantrag (§\u00a024\u00a0Abs\u00a01\u00a0NAG)', detail: 'Vor Ablauf der Karte einbringen, frühestens drei Monate vor Gültigkeitsende.' },
@@ -462,7 +463,7 @@ export const de: Dict = {
       eyebrow: 'Tätigkeitsschwerpunkt',
       h1: 'Staats\u00adbürger\u00adschaft und Ein\u00adbürgerung in Wien',
       lead: 'Ich prüfe vorab, ob Sie sämtliche gesetzlichen Voraussetzungen für die österreichische Staatsbürgerschaft erfüllen, begleite Ihr Verfahren vor der MA\u00a035 und vertrete Sie bei langer Verfahrensdauer oder einem ablehnenden Bescheid.',
-      imageAlt: 'Ruhige Wiener Straße mit historischen Gründerzeitfassaden, Lindenbäumen und Straßenbahnschienen im Morgenlicht (Symbolbild)',
+      imageAlt: 'Das Wiener Rathaus mit seinem Mittelturm vor blauem Himmel',
       keyFactsTitle: 'Eckpunkte im Staatsbürgerschaftsverfahren',
       keyFacts: [
         { term: 'Aufenthaltsdauer (§§\u00a010, 11a StbG)', detail: 'Regelmäßig zehn Jahre (davon fünf niedergelassen); in Sonderfällen sechs Jahre.' },
@@ -702,7 +703,7 @@ export const de: Dict = {
 
   map: {
     title: 'Standort der Kanzlei',
-    preview: 'Vergoldete Jugendstil-Inschrift „Köstlergasse 1“ über dem Hauseingang in 1060 Wien',
+    preview: 'Vergoldete Jugendstil-Inschrift „Köstlergasse 1 · Linke Wienzeile No 38“ über dem Hauseingang der Kanzlei',
     button: 'Karte laden (OpenStreetMap)',
     consentText:
       'Erst beim Klick auf „Karte laden“ wird eine Verbindung zur OpenStreetMap Foundation hergestellt und Ihre IP-Adresse übermittelt.',
@@ -749,7 +750,7 @@ export const de: Dict = {
     creditsFonts:
       'Schriftarten: Source Serif 4 und Source Sans 3 (SIL Open Font License 1.1), lokal ohne Drittanbieter-Verbindung eingebunden.',
     creditsStock:
-      'Die Architektur- und Raummotive auf der Startseite und den Schwerpunktseiten sind Symbolbilder und zeigen nicht die Kanzleiräume. Fotografie des Hauseingangs Köstlergasse 1 (Ausschnitt):',
+      'Architekturfotografien von Wikimedia Commons unter freien Lizenzen, für diese Website zugeschnitten und komprimiert:',
   },
 
   privacy: {

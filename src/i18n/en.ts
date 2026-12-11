@@ -48,6 +48,7 @@ export const en: Dict = {
     registerLink: 'Company register entry',
     byAppointment: 'Appointments by arrangement',
     toBeAdded: 'to be added',
+    photo: 'Photo',
     backToTop: 'Back to top',
   },
 
@@ -267,9 +268,9 @@ export const en: Dict = {
 
     aboutCard: {
       label: 'The firm at a glance',
-      facadeAlt: 'Viennese Jugendstil cream plaster facade with gilded laurel relief and a deep-navy casement window',
+      facadeAlt: 'Gilded medallion of a woman’s head by Koloman Moser between golden palm fronds on the facade of the Otto Wagner building at Linke Wienzeile 38',
       items: [
-        'Köstlergasse 1/23, 1060 Vienna (near the Naschmarkt)',
+        'Köstlergasse 1/23, 1060 Vienna, in the Otto Wagner building by the Naschmarkt',
         'Consultations in German, English and Turkish',
         'Member of the Vienna Bar Association',
       ],
@@ -315,7 +316,7 @@ export const en: Dict = {
     location: {
       eyebrow: 'Office',
       title: 'Practice in 1060 Vienna',
-      intro: 'Our office on Köstlergasse in Vienna’s 6th district is a few minutes’ walk from the Naschmarkt and Kettenbrückengasse underground station (U4). Meetings are arranged by appointment.',
+      intro: 'Our office is in Otto Wagner’s building on the corner of Köstlergasse and Linke Wienzeile in Vienna’s 6th district, right by the Naschmarkt and a few minutes’ walk from Kettenbrückengasse underground station (U4). Meetings are arranged by appointment.',
       privacyNote: 'This site sets no cookies and uses no tracking scripts. The street map loads only if you click to open it.',
     },
   },
@@ -332,7 +333,7 @@ export const en: Dict = {
       eyebrow: 'Area of practice',
       h1: 'Immigration and residence law',
       lead: 'Whether you plan to relocate to Austria, hire international talent, reunite your family or challenge a refusal, I help you select the right permit, prepare a complete file and represent you before authorities and courts.',
-      imageAlt: 'Sunlit solid oak consultation table with a document folder in a Viennese Altbau room (illustrative photograph)',
+      imageAlt: 'Corner tower of the Otto Wagner building at Linke Wienzeile 38 with gilded facade ornament against a blue sky',
       keyFactsTitle: 'Key statutory deadlines at a glance',
       keyFacts: [
         { term: 'Permit renewal (§\u00a024\u00a0Abs\u00a01\u00a0NAG)', detail: 'File before your current card expires, and at the earliest three months before expiry.' },
@@ -462,7 +463,7 @@ export const en: Dict = {
       eyebrow: 'Area of practice',
       h1: 'Austrian citizenship and naturalisation in Vienna',
       lead: 'I check whether you meet every statutory requirement before you apply, guide you through MA\u00a035 scrutiny, and represent you before the Vienna Administrative Court if your file stalls or is refused.',
-      imageAlt: 'Quiet Viennese residential avenue with 19th-century facades, linden trees and tram rails in warm morning sunlight (illustrative photograph)',
+      imageAlt: 'Vienna City Hall with its central tower against a blue sky',
       keyFactsTitle: 'Key rules in Austrian citizenship cases',
       keyFacts: [
         { term: 'Residence period (§§\u00a010, 11a StbG)', detail: 'Standard route: ten years (five settled); six years for qualifying spouses, EEA citizens or strong integration.' },
@@ -702,7 +703,7 @@ export const en: Dict = {
 
   map: {
     title: 'Office location',
-    preview: 'Gilded Jugendstil lettering reading “Köstlergasse 1” above the building entrance in 1060 Vienna',
+    preview: 'Gilded Jugendstil lettering reading “Köstlergasse 1 · Linke Wienzeile No 38” above the entrance to the office building',
     button: 'Load map (OpenStreetMap)',
     consentText: 'Clicking “Load map” connects to the OpenStreetMap Foundation and transmits technical connection data including your IP address.',
     openExternal: 'Open directly on OpenStreetMap',
@@ -748,7 +749,7 @@ export const en: Dict = {
     creditsFonts:
       'Typefaces: Source Serif 4 and Source Sans 3 (SIL Open Font License 1.1), self-hosted locally without external font requests.',
     creditsStock:
-      'The architectural and interior images on the home page and practice pages are illustrative and do not show the firm’s offices. Photograph of the building entrance at Köstlergasse 1 (cropped):',
+      'Architectural photographs from Wikimedia Commons under free licences, cropped and compressed for this website:',
   },
 
   privacy: {

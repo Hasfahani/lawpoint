@@ -98,6 +98,8 @@ export interface Dict {
     byAppointment: string;
     /** Presentation mode: neutral text for missing Impressum values. */
     toBeAdded: string;
+    /** Prefix of photo credit lines */
+    photo: string;
   };
 
   nav: { about: string; contact: string };

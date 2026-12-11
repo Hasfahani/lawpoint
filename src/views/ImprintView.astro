@@ -1,4 +1,5 @@
 ---
+import { photos } from '../data/photos';
 /** Impressum / Legal notice: § 5 ECG, § 14 UGB, § 25 MedienG – data from src/data/firm.ts. */
 import PageHeader from '../components/PageHeader.astro';
 import Tbc from '../components/Tbc.astro';
@@ -77,7 +78,16 @@ const country = locale === 'de' ? firm.address.value.country : firm.address.valu
       <h2>{i.creditsTitle}</h2>
       <p>{i.creditsPortrait}: {firm.portraitCredit.value ?? ''}<Tbc locale={locale} note={locale === 'de' ? 'Bildrechte' : 'image rights'} fallback={d.ui.toBeAdded} /></p>
       <p>{i.creditsFonts}</p>
-      <p>{i.creditsStock} <a href="https://commons.wikimedia.org/wiki/File:Eingangkoestlergasse.jpg">Eingangkoestlergasse.jpg · Maclemo</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+      <p>{i.creditsStock}</p>
+      <ul>
+        {
+          Object.values(photos).map((ph) => (
+            <li>
+              {ph.subject[locale]}: <a href={ph.sourceUrl} rel="noopener">{ph.author}</a>, <a href={ph.licenseUrl} rel="noopener license">{ph.license}</a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 </BaseLayout>

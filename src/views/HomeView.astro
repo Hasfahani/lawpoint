@@ -7,7 +7,6 @@
  * carry a short version.
  */
 import { Image } from 'astro:assets';
-import jugendstilFacade from '../../assets/raw/vienna-jugendstil-detail.jpg';
 import ContactBlock from '../components/ContactBlock.astro';
 import CtaButton from '../components/CtaButton.astro';
 import DeadlineBand from '../components/DeadlineBand.astro';
@@ -15,7 +14,9 @@ import Faq from '../components/Faq.astro';
 import Hero from '../components/Hero.astro';
 import Icon from '../components/Icon.astro';
 import MapConsent from '../components/MapConsent.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
 import PracticeAreaCard from '../components/PracticeAreaCard.astro';
+import { photos } from '../data/photos';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import Section from '../components/Section.astro';
 import Tbc from '../components/Tbc.astro';
@@ -147,15 +148,16 @@ const schema = buildSchema({
       <figure class="about__media">
         <Image
           class="about__img"
-          src={jugendstilFacade}
+          src={photos.medallion.src}
           alt={h.aboutCard.facadeAlt}
-          widths={[480, 720, 960, 1280]}
+          widths={[480, 720, 960, 1280, 1600]}
           sizes="(min-width: 64rem) 30rem, (min-width: 48rem) 42vw, 92vw"
           format="webp"
           quality={80}
           loading="lazy"
           decoding="async"
         />
+        <PhotoCredit photo={photos.medallion} label={d.ui.photo} class="about__credit" />
       </figure>
       <div class="about__text">
         <span class="eyebrow">{h.about.eyebrow}</span>
@@ -383,18 +385,6 @@ const schema = buildSchema({
     margin: 0;
   }
 
-  /* offset brass frame gives depth without decoration */
-  @media (min-width: 48rem) {
-    .about__media::before {
-      content: '';
-      position: absolute;
-      inset: 1.25rem -1.25rem -1.25rem 1.25rem;
-      border: 1px solid var(--c-brass-light);
-      border-radius: var(--radius);
-      pointer-events: none;
-    }
-  }
-
   .about__img {
     position: relative;
     display: block;
@@ -402,9 +392,22 @@ const schema = buildSchema({
     height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    object-position: 72% 50%;
+    object-position: 52% 50%;
     border-radius: var(--radius);
     background: var(--c-stone);
+  }
+
+  /* offset stone plate + brass hairline, as on the hero portrait */
+  @media (min-width: 48rem) {
+    .about__img {
+      box-shadow:
+        1.1rem 1.1rem 0 0 var(--c-stone),
+        1.1rem 1.1rem 0 1px var(--c-brass-line);
+    }
+
+    .about__media :global(.about__credit) {
+      margin-block-start: 1.6rem;
+    }
   }
 
   .about__text h2 {

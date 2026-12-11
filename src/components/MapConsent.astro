@@ -4,7 +4,8 @@
  * requested after the visitor clicks the button. Nothing is loaded before.
  */
 import { Image } from 'astro:assets';
-import entrance from '../../assets/raw/koestlergasse-entrance.jpg';
+import { photos } from '../data/photos';
+import PhotoCredit from './PhotoCredit.astro';
 import { firm } from '../data/firm';
 import { t, type Locale } from '../i18n';
 import { pathFor } from '../i18n/routes';
@@ -25,11 +26,11 @@ const external = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=18/
 
 <div class="map" data-map-src={embed} data-map-title={d.map.iframeTitle}>
   <div class="map__frame">
-    <Image class="map__preview" src={entrance} alt={d.map.preview} widths={[360, 640, 960]}
+    <Image class="map__preview" src={photos.entrance.src} alt={d.map.preview} widths={[360, 640, 960, 1280]}
       sizes="(min-width: 64rem) 42vw, 92vw" format="webp" loading="lazy" decoding="async" />
 
   </div>
-  <p class="map__credit">Köstlergasse 1 · <a href="https://commons.wikimedia.org/wiki/File:Eingangkoestlergasse.jpg">Maclemo</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+  <PhotoCredit photo={photos.entrance} label={d.ui.photo} class="map__credit" />
   <div class="map__consent">
     <p class="small">{d.map.consentText} <a href={pathFor(locale, 'privacy', 'karte')}>{d.pages.privacy.title.split(' | ')[0]}</a></p>
     <div class="map__actions">
@@ -84,7 +85,7 @@ const external = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=18/
     border: 0;
   }
 
-  .map__preview { object-fit: cover; object-position: center 70%; }
+  .map__preview { object-fit: cover; object-position: center 62%; }
   .map__credit { font-size: .88rem; color: var(--c-muted); }
   .map__consent {
     display: grid;
