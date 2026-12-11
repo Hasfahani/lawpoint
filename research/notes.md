@@ -516,3 +516,5 @@ The site owner still found the design cheap after the repositioning. Diagnosis: 
 | Wikimedia photos of the Otto Wagner building and the Rathaus removed (home and practice pages); only the entrance photo remains in the map preview | Stock snapshots with credit lines were the clearest cheap signal. Open item: commission own photography of the office |
 
 Measured (presentation build, EN home): desktop 100/100/100, LCP 0.4 s, 172 KB; slow phone LCP 1.4 s, performance 92. SEO is 69 only because preview builds are noindex.
+
+Correction the same day: the site owner rejected the black-and-white look. Restored: colour portrait everywhere, deep navy (`--c-navy` #1C2A4A, `--c-deep` #111A2E) for headings, buttons and dark bands, brass (#7A5820 / #C9A45C) for the small capital labels. Bodoni Moda and the five-part homepage stay.
