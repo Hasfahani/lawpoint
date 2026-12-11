@@ -26,7 +26,7 @@ const [surname, ...companyForm] = firm.legalName.value.split(' ');
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" aria-label={firm.legalName.value} href={pathFor(locale, 'home')} aria-current={pageKey === 'home' ? 'page' : undefined}>
+    <a class="brand" href={pathFor(locale, 'home')} aria-current={pageKey === 'home' ? 'page' : undefined}>
       <span class="brand__name">{surname}</span>
       <span class="brand__tagline">{companyForm.join(' ')}</span>
     </a>
@@ -35,9 +35,9 @@ const [surname, ...companyForm] = firm.legalName.value.split(' ');
       {localeCodes.map((code) => (
         <a href={pathFor(code, pageKey ?? 'home')} data-language-link
           hreflang={locales[code].hreflang} lang={locales[code].htmlLang}
-          aria-label={locales[code].label} title={locales[code].label}
+          title={locales[code].label}
           aria-current={code === locale ? 'true' : undefined}>
-          {locales[code].short}
+          {locales[code].short}<span class="visually-hidden">, {locales[code].label}</span>
         </a>
       ))}
     </nav>

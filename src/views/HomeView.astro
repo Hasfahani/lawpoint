@@ -86,7 +86,7 @@ const schema = buildSchema({
   </Section>
 
   <!-- 3 Credentials -->
-  <Section id="werdegang" tone="navy" eyebrow={h.credentials.eyebrow} title={h.credentials.title} intro={h.credentials.intro}>
+  <Section defer id="werdegang" tone="navy" eyebrow={h.credentials.eyebrow} title={h.credentials.title} intro={h.credentials.intro}>
     <ul class="creds" role="list">
       {
         h.credentials.items.map((c) => (
@@ -103,7 +103,7 @@ const schema = buildSchema({
   </Section>
 
   <!-- 4 Process -->
-  <Section id="ablauf" tone="paper" eyebrow={h.process.eyebrow} title={h.process.title} intro={h.process.intro}>
+  <Section defer id="ablauf" tone="paper" eyebrow={h.process.eyebrow} title={h.process.title} intro={h.process.intro}>
     <ProcessSteps steps={h.process.steps} />
     <div class="bring">
       <h3>{h.process.bringTitle}</h3>
@@ -122,7 +122,7 @@ const schema = buildSchema({
   </Section>
 
   <!-- 5 Costs -->
-  <Section id="kosten" tone="stone" eyebrow={h.costs.eyebrow} title={h.costs.title} intro={h.costs.intro}>
+  <Section defer id="kosten" tone="stone" eyebrow={h.costs.eyebrow} title={h.costs.title} intro={h.costs.intro}>
     <p class="first-meeting">{h.costs.firstMeeting} <Tbc locale={locale} note={h.costs.tbcNote} /></p>
     <ul class="models" role="list">
       {
@@ -143,7 +143,7 @@ const schema = buildSchema({
   </Section>
 
   <!-- 6 About -->
-  <Section id="ueber-mich" tone="paper">
+  <Section defer id="ueber-mich" tone="paper">
     <div class="about">
       <figure class="about__media">
         <Image
@@ -187,7 +187,7 @@ const schema = buildSchema({
   <TeamSection />
 
   <!-- 7 FAQ -->
-  <Section id="fragen" tone="stone" eyebrow={d.ui.faqEyebrow} title={d.ui.faqTitle}>
+  <Section defer id="fragen" tone="stone" eyebrow={d.ui.faqEyebrow} title={d.ui.faqTitle}>
     <Faq items={h.faq} note={d.ui.faqNote} />
   </Section>
 

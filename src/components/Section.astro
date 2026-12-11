@@ -8,15 +8,17 @@ interface Props {
   intro?: string;
   class?: string;
   narrowHead?: boolean;
+  /** Below the fold: skip layout/paint until near the viewport (content-visibility). */
+  defer?: boolean;
 }
 
-const { id, tone = 'paper', eyebrow, title, intro, class: className, narrowHead = true } = Astro.props;
+const { id, tone = 'paper', eyebrow, title, intro, class: className, narrowHead = true, defer = false } = Astro.props;
 const headingId = id ? `${id}-titel` : undefined;
 ---
 
 <section
   id={id}
-  class:list={['section', `section--${tone}`, { 'on-navy': tone === 'navy' }, className]}
+  class:list={['section', `section--${tone}`, { 'on-navy': tone === 'navy', 'section--defer': defer }, className]}
   aria-labelledby={title ? headingId : undefined}
 >
   <div class="container">
@@ -36,6 +38,11 @@ const headingId = id ? `${id}-titel` : undefined;
 <style>
   .section {
     padding-block: var(--section-y);
+  }
+
+  .section--defer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
   }
 
   .section--paper {
