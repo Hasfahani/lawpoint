@@ -20,7 +20,7 @@ const h = d.home.hero;
 <section class="hero" aria-labelledby="hero-titel">
   <div class="container hero__grid">
     <div class="hero__head">
-      <span class="eyebrow hero__kicker">{h.eyebrow}</span>
+      <span class="eyebrow hero__kicker">{h.eyebrow.split(' · ')[0]}{h.eyebrow.includes(' · ') && <span class="hero__kicker-extra"> · {h.eyebrow.split(' · ').slice(1).join(' · ')}</span>}</span>
       <h1 id="hero-titel">{h.h1}</h1>
     </div>
 
@@ -104,6 +104,12 @@ const h = d.home.hero;
 
   .hero__kicker {
     margin-block-end: 0.45rem;
+  }
+
+  @media (max-width: 29.999rem) {
+    .hero__kicker-extra {
+      display: none;
+    }
   }
 
   .hero h1 {

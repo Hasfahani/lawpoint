@@ -200,6 +200,21 @@ const schema = buildSchema({
     min-width: 0;
   }
 
+  /* Phones/tablets: table of contents first, the lawyer card after the content */
+  @media (max-width: 63.999rem) {
+    .practice > .practice__aside {
+      display: contents;
+    }
+
+    .practice__content {
+      order: 1;
+    }
+
+    .person {
+      order: 2;
+    }
+  }
+
   .practice__aside {
     display: grid;
     gap: var(--s-5);

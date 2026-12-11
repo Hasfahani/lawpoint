@@ -195,6 +195,55 @@ const { title, text, href, enquireHref, enquireLabel, icon, note, figure, featur
     font-variant-numeric: lining-nums;
   }
 
+  @media (max-width: 39.999rem) {
+    .card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      column-gap: var(--s-3);
+      padding: var(--s-5) var(--s-4) var(--s-4);
+    }
+
+    .card > :not(.card__icon, .card__title) {
+      grid-column: 1 / -1;
+    }
+
+    .card__icon {
+      display: grid;
+      place-items: center;
+      align-self: start;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: rgb(122 88 32 / 0.1);
+    }
+
+    .card__icon :global(svg) {
+      width: 22px;
+      height: 22px;
+    }
+
+    .card--featured {
+      padding: var(--s-5) var(--s-4) var(--s-4);
+    }
+
+    .card--featured .card__icon {
+      background: rgb(201 164 92 / 0.16);
+    }
+
+    .card__figure {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--s-1) var(--s-3);
+      padding-block-start: var(--s-2);
+    }
+
+    .card__figure-value {
+      font-size: 2.5rem;
+    }
+  }
+
   .card__figure-label {
     color: var(--c-on-navy-muted);
     font-size: 0.95rem;

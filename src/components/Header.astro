@@ -3,6 +3,7 @@ import { firm } from '../data/firm';
 import { practiceAreas } from '../data/practice-areas';
 import { localeCodes, locales, t, type Locale } from '../i18n';
 import { pathFor, type PageKey } from '../i18n/routes';
+import CtaButton from './CtaButton.astro';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -67,6 +68,8 @@ const [surname, ...companyForm] = firm.legalName.value.split(' ');
         <span><span class="visually-hidden">{d.ui.phone}: </span>{firm.phone.value.display}</span>
       </a>
 
+      <CtaButton class="site-nav__cta" href={pathFor(locale, 'contact', 'anfrage')} icon="arrow">{d.ui.appointment}</CtaButton>
+
     </div>
   </div>
 </header>
@@ -90,17 +93,27 @@ const [surname, ...companyForm] = firm.legalName.value.split(' ');
     var btn = document.querySelector('.menu-toggle');
     var nav = document.getElementById('site-nav');
     if (!btn || !nav) return;
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('menu-open', open);
+    }
     btn.addEventListener('click', function () {
-      var open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!open));
-      nav.classList.toggle('is-open', !open);
+      setOpen(btn.getAttribute('aria-expanded') !== 'true');
+    });
+    // Close after choosing a link (also for anchors on the current page).
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
-        btn.setAttribute('aria-expanded', 'false');
-        nav.classList.remove('is-open');
+        setOpen(false);
         btn.focus();
       }
+    });
+    // Rotating a tablet to desktop width must not leave the page locked.
+    window.matchMedia('(min-width: 64rem)').addEventListener('change', function (m) {
+      if (m.matches) setOpen(false);
     });
   })();
 </script>
@@ -110,7 +123,7 @@ const [surname, ...companyForm] = firm.legalName.value.split(' ');
     position: sticky;
     inset-block-start: 0;
     z-index: 50;
-    background: rgb(250 248 244 / 0.97);
+    background: var(--c-paper);
     border-block-end: 1px solid var(--c-line);
   }
 
@@ -309,6 +322,86 @@ const [surname, ...companyForm] = firm.legalName.value.split(' ');
 
   :global(html.js) .site-nav:not(.is-open) {
     display: none;
+  }
+
+  .site-nav :global(.site-nav__cta) {
+    display: none;
+  }
+
+  /* Phones and tablets: the open menu covers the page below the header */
+  @media (max-width: 63.999rem) {
+    :global(html.js) .site-nav {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: 100%;
+      height: calc(100vh - var(--header-h));
+      height: calc(100dvh - var(--header-h));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      gap: var(--s-5);
+      padding: var(--s-3) var(--gutter) var(--s-7);
+      background: var(--c-paper);
+      border-block-start: 1px solid var(--c-line);
+    }
+
+    :global(html.js) .site-nav.is-open {
+      animation: menu-in 180ms ease-out;
+    }
+
+    .site-nav__list li {
+      border-block-end: 1px solid var(--c-line);
+    }
+
+    .site-nav__list a {
+      display: flex;
+      width: 100%;
+      min-height: 3.75rem;
+      font-family: var(--ff-serif);
+      font-size: 1.375rem;
+      font-weight: 600;
+      color: var(--c-navy);
+    }
+
+    .site-nav__list a[aria-current='page'] {
+      text-decoration: none;
+      box-shadow: inset 3px 0 0 var(--c-brass-light);
+      padding-inline-start: var(--s-4);
+    }
+
+    .header-phone {
+      justify-content: center;
+      min-height: 3.25rem;
+      margin-block-start: var(--s-2);
+      border: 1.5px solid var(--c-navy);
+      border-radius: var(--radius);
+    }
+
+    :global(html.js) .site-nav :global(.site-nav__cta) {
+      display: inline-flex;
+      justify-content: center;
+      min-height: 3.25rem;
+    }
+
+    :global(html.menu-open) {
+      overflow: hidden;
+    }
+
+    :global(html.menu-open .callbar) {
+      display: none;
+    }
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .site-nav.is-open {
+      animation: none;
+    }
   }
 
   /* --- Desktop --- */

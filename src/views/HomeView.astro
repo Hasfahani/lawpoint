@@ -313,6 +313,56 @@ const schema = buildSchema({
     font-weight: 600;
   }
 
+  /* Phones: career as a timeline (brass dots on a rail) instead of ruled blocks */
+  @media (max-width: 39.999rem) {
+    .creds {
+      gap: 0;
+    }
+
+    .creds li {
+      position: relative;
+      padding: 0 0 var(--s-6) var(--s-6);
+      border: 0;
+    }
+
+    .creds li:last-child {
+      padding-block-end: 0;
+    }
+
+    .creds li::before {
+      content: '';
+      position: absolute;
+      inset-block-start: 0.4rem;
+      inset-inline-start: 0;
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 50%;
+      background: var(--c-brass-light);
+    }
+
+    .creds li::after {
+      content: '';
+      position: absolute;
+      inset-block: 1.6rem 0.4rem;
+      inset-inline-start: calc(0.375rem - 1px);
+      width: 2px;
+      background: rgb(201 164 92 / 0.35);
+    }
+
+    .creds li:last-child::after {
+      display: none;
+    }
+
+    .creds .creds__year {
+      margin-block-end: var(--s-2);
+      font-size: 1.5rem;
+    }
+
+    .creds__more {
+      margin-block-start: var(--s-6);
+    }
+  }
+
   /* What to bring */
   /* Checklist: stone panel with a brass edge, not another white box */
   .bring {
@@ -467,6 +517,13 @@ const schema = buildSchema({
     object-position: 52% 50%;
     border-radius: var(--radius);
     background: var(--c-stone);
+  }
+
+  @media (max-width: 47.999rem) {
+    .about__img {
+      aspect-ratio: 4 / 3;
+      object-position: 50% 45%;
+    }
   }
 
   .about__text h2 {

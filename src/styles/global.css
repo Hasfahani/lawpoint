@@ -101,7 +101,7 @@ body {
 /* Long German compounds in sub-headings may break; never overflow on small screens. */
 :lang(de) :is(h2, h3, h4) {
   hyphens: auto;
-  hyphenate-limit-chars: 10 4 4;
+  hyphenate-limit-chars: 13 5 5;
 }
 
 img,
