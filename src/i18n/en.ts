@@ -20,8 +20,8 @@ export const en: Dict = {
     langSwitch: 'Choose language',
     langSwitchCurrent: 'Current language',
     call: 'Call',
-    appointment: 'Request a consultation',
-    appointmentShort: 'Enquire',
+    appointment: 'Arrange a consultation',
+    appointmentShort: 'Contact',
     writeEmail: 'Send an email',
     breadcrumb: 'Breadcrumb',
     home: 'Home',
@@ -58,19 +58,19 @@ export const en: Dict = {
 
   pages: {
     home: {
-      title: 'Immigration & Citizenship Lawyer Vienna | Akyürek GmbH',
+      title: 'Residence & Citizenship Lawyer Vienna | Akyürek GmbH',
       description:
-        'Lawyer in 1060 Vienna for residence permits, Red-White-Red\u00a0Card, family reunification and Austrian citizenship. Representation before MA\u00a035 and courts.',
+        'Lawyer in Vienna for private clients and companies: residence, Red-White-Red\u00a0Card, EU Blue Card, family reunification and Austrian citizenship.',
     },
     about: {
       title: 'Dr. Metin Akyürek | Public & Immigration Lawyer in Vienna',
       description:
-        'Austrian lawyer since 2013, former clerk at the Constitutional Court and university assistant in Salzburg. Residence and citizenship law in Vienna.',
+        'Austrian lawyer since 2013, former clerk at the Constitutional Court and university assistant in Salzburg. Residence and citizenship in Vienna.',
     },
     contact: {
-      title: 'Initial Consultation in Vienna | Akyürek Rechtsanwalts GmbH',
+      title: 'Consultation in Vienna | Akyürek Rechtsanwalts GmbH',
       description:
-        'Köstlergasse 1/23, 1060 Vienna. Request an initial consultation by phone, email or enquiry form. If an appeal deadline is running, please call directly.',
+        'Köstlergasse 1/23, 1060 Vienna, in the Otto Wagner building. Arrange a confidential consultation by phone, email or the enquiry form.',
     },
     imprint: {
       title: 'Legal Notice | Akyürek Rechtsanwalts GmbH',
@@ -98,96 +98,92 @@ export const en: Dict = {
 
   home: {
     hero: {
-      eyebrow: 'Law firm in Vienna · 1060 Mariahilf',
-      h1: 'Austrian residence permits and citizenship',
-      lead: 'I review your application, follow up on delays at Vienna’s immigration authority (MA\u00a035) and represent you before the courts if you need to challenge a refusal.',
+      eyebrow: 'Law firm in Vienna · Otto Wagner building',
+      h1: 'Residence and citizenship in Austria for private clients and companies',
+      lead: 'I advise internationally mobile individuals, their families and companies on settling in Austria: from the right residence permit to citizenship and, where needed, before the highest courts.',
       caption: {
         name: 'Dr. Metin Akyürek',
         line: 'Austrian lawyer since 2013 · former clerk at the Constitutional Court',
       },
-      reassurance: {
-        confidential: 'Protected by legal professional secrecy',
-        languages: 'Advice in German, English and Turkish',
-      },
-      feeLink: 'What does a consultation cost?',
+      callLabel: 'or call the office',
       portraitAlt: 'Dr. Metin Akyürek, Austrian lawyer in Vienna, wearing a navy jacket against a light background',
     },
 
     facts: {
       label: 'At a glance',
       items: [
-        { value: 'Since 2013', label: 'independent lawyer in Vienna' },
+        { value: 'Since 2013', label: 'lawyer in Vienna' },
         { value: 'VfGH', label: 'clerk at the Austrian Constitutional Court 2006–2008' },
-        { value: 'Vienna Bar', label: 'member of the Vienna Bar Association' },
-        { value: '3 languages', label: 'advice in German, English and Turkish' },
+        { value: 'Dr. iur.', label: 'doctorate and assistantship in public law, University of Salzburg' },
+        { value: 'DE · EN · TR', label: 'advice in German, English and Turkish' },
       ],
     },
 
-    deadline: {
-      title: 'Is an appeal deadline running?',
-      text: 'Check the appeal instructions (Rechtsmittelbelehrung) at the end of your decision letter. When you call, please keep the envelope or proof of delivery to hand.',
-      call: 'Call the office',
-      more: 'Read about decisions and appeals',
-    },
-
-    situations: {
-      eyebrow: 'Your situation',
-      title: 'Which of these applies to you?',
-      intro: 'Choose your situation to read more, or send a consultation request with the topic already filled in.',
-      items: [
+    clients: {
+      eyebrow: 'Clients',
+      title: 'Whom I advise',
+      intro: 'Most of my mandates concern people who are moving their life to Austria, and the companies that bring them here.',
+      groups: [
         {
-          title: 'Received a refusal: what happens next?',
-          text: 'You can challenge a negative decision before the administrative court. In most cases the appeal window is four weeks from formal delivery.',
-          note: 'Keep the decision letter together with its postal envelope, as the date of service sets your legal deadline.',
-          figure: { value: '4 weeks', label: 'usual appeal period from service' },
-          featured: true,
+          title: 'Private clients and families',
+          text: 'For people who live on their own wealth or income and are moving to Austria with their family.',
+          items: [
+            'Residence without employment (§\u00a044\u00a0NAG)',
+            'Family reunification for spouses and children',
+            'EU long-term residence after five years',
+            'Citizenship and keeping it',
+          ],
           practice: 'fremdenrecht',
-          anchor: 'beschwerde',
-          topicKey: 'appeal',
-          enquireLabel: 'Request a decision review',
-          icon: 'letter',
+          anchor: 'privat',
+          topicKey: 'private',
+          linkLabel: 'More for private clients',
         },
         {
-          title: 'Applying for or renewing a residence permit',
-          text: 'I check which permit category fits your plans and make sure your supporting documents meet MA\u00a035 requirements.',
-          practice: 'fremdenrecht',
-          anchor: 'aufenthaltstitel',
-          topicKey: 'permit',
-          enquireLabel: 'Enquire about residence permits',
-          icon: 'permit',
-        },
-        {
-          title: 'Bringing your family to Austria',
-          text: 'Family reunification for relatives of Austrian citizens, EEA nationals and third-country nationals.',
-          practice: 'fremdenrecht',
-          anchor: 'familie',
-          topicKey: 'family',
-          enquireLabel: 'Enquire about family reunification',
-          icon: 'family',
-        },
-        {
-          title: 'Red-White-Red\u00a0Card and employers',
-          text: 'Work and residence permits for skilled professionals, employer changes, company setup in Austria and staff postings.',
+          title: 'Executives and specialists',
+          text: 'For managing directors, executives and specialists whom a company brings to Austria, or who found a business here themselves.',
+          items: [
+            'Red-White-Red\u00a0Card, including for very highly qualified people',
+            'EU Blue Card',
+            'Intra-corporate transfer (ICT permit)',
+            'Self-employed key workers and start-up founders',
+          ],
           practice: 'fremdenrecht',
           anchor: 'rot-weiss-rot-karte',
           topicKey: 'rwr',
-          enquireLabel: 'Enquire for skilled workers & employers',
-          icon: 'work',
+          linkLabel: 'More for executives',
         },
         {
-          title: 'Citizenship and delayed MA\u00a035 applications',
-          text: 'Eligibility reviews for naturalisation, guidance through MA\u00a035 proceedings and formal delay complaints.',
-          practice: 'staatsbuergerschaft',
-          anchor: 'saeumnis',
-          topicKey: 'citizenship',
-          enquireLabel: 'Enquire about Austrian citizenship',
-          icon: 'citizenship',
+          title: 'Companies',
+          text: 'For companies that are establishing themselves in Austria or regularly employ staff from outside the EU.',
+          items: [
+            'Establishment, branch office and subsidiary',
+            'Posting staff to Austria',
+            'Coordinated applications for employees and their families',
+            'Ongoing support with one point of contact',
+          ],
+          practice: 'fremdenrecht',
+          anchor: 'unternehmen',
+          topicKey: 'business',
+          linkLabel: 'More for companies',
         },
       ],
     },
 
+    courts: {
+      eyebrow: 'Proceedings',
+      title: 'Representation up to Austria’s highest courts',
+      text: 'If an authority delays a case or refuses an application, I represent you before the administrative court and, where needed, before the Supreme Administrative Court and the Constitutional Court. I know the standards a supreme court applies from my years as a clerk at the Constitutional Court.',
+      courts: [
+        { name: 'Vienna Administrative Court', text: 'appeals against MA\u00a035 decisions and delay complaints' },
+        { name: 'Federal Administrative Court', text: 'appeals against decisions of the BFA' },
+        { name: 'Supreme Administrative Court', text: 'appeals on points of law (Revision) against administrative court rulings' },
+        { name: 'Constitutional Court', text: 'complaints that constitutionally guaranteed rights were violated' },
+      ],
+      link: 'Read about appeals and delay complaints',
+    },
+
     credentials: {
-      title: 'Experience you can verify',
+      title: 'Background',
       items: [
         {
           year: '2003',
@@ -202,11 +198,11 @@ export const en: Dict = {
         {
           year: '2007',
           label: 'Academic publication',
-          text: '<a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener" hreflang="de">Article on the legal status of third-country family members</a> (in German), Zeitschrift für öffentliches Recht (ZÖR), 2007',
+          text: '<a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener" hreflang="de">Article on the legal status of third-country family members</a> (in German), Zeitschrift für öffentliches Recht 62 (2007)',
         },
         {
           year: 'since 2013',
-          label: 'Independent lawyer',
+          label: 'Lawyer',
           text: 'Austrian bar examination passed with distinction in 2012, independent practice in Vienna since 2013',
         },
       ],
@@ -215,59 +211,56 @@ export const en: Dict = {
 
     process: {
       eyebrow: 'Working together',
-      title: 'How your case moves forward',
-      intro: 'From the first enquiry to representation, you always know where your case stands.',
+      title: 'How a mandate runs',
+      intro: 'You deal with one lawyer, from the first meeting to the authority’s decision.',
       steps: [
         {
-          title: 'Initial enquiry',
-          text: 'Outline your matter briefly by phone, email or the enquiry form. Please mention straight away if an official deadline is running.',
+          title: 'Confidential first meeting',
+          text: 'At the office or by video call. We discuss your goal, your timeline and the position of your family or company.',
         },
         {
-          title: 'Document review',
-          text: 'I examine official letters, decisions and draft filings to establish the exact deadline and identify any missing evidence.',
+          title: 'Strategy and fees',
+          text: 'You receive a written assessment of the routes open to you, how long each takes and what the mandate will cost.',
         },
         {
-          title: 'Assessment and fees',
-          text: 'You get a realistic view of your options and know in advance what the work will cost.',
+          title: 'Preparation and filing',
+          text: 'I assemble the file and coordinate with your employer, tax adviser or relocation provider before the application is filed.',
         },
         {
-          title: 'Representation',
-          text: 'I prepare submissions, legal statements and court appeals, representing you before MA\u00a035, the BFA and the administrative courts.',
+          title: 'Through to the decision and beyond',
+          text: 'I follow the case with the authority and keep track of renewals, long-term residence and citizenship for you.',
         },
       ],
-      bringTitle: 'What to bring to our first meeting',
-      bring: [
-        'your passport and current Austrian residence card (if applicable)',
-        'all letters and decisions from the authority, including the postal envelope so the delivery date can be verified',
-        'available proof of income, lease or housing rights, and health insurance',
-        'birth and marriage certificates together with any existing translations',
+      discretionTitle: 'Discretion',
+      discretion: [
+        'Legal professional secrecy under §\u00a09\u00a0RAO for everything you tell me',
+        'Information about your mandate only to people you authorise',
+        'Secure document exchange on request',
+        'Advice in German, English and Turkish',
       ],
-      bringNote: 'Missing a document? Come to the consultation anyway. We will work out together what can be submitted later.',
+      discretionNote: 'The same applies to companies: employee data is used only for the procedure it was provided for.',
     },
 
     costs: {
       eyebrow: 'Fees',
-      title: 'How legal fees are structured',
-      intro: 'The initial consultation, further representation and government fees are itemised separately.',
+      title: 'Fees and terms of engagement',
+      intro: 'Fees are agreed in writing before any work begins.',
       models: [
         {
           title: 'Fixed fee',
-          text: 'An agreed flat amount for a clearly defined scope of work, such as preparing an application or filing an appeal.',
+          text: 'For clearly defined mandates, such as an application including preparation of all documents.',
         },
         {
           title: 'Hourly rate',
-          text: 'Billed by the time actually spent, at an hourly rate agreed in advance.',
+          text: 'For advice and proceedings whose scope cannot be estimated reliably in advance, at an agreed hourly rate.',
         },
         {
-          title: 'Statutory tariff',
-          text: 'Calculated under the Austrian Lawyers’ Tariff Act (RATG) and the General Fee Criteria (AHK).',
+          title: 'Ongoing support',
+          text: 'For companies with recurring applications, on terms agreed in advance.',
         },
       ],
-      fees: 'Government application charges and naturalisation fees are billed separately by the authorities. I will outline the expected official charges in advance.',
-      firstMeeting:
-        'Feel free to ask about the fee for an initial consultation when you get in touch. At that meeting we clarify your legal options and the expected cost of any further representation.',
-      firstMeetingLabel: 'Initial consultation',
-      tbcNote: 'fee models and cost of the initial consultation',
+      fees: 'Government fees and charges are billed separately. I tell you what to expect in advance.',
+      tbcNote: 'fee models',
     },
 
     aboutCard: {
@@ -278,7 +271,7 @@ export const en: Dict = {
     about: {
       eyebrow: 'About',
       paragraphs: [
-        'My years at the University of Salzburg and at Austria’s Constitutional Court continue to shape my legal work today. I approach every case from its statutory and constitutional foundations and represent clients from the first application through to administrative court proceedings.',
+        'My years at the University of Salzburg and at Austria’s Constitutional Court still shape my work: I approach every question from the statute and the constitution. I have practised as a lawyer in Vienna since 2013, today as Akyürek Rechtsanwalts GmbH in the Otto Wagner building on Linke Wienzeile.',
       ],
       link: 'More about my background',
       portraitAlt: 'Portrait of Dr. Metin Akyürek',
@@ -286,40 +279,44 @@ export const en: Dict = {
 
     faq: [
       {
-        q: 'How long do I have to appeal against a negative decision?',
-        a: 'In most proceedings under the Settlement and Residence Act (NAG) and the Citizenship Act (StbG), the appeal period is four weeks from formal service of the decision (§\u00a07\u00a0Abs\u00a04\u00a0VwGVG). Certain procedures before the BFA carry shorter deadlines. Check the legal remedies section (Rechtsmittelbelehrung) at the end of your decision and seek advice promptly.',
+        q: 'Can I live in Austria without working here?',
+        a: 'Yes. Non-EU nationals who live on their own means can apply for a settlement permit without employment (Niederlassungsbewilligung „ausgenommen Erwerbstätigkeit“, §\u00a044\u00a0NAG). You need regular income of your own of at least twice the reference rate under §\u00a0293\u00a0ASVG, suitable accommodation and full health insurance. The permit is subject to an annual quota and does not allow employment in Austria. The first application is normally filed at the Austrian embassy or consulate before you enter.',
       },
       {
-        q: 'What can I do if MA\u00a035 has not decided after many months?',
-        a: 'Austrian administrative authorities generally have six months to issue a decision (§\u00a073\u00a0AVG). Once six months have elapsed, you can lodge a formal delay complaint (Säumnisbeschwerde), which goes to the Vienna Administrative Court (§\u00a08\u00a0VwGVG). Because the complaint succeeds only where the authority is predominantly at fault for the delay, inspecting the case file first is advisable.',
+        q: 'Can I obtain Austrian citizenship through investment?',
+        a: 'No. Austrian law has no route to citizenship through a set investment. §\u00a010\u00a0Abs\u00a06\u00a0StbG allows citizenship to be granted where the Federal Government confirms that it is in the special interest of the Republic because of extraordinary achievements already made and still expected. This confirmation is given only in individual cases, and there is no legal right to it.',
       },
       {
-        q: 'When should I apply to renew my residence permit?',
-        a: 'You must file your renewal application before your current card expires, and no earlier than three months prior to expiry (§\u00a024\u00a0Abs\u00a01\u00a0NAG). Filing on time preserves your lawful residence in Austria while you wait for a decision. A late application is normally treated as a new first-time application.',
+        q: 'How does a company bring an executive from outside the EU to Austria?',
+        a: 'Depending on the profile, through the Red-White-Red\u00a0Card, the EU Blue Card or, for a transfer within a corporate group, the ICT permit. The labour-market conditions are usually assessed by the Public Employment Service (AMS). I agree the category, salary and documents with the company in advance so that the application is complete when it is filed.',
       },
       {
-        q: 'Is a lawyer mandatory for an application at MA\u00a035?',
-        a: 'No, you are allowed to apply in person without legal counsel. Engaging a lawyer is particularly valuable where an application has been refused, a strict deadline is running, your file has stalled for months, or complex questions arise around income thresholds, gaps in residence or administrative offences.',
+        q: 'Can my family come with me?',
+        a: 'In many cases, yes. The requirements depend on the permit of the main applicant. Family members of a Red-White-Red\u00a0Card holder, for example, receive the Red-White-Red\u00a0Card plus. I plan your family’s applications together with your own.',
       },
       {
-        q: 'How can an Austrian employer hire a skilled professional from outside the EU?',
-        a: 'In most cases through the Red-White-Red\u00a0Card. Eligibility is assessed by the Public Employment Service (AMS) using qualification, experience, language and salary criteria across categories such as shortage occupations, key workers and Austrian university graduates. I assist both employers and applicants throughout the admission process.',
+        q: 'Can I keep Austrian citizenship if I acquire another?',
+        a: 'Only if retention was approved before you acquire the foreign nationality (§§\u00a027 and 28\u00a0StbG). Otherwise Austrian citizenship is lost by law when the other nationality is acquired, so the application should be prepared early.',
       },
       {
-        q: 'How will I know what legal representation costs?',
-        a: 'We agree on the billing arrangement before I take any billable steps on your behalf. Wherever the scope of a procedure is clearly predictable, a fixed fee can be discussed. Official government charges apply separately.',
+        q: 'How long does a procedure take?',
+        a: 'By law the authority generally has six months to decide (§\u00a073\u00a0AVG). In practice the time depends on the permit, the authority and how complete the file is. If the authority does not decide in time, a delay complaint (Säumnisbeschwerde) to the administrative court may be possible.',
+      },
+      {
+        q: 'How are fees agreed?',
+        a: 'In writing and before I start work: as a fixed fee for clearly defined mandates, by time spent or, for companies, as ongoing support. Government fees are charged separately.',
       },
     ],
 
     faqAside: {
-      title: 'Can’t find your question?',
-      text: 'Call the office or describe your situation briefly in the enquiry form. You will hear back about the next steps.',
+      title: 'Prefer to discuss it directly?',
+      text: 'Send me a short note on what it concerns, or call the office. You will receive a personal reply.',
     },
 
     location: {
-      eyebrow: 'Office',
-      title: 'Practice in 1060 Vienna',
-      intro: 'Our office is in Otto Wagner’s building on the corner of Köstlergasse and Linke Wienzeile in Vienna’s 6th district, right by the Naschmarkt and a few minutes’ walk from Kettenbrückengasse underground station (U4). Meetings are arranged by appointment.',
+      eyebrow: 'The office',
+      title: 'In the Otto Wagner building on Linke Wienzeile',
+      intro: 'The office is in Otto Wagner’s building on the corner of Köstlergasse and Linke Wienzeile in Vienna’s 6th district, by the Naschmarkt and a few minutes’ walk from Kettenbrückengasse underground station (U4). Meetings are by appointment.',
       privacyNote: 'The street map loads only if you click to open it.',
     },
   },
@@ -327,49 +324,49 @@ export const en: Dict = {
   practice: {
     fremdenrecht: {
       slug: 'immigration-and-residence-law',
-      navLabel: 'Immigration & Residence',
+      navLabel: 'Residence & Relocation',
       meta: {
-        title: 'Immigration & Residence Lawyer Vienna | Dr. Metin Akyürek',
+        title: 'Residence & Relocation to Austria | Dr. Metin Akyürek',
         description:
-          'Residence permits, Red-White-Red\u00a0Card, family reunification and EU long-term residence: advice and representation before MA\u00a035, BFA and Austrian courts.',
+          'Residence without employment, Red-White-Red\u00a0Card, EU Blue Card, ICT and family reunification: advice for private clients and companies in Vienna.',
       },
       eyebrow: 'Area of practice',
-      h1: 'Immigration and residence law',
-      lead: 'If you want to live or work in Austria, bring your family here or hire staff from abroad, I work out the right permit with you, prepare the file and represent you if a decision has to be challenged.',
+      h1: 'Residence and relocation to Austria',
+      lead: 'For private individuals moving to Austria, for executives and specialists, and for the companies that employ them: I work out the right permit, prepare the file and represent you if a decision has to be challenged.',
       imageAlt: 'Corner tower of the Otto Wagner building at Linke Wienzeile 38 with gilded facade ornament against a blue sky',
-      keyFactsTitle: 'Key statutory deadlines at a glance',
+      keyFactsTitle: 'Key points at a glance',
       keyFacts: [
+        { term: 'Without employment (§\u00a044\u00a0NAG)', detail: 'Own income of twice the ASVG reference rate; subject to an annual quota.' },
         { term: 'Permit renewal (§\u00a024\u00a0Abs\u00a01\u00a0NAG)', detail: 'File before your current card expires, and at the earliest three months before expiry.' },
-        { term: 'Authority decision period (§\u00a073\u00a0AVG)', detail: 'Six months as a general rule; after that a formal delay complaint may be filed.' },
-        { term: 'Court appeal window (§\u00a07\u00a0Abs\u00a04\u00a0VwGVG)', detail: 'Usually four weeks from formal delivery; shorter windows apply in certain BFA cases.' },
-        { term: 'EU long-term residence (§\u00a045\u00a0NAG)', detail: 'Available after five years of continuous settlement plus German at B1 level (Module 2).' },
+        { term: 'EU long-term residence (§\u00a045\u00a0NAG)', detail: 'After five years of continuous settlement plus German at B1 level (Module 2).' },
+        { term: 'Decision period (§\u00a073\u00a0AVG)', detail: 'Six months as a general rule; after that a delay complaint may be filed.' },
       ],
       sections: [
         {
-          id: 'aufenthaltstitel',
-          title: 'Applying for and renewing a residence permit',
+          id: 'privat',
+          title: 'Private clients: living in Austria without working here',
           paragraphs: [
-            'The right Austrian residence permit depends on the purpose of your stay: skilled employment, family life, university studies or long-term settlement. In Vienna, Municipal Department 35 (MA\u00a035) handles applications under the Settlement and Residence Act (NAG).',
-            'First-time applicants are generally required to file abroad at the competent Austrian embassy or consulate before entering Austria; filing inside Austria is permitted only under specific statutory exceptions. Renewal applications must always be submitted before your existing permit expires.',
+            'Non-EU nationals who live on their own wealth, investment income or a pension can obtain a settlement permit without employment (Niederlassungsbewilligung „ausgenommen Erwerbstätigkeit“, §\u00a044\u00a0NAG). You need regular income of your own of at least twice the reference rate under §\u00a0293\u00a0ASVG, a legal right to suitable accommodation and full health insurance.',
+            'The permit is subject to an annual quota, so only a limited number of places are available each year. The first application is normally filed at the Austrian embassy or consulate before you enter Austria. The permit does not allow employment in Austria.',
           ],
           list: {
-            intro: 'I assist you with:',
+            intro: 'In particular, I take care of:',
             items: [
-              'identifying the permit category best suited to your personal or professional plans',
-              'preparing complete first-time and renewal submissions',
-              'changing your residence purpose, such as transitioning from a student permit to a Red-White-Red\u00a0Card',
-              'moving to EU long-term residence (Daueraufenthalt EU), a permit without time limit, after five years of uninterrupted settlement',
+              'checking whether your income meets the statutory requirement',
+              'coordinating with your tax adviser where your residence and income change',
+              'filing at the embassy or consulate and liaising with MA\u00a035 in Vienna',
+              'your family members’ applications and the later move to EU long-term residence',
             ],
           },
-          topicKey: 'permit',
-          enquireLabel: 'Request a consultation on residence permits',
+          topicKey: 'private',
+          enquireLabel: 'Request a consultation for private clients',
         },
         {
           id: 'familie',
           title: 'Family reunification',
           paragraphs: [
-            'Which legal regime governs family reunification depends on the sponsor living in Austria: an Austrian citizen, an EU/EEA national who has exercised free-movement rights, or a third-country national holding an Austrian residence permit.',
-            'Applicants typically need to demonstrate regular, sufficient independent income, a legal entitlement to customary housing, comprehensive health insurance and, in many cases, basic German proficiency prior to entry. Certain permit categories are also subject to annual quotas.',
+            'Which rules apply depends on the sponsor living in Austria: an Austrian citizen, an EU/EEA national who has exercised free-movement rights, or a non-EU national holding an Austrian residence permit. Family members of Red-White-Red\u00a0Card or EU Blue Card holders normally receive the Red-White-Red\u00a0Card plus.',
+            'Applicants typically need to show regular, sufficient income, a legal right to customary housing and full health insurance, and in some cases basic German before entry. Certain categories are subject to annual quotas.',
           ],
           note: 'The constitutional and EU-law status of third-country family members is also a focus of my academic work, including my <a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener" hreflang="de">article in the Zeitschrift für öffentliches Recht (ZÖR)</a>, the Austrian public-law journal (in German).',
           topicKey: 'family',
@@ -377,44 +374,65 @@ export const en: Dict = {
         },
         {
           id: 'rot-weiss-rot-karte',
-          title: 'Red-White-Red\u00a0Card and skilled professionals',
+          title: 'Executives and specialists',
           paragraphs: [
-            'The Red-White-Red\u00a0Card grants qualified professionals from non-EU countries combined residence and work authorisation. Categories cover very highly qualified individuals, skilled workers in shortage occupations, other key workers, graduates of Austrian universities and regular workers (Stammmitarbeiter). Points and statutory salary thresholds are reviewed by the Public Employment Service (AMS).',
+            'The Red-White-Red\u00a0Card gives qualified professionals from outside the EU combined residence and work authorisation. Categories cover very highly qualified individuals, skilled workers in shortage occupations, other key workers, graduates of Austrian universities and regular workers (Stammmitarbeiter). Points and statutory salary thresholds are assessed by the Public Employment Service (AMS).',
+            'Highly qualified people may also qualify for the EU Blue Card. Managers, specialists and trainees transferred to Austria within an international group normally receive an ICT permit (Aufenthaltsbewilligung ICT).',
           ],
           list: {
-            intro: 'Support for professionals and sponsoring employers:',
+            intro: 'For executives, specialists and their employers:',
             items: [
-              'assessing eligibility categories, points criteria and salary requirements before filing',
-              'preparing and filing the application either via the employee or directly through the Austrian employer',
-              'managing employer changes, permit renewals and the upgrade to the unrestricted Red-White-Red\u00a0Card plus',
+              'checking the category, points and salary thresholds before filing',
+              'filing through the employee or directly through the Austrian employer',
+              'the accompanying family’s applications at the same time',
+              'employer changes, renewals and the move to the Red-White-Red\u00a0Card plus',
             ],
           },
           topicKey: 'rwr',
-          enquireLabel: 'Request a Red-White-Red\u00a0Card consultation',
+          enquireLabel: 'Request a consultation for executives',
         },
         {
           id: 'unternehmen',
-          title: 'For businesses: establishing in Austria and posting staff',
+          title: 'For companies: establishment, postings and ongoing support',
           paragraphs: [
-            'I advise international founders, executives and companies on setting up operations in Austria. That ranges from securing residence status for founders and managing directors to establishing Austrian branches and coordinating cross-border staff postings.',
+            'I advise international companies on establishing themselves in Austria: from securing residence for founders and managing directors to setting up a branch or subsidiary and posting staff.',
+            'Companies that regularly bring employees from outside the EU to Austria can also rely on me for ongoing support, with one point of contact for management and HR.',
           ],
           list: {
             items: [
-              'residence permits for self-employed key workers and innovative start-up founders',
+              'residence permits for self-employed key workers and start-up founders',
               'incorporating Austrian branch offices and subsidiaries',
-              'cross-border posting notifications and work authorisations',
-              'coordinated immigration filings for multiple relocating employees',
+              'posting notifications and cross-border work authorisations',
+              'coordinated applications for several employees and their families',
             ],
           },
           topicKey: 'business',
-          enquireLabel: 'Send a corporate immigration enquiry',
+          enquireLabel: 'Send a corporate enquiry',
+        },
+        {
+          id: 'aufenthaltstitel',
+          title: 'Renewals, change of purpose and long-term residence',
+          paragraphs: [
+            'The right Austrian residence permit depends on the purpose of your stay: employment, family, studies or long-term settlement. In Vienna, Municipal Department 35 (MA\u00a035) handles applications under the Settlement and Residence Act (NAG).',
+            'First-time applicants generally have to file abroad at the competent Austrian embassy or consulate before entering Austria; filing inside Austria is permitted only in specific statutory cases. Renewal applications must be submitted before your existing permit expires.',
+          ],
+          list: {
+            intro: 'I assist you with:',
+            items: [
+              'fully documented renewal applications',
+              'changing your residence purpose, such as moving from a student permit to a Red-White-Red\u00a0Card',
+              'moving to EU long-term residence (Daueraufenthalt EU), a permit without time limit, after five years of settlement',
+            ],
+          },
+          topicKey: 'permit',
+          enquireLabel: 'Request a consultation on residence permits',
         },
         {
           id: 'wartezeit',
           title: 'Still waiting for a decision from MA\u00a035?',
           paragraphs: [
-            'When an application remains pending for months, I review your filing date, MA\u00a035 reference number and prior correspondence. I verify whether any document requests remain open, calculate when the statutory decision period expires and advise whether a formal delay complaint (Säumnisbeschwerde) is the right step.',
-            'Are you waiting on a naturalisation file? See <a href="../austrian-citizenship/#saeumnis">delays and delay complaints in Austrian citizenship cases</a>.',
+            'When an application remains pending for months, I review the filing date, the MA\u00a035 reference number and the correspondence so far. I check whether any document requests are still open, when the statutory decision period expires and whether a delay complaint (Säumnisbeschwerde) would move the case forward.',
+            'Waiting on a naturalisation file? See <a href="../austrian-citizenship/#saeumnis">delays and delay complaints in citizenship cases</a>.',
           ],
           topicKey: 'delay',
           enquireLabel: 'Enquire about a delayed MA\u00a035 application',
@@ -423,35 +441,35 @@ export const en: Dict = {
           id: 'beschwerde',
           title: 'Received a decision: appeals and court remedies',
           paragraphs: [
-            'Appeals against decisions issued by MA\u00a035 are heard by the Vienna Administrative Court (Verwaltungsgericht Wien), whereas appeals against decisions of the Federal Office for Immigration and Asylum (BFA) go to the Federal Administrative Court (BVwG). Further remedies may lie before the Supreme Administrative Court (VwGH) and the Constitutional Court (VfGH).',
-            'Most administrative appeals must be filed within four weeks of service, though certain BFA decisions carry shorter deadlines. Always keep the envelope and any postal collection slip: where a registered letter is deposited at the post office, the appeal period generally starts on the first day it is available for collection.',
-            'Where a return decision is at stake, balancing private and family life in Austria under Article 8 of the European Convention on Human Rights is often decisive and requires careful factual and legal presentation.',
+            'Appeals against MA\u00a035 decisions are heard by the Vienna Administrative Court (Verwaltungsgericht Wien); appeals against decisions of the Federal Office for Immigration and Asylum (BFA) go to the Federal Administrative Court (BVwG). Further remedies may lie before the Supreme Administrative Court (VwGH) and the Constitutional Court (VfGH).',
+            'Most appeals must be filed within four weeks of service, though certain BFA decisions carry shorter deadlines. Keep the envelope and any collection slip: where a registered letter is deposited at the post office, the period generally starts on the first day it is available for collection.',
+            'Where a return decision is at stake, the balancing of private and family life under Article 8 of the European Convention on Human Rights is often decisive and requires a careful account of your ties to Austria.',
           ],
           topicKey: 'appeal',
-          enquireLabel: 'Have your decision reviewed now',
+          enquireLabel: 'Have a decision reviewed',
         },
       ],
       faq: [
         {
+          q: 'Can I work in Austria with a settlement permit without employment?',
+          a: 'No. The permit assumes that you live on your own means and does not allow employment in Austria. Anyone who wants to take up work here needs a different permit, such as a Red-White-Red\u00a0Card. A change of purpose should be checked in advance.',
+        },
+        {
           q: 'Can I switch employers while holding a Red-White-Red\u00a0Card?',
-          a: 'A standard Red-White-Red\u00a0Card ties you to a specific employer for the first two years. Moving to a new company generally requires a fresh admission approval before you begin working in the new role, so have the transition reviewed before resigning.',
+          a: 'A standard Red-White-Red\u00a0Card ties you to a specific employer for the first two years. Moving to a new company generally requires a fresh admission approval before you start the new role, so have the change reviewed before you resign.',
         },
         {
           q: 'How much income is required for family reunification?',
-          a: 'You must demonstrate regular, independent income high enough to ensure no reliance on social assistance (§\u00a011\u00a0Abs\u00a05\u00a0NAG). The benchmarks are the annually adjusted reference rates under §\u00a0293\u00a0ASVG (Ausgleichszulagenrichtsätze), raised by regular commitments such as rent, loan repayments and maintenance obligations. An amount equal to the value of free board and lodging (freie Station, §\u00a0292\u00a0Abs\u00a03\u00a0ASVG) is disregarded.',
+          a: 'You must show regular income of your own that rules out reliance on social assistance (§\u00a011\u00a0Abs\u00a05\u00a0NAG). The benchmarks are the annually adjusted reference rates under §\u00a0293\u00a0ASVG (Ausgleichszulagenrichtsätze), raised by regular commitments such as rent, loan repayments and maintenance obligations. An amount equal to the value of free board and lodging (freie Station, §\u00a0292\u00a0Abs\u00a03\u00a0ASVG) is disregarded.',
         },
         {
           q: 'What does EU long-term residence (Daueraufenthalt EU) offer?',
-          a: 'It grants third-country nationals an unlimited right to reside and work in Austria after five years of uninterrupted eligible settlement, provided Module 2 of the Integration Agreement (German at level B1) is fulfilled. Only the physical card is renewed every five years.',
-        },
-        {
-          q: 'What if my residence card has already expired?',
-          a: 'An application lodged after expiry is treated by law as a first-time application (§\u00a024\u00a0Abs\u00a01\u00a0NAG) unless an unforeseen or unavoidable event prevented timely filing. Seek legal advice immediately, because strict deadlines apply to requests for reinstatement.',
+          a: 'It grants non-EU nationals an unlimited right to reside and work in Austria after five years of uninterrupted settlement, provided Module 2 of the Integration Agreement (German at level B1) is fulfilled. Only the card itself is renewed every five years.',
         },
       ],
       cta: {
-        title: 'Preparing an application or holding a recent decision?',
-        text: 'Send a brief summary of your situation. I will let you know which legal steps make sense right now.',
+        title: 'Planning a move to Austria, for yourself or your team?',
+        text: 'Send a short outline of your plans. I will reply personally with a first assessment.',
       },
     },
 
@@ -461,33 +479,33 @@ export const en: Dict = {
       meta: {
         title: 'Austrian Citizenship Lawyer Vienna | Dr. Metin Akyürek',
         description:
-          'Naturalisation in Vienna: eligibility check, MA\u00a035 procedure, delay complaints (Säumnisbeschwerde) and appeals to the Vienna Administrative Court.',
+          'Naturalisation, citizenship in the special interest of the Republic, retention for Austrians abroad, and proceedings before MA\u00a035 and the courts.',
       },
       eyebrow: 'Area of practice',
-      h1: 'Austrian citizenship and naturalisation in Vienna',
-      lead: 'I check whether you meet every statutory requirement before you apply, guide you through MA\u00a035 scrutiny, and represent you before the Vienna Administrative Court if your file stalls or is refused.',
+      h1: 'Austrian citizenship and naturalisation',
+      lead: 'I check in advance whether, and by which route, Austrian citizenship is open to you, guide you through the MA\u00a035 procedure, and advise Austrians who want to acquire a second nationality.',
       imageAlt: 'Vienna City Hall with its central tower against a blue sky',
-      keyFactsTitle: 'Key rules in Austrian citizenship cases',
+      keyFactsTitle: 'Key rules in Austrian citizenship law',
       keyFacts: [
-        { term: 'Residence period (§§\u00a010, 11a StbG)', detail: 'Standard route: ten years (five settled); six years for qualifying spouses, EEA citizens or strong integration.' },
-        { term: 'Income calculation (§\u00a010\u00a0Abs\u00a01\u00a0Z\u00a07\u00a0StbG)', detail: 'Assessed across 36 months within the six years immediately preceding the application.' },
-        { term: 'Statutory decision time (§\u00a073\u00a0AVG)', detail: 'Six months from application; a delay complaint to the court can be assessed thereafter.' },
-        { term: 'Retaining citizenship (§\u00a028\u00a0StbG)', detail: 'Written approval must be obtained before voluntarily acquiring another nationality.' },
+        { term: 'Residence period (§§\u00a010, 11a StbG)', detail: 'Standard route: ten years (five settled); six years in certain cases.' },
+        { term: 'Special interest (§\u00a010\u00a0Abs\u00a06\u00a0StbG)', detail: 'Confirmed by the Federal Government case by case; no legal right to it.' },
+        { term: 'Retention (§\u00a028\u00a0StbG)', detail: 'Must be applied for and approved before acquiring another nationality.' },
+        { term: 'Decision period (§\u00a073\u00a0AVG)', detail: 'Six months from application; a delay complaint can be considered after that.' },
       ],
       sections: [
         {
           id: 'voraussetzungen',
           title: 'Requirements for naturalisation',
           paragraphs: [
-            'The most common route to Austrian citizenship requires ten years of lawful and uninterrupted residence in Austria, including at least five years with a residence permit that allows settlement (Niederlassung). Reduced six-year residence routes exist under the Citizenship Act (StbG), including for spouses of Austrian citizens, EEA citizens and applicants demonstrating exceptional personal or professional integration.',
+            'The most common route to Austrian citizenship requires ten years of lawful and uninterrupted residence in Austria, including at least five years with a permit that allows settlement (Niederlassung). Shorter six-year routes exist under the Citizenship Act (StbG), including for spouses of Austrian citizens, EEA citizens and applicants with exceptional personal or professional integration.',
           ],
           list: {
-            intro: 'Across routes, applicants generally need to demonstrate:',
+            intro: 'Across routes, applicants generally need to show:',
             items: [
-              'secure, independent means of subsistence over the statutory calculation period, without relying on social assistance',
-              'German proficiency (normally level B1, or B2 on certain six-year routes) and passing the Austrian citizenship exam',
+              'secure means of subsistence over the statutory calculation period, without relying on social assistance',
+              'German proficiency (normally level B1, or B2 on certain six-year routes) and a pass in the citizenship exam',
               'a clean record free of disqualifying criminal convictions or serious administrative penalties',
-              'renunciation of their previous nationality following formal assurance of Austrian citizenship, unless an exception applies',
+              'renunciation of their previous nationality after formal assurance of Austrian citizenship, unless an exception applies',
             ],
           },
           note: 'Victims of persecution by the Nazi regime and their direct descendants can acquire citizenship through a separate, fee-exempt notification procedure (§\u00a058c StbG) while keeping their existing nationality.',
@@ -495,18 +513,38 @@ export const en: Dict = {
           enquireLabel: 'Request a citizenship eligibility check',
         },
         {
+          id: 'besonderes-interesse',
+          title: 'Citizenship in the special interest of the Republic',
+          paragraphs: [
+            'Besides naturalisation based on residence, the law provides a separate route: citizenship can be granted where the Federal Government confirms that it is in the special interest of the Republic because of extraordinary achievements already made and still expected (§\u00a010\u00a0Abs\u00a06\u00a0StbG). The achievements must be well above the average in their field.',
+            'Austria does not grant citizenship in return for a set investment, and there is no legal right to the confirmation. I assess openly with you whether an application has a realistic prospect, and prepare it for the competent provincial government.',
+          ],
+          topicKey: 'citizenship',
+          enquireLabel: 'Request a confidential assessment',
+        },
+        {
+          id: 'feststellung',
+          title: 'Retaining and confirming Austrian citizenship',
+          paragraphs: [
+            'Voluntarily acquiring a foreign nationality normally means automatic loss of Austrian citizenship unless permission to retain it (Beibehaltung) was granted in writing beforehand (§§\u00a027 and 28\u00a0StbG). This often concerns Austrians who live, work or run a business abroad.',
+            'Where it is unclear whether a person holds Austrian citizenship, the authority decides in formal declaratory proceedings. I represent clients in retention applications and in declaratory proceedings.',
+          ],
+          topicKey: 'retention',
+          enquireLabel: 'Enquire about retention or confirmation',
+        },
+        {
           id: 'ablauf',
           title: 'The MA\u00a035 procedure',
           paragraphs: [
-            'In Vienna, MA\u00a035 handles citizenship applications. Once an application has been lodged, the authority checks every period of residence, the income calculation and criminal-record information from several agencies. Incomplete paperwork or miscalculated income averages frequently add many months to processing times.',
+            'In Vienna, MA\u00a035 handles citizenship applications. Once an application has been lodged, the authority checks every period of residence, the income calculation and criminal-record information from several agencies. Incomplete paperwork or miscalculated income averages frequently add many months to processing.',
           ],
           list: {
             intro: 'How I support your application:',
             items: [
-              'auditing your complete residence history, 36-month income window and administrative record prior to filing',
+              'auditing your residence history, income window and administrative record before filing',
               'structuring documents and clarifying apostille, legalisation and certified-translation requirements',
-              'drafting formal legal replies when MA\u00a035 raises objections (right to be heard / Parteiengehör)',
-              'guiding you through the assurance stage (Zusicherung) and proof of release from your prior citizenship',
+              'drafting formal replies when MA\u00a035 raises objections (right to be heard / Parteiengehör)',
+              'guiding you from the assurance (Zusicherung) to proof of release from your previous citizenship',
             ],
           },
           topicKey: 'citizenship',
@@ -516,53 +554,43 @@ export const en: Dict = {
           id: 'saeumnis',
           title: 'When naturalisation stalls: delay complaints (Säumnisbeschwerde)',
           paragraphs: [
-            'Under §\u00a073\u00a0AVG, the authority is required to decide on a citizenship application within six months. Where no decision is issued, applicants may lodge a formal delay complaint (Säumnisbeschwerde) with the Vienna Administrative Court (§\u00a08\u00a0VwGVG). Filed at MA\u00a035, it gives the authority a final three-month window to issue its decision before jurisdiction transfers directly to the court.',
-            'For a delay complaint to succeed, the delay must be predominantly the authority’s responsibility, not the result of documents missing from the applicant. Where possible, I inspect the official case file beforehand to verify that your application is ready for decision.',
+            'Under §\u00a073\u00a0AVG, the authority must decide on a citizenship application within six months. Where no decision is issued, a delay complaint (Säumnisbeschwerde) may be lodged with the Vienna Administrative Court (§\u00a08\u00a0VwGVG). It is filed at MA\u00a035, which then has a final three months to decide before the case passes to the court.',
+            'A delay complaint succeeds only where the delay is predominantly the authority’s responsibility, not the result of missing documents. Where possible, I inspect the case file beforehand to confirm that your application is ready for decision.',
           ],
           topicKey: 'delay',
-          enquireLabel: 'Have a citizenship delay complaint assessed',
+          enquireLabel: 'Have a delay complaint assessed',
         },
         {
           id: 'beschwerde',
           title: 'Refusal of citizenship: administrative court appeal',
           paragraphs: [
-            'If MA\u00a035 refuses your application, you have four weeks from service of the decision to lodge an appeal with the Vienna Administrative Court. Subsequent review may be sought before the Supreme Administrative Court (VwGH) and, on constitutional grounds, the Constitutional Court (VfGH).',
+            'If MA\u00a035 refuses an application, an appeal to the Vienna Administrative Court can be lodged within four weeks of service. Further review may be sought before the Supreme Administrative Court (VwGH) and, on constitutional grounds, the Constitutional Court (VfGH).',
           ],
           topicKey: 'appeal',
-          enquireLabel: 'Challenge a negative citizenship decision',
-        },
-        {
-          id: 'feststellung',
-          title: 'Retaining and confirming Austrian citizenship',
-          paragraphs: [
-            'Voluntarily acquiring a foreign nationality normally triggers automatic loss of Austrian citizenship unless written permission to retain it (Beibehaltung) was granted beforehand (§§\u00a027 and 28\u00a0StbG). Where an individual’s citizenship status is uncertain, the authority determines it through formal declaratory proceedings.',
-            'I represent clients both in retention applications prior to foreign naturalisation and in declaratory citizenship proceedings.',
-          ],
-          topicKey: 'retention',
-          enquireLabel: 'Enquire about citizenship retention or confirmation',
+          enquireLabel: 'Challenge a citizenship decision',
         },
       ],
       faq: [
         {
-          q: 'How long does a citizenship application take in Vienna?',
-          a: 'Although the statutory decision period is six months (§\u00a073\u00a0AVG), citizenship proceedings in Vienna regularly take longer in practice, particularly if follow-up documents are requested. Submitting a thoroughly audited, complete dossier from day one is the most effective way to prevent avoidable delay.',
+          q: 'Can I obtain Austrian citizenship through investment?',
+          a: 'No. Austrian law does not grant citizenship in return for a set investment. The separate route under §\u00a010\u00a0Abs\u00a06\u00a0StbG requires extraordinary achievements in the special interest of the Republic, confirmed by the Federal Government in the individual case.',
         },
         {
-          q: 'What official fees apply to naturalisation?',
-          a: 'Both federal fees and Vienna provincial charges apply, varying according to the statutory provision under which citizenship is granted. Certificate, apostille and certified translation costs also arise. I go through the current fee rates with you at our first meeting.',
+          q: 'How long does a citizenship application take in Vienna?',
+          a: 'Although the statutory decision period is six months (§\u00a073\u00a0AVG), citizenship proceedings in Vienna regularly take longer in practice, particularly if further documents are requested. A thoroughly checked, complete file from day one is the most effective way to avoid delay.',
         },
         {
           q: 'Do I have to give up my current citizenship?',
-          a: 'As a general principle, Austrian law restricts dual citizenship upon naturalisation. MA\u00a035 first issues a conditional assurance (Zusicherung), which typically gives you two years to document your release from your previous nationality. Statutory exceptions exist where release is legally impossible or unreasonable, as well as for §\u00a058c StbG declarations.',
+          a: 'As a general principle, Austrian law restricts dual citizenship on naturalisation. MA\u00a035 first issues a conditional assurance (Zusicherung), which typically gives you two years to document your release from your previous nationality. Statutory exceptions exist where release is impossible or unreasonable, and for §\u00a058c StbG declarations.',
         },
         {
-          q: 'When does a delay complaint (Säumnisbeschwerde) make sense?',
-          a: 'Once six months have passed since your application reached MA\u00a035 without a decision. Whether filing immediately helps your case depends on whether all required documents are already on file.',
+          q: 'What official fees apply to naturalisation?',
+          a: 'Both federal fees and Vienna provincial charges apply, depending on the provision under which citizenship is granted. Certificate, apostille and certified translation costs also arise. I give you the current rates at our first meeting.',
         },
       ],
       cta: {
-        title: 'Planning to apply for citizenship or waiting on MA\u00a035?',
-        text: 'I review your documents and give you a reliable assessment of your next steps.',
+        title: 'Planning naturalisation, or to keep your Austrian citizenship?',
+        text: 'I review your position in confidence and tell you which route is legally open to you.',
       },
     },
   },
@@ -570,12 +598,12 @@ export const en: Dict = {
   about: {
     eyebrow: 'About',
     h1: 'Dr. Metin Akyürek',
-    lead: 'Austrian lawyer in Vienna focusing on immigration, residence and citizenship law.',
+    lead: 'Austrian lawyer in Vienna advising private clients and companies on residence, relocation and citizenship.',
     portraitAlt: 'Dr. Metin Akyürek, lawyer in Vienna, smiling in a navy jacket',
     intro: [
       'I have practised as an independent lawyer in Vienna since 2013 and have run my practice as Akyürek Rechtsanwalts GmbH since 2026. My work centres on Austrian public law, in particular residence rights and Austrian citizenship.',
       'Before my admission to the bar, I served as a university assistant in the Department of Public Law at the University of Salzburg and as a clerk (Schriftführer) at Austria’s Constitutional Court in Vienna. My time at the Constitutional Court showed me first-hand how authorities and the highest courts assess public-law cases. I bring that insight to every case today.',
-      'I also advise international companies, founders and employers on business establishment in Austria and work-residence permits for key personnel.',
+      'I advise internationally mobile individuals and their families as well as companies that are establishing themselves in Austria or employ executives from outside the EU.',
     ],
     focusTitle: 'Areas of focus',
     focus: [
@@ -626,8 +654,8 @@ export const en: Dict = {
         text: 'I verify service dates, documentary evidence and administrative reasoning closely, because procedural details often decide outcomes.',
       },
       {
-        title: 'Plain language',
-        text: 'I explain each legal step without jargon, so you can follow every decision.',
+        title: 'Discretion',
+        text: 'What you tell me is protected by legal professional secrecy. Information goes only to people you authorise.',
       },
     ],
     languagesTitle: 'Languages',
@@ -638,21 +666,21 @@ export const en: Dict = {
     membershipText:
       'Member of the Vienna Bar Association (Rechtsanwaltskammer Wien), governed by the Austrian Lawyers’ Act (RAO) and the Guidelines for the Practice of the Legal Profession (RL-BA).',
     cta: {
-      title: 'Let’s discuss your case',
-      text: 'In the initial consultation we look at your situation and agree on the concrete next steps.',
+      title: 'Let’s discuss your plans',
+      text: 'In our first meeting we clarify your goal, the legal route to it and the timeline.',
     },
   },
 
   contact: {
     meeting:
-      'Describe your situation briefly and feel free to ask about the fee for an initial consultation. Submitting this form does not yet book a fixed slot; our office will reply promptly to arrange an appointment.',
+      'Outline your plans briefly. Submitting this form does not yet book a fixed slot; the office will reply to arrange a meeting at the office or by video call.',
     preview: 'Preview mode: you can test validation on this form. No enquiry is transmitted to the firm.',
     eyebrow: 'Contact',
-    h1: 'Your initial consultation in Vienna',
-    lead: 'At our first meeting we assess where your case stands, check which documents are still needed and define your next steps.',
-    deadlineHint: 'Has a decision already been served with an appeal deadline running? Please call the office directly:',
+    h1: 'Arrange a consultation',
+    lead: 'In our first meeting we clarify your goal, the legal routes to Austria and the timeline. Everything you tell me is covered by legal professional secrecy.',
+    deadlineHint: 'Has a decision been served on you with a deadline running? Then please call the office directly:',
     detailsTitle: 'Office details',
-    formTitle: 'Request a consultation',
+    formTitle: 'Send an enquiry',
     mapTitle: 'Directions',
   },
 
@@ -665,23 +693,24 @@ export const en: Dict = {
     topic: 'Your matter',
     topicChoose: 'Please select a topic',
     topics: [
-      { key: 'permit', label: 'Residence permit (first application or renewal)' },
+      { key: 'private', label: 'Private clients: residence without employment' },
       { key: 'family', label: 'Family reunification' },
-      { key: 'rwr', label: 'Red-White-Red\u00a0Card and skilled workers' },
-      { key: 'business', label: 'Businesses, setting up in Austria and posting staff' },
+      { key: 'rwr', label: 'Executives and specialists (Red-White-Red\u00a0Card, EU Blue Card, ICT)' },
+      { key: 'business', label: 'Companies: establishment, postings, ongoing support' },
       { key: 'citizenship', label: 'Austrian citizenship and naturalisation' },
-      { key: 'delay', label: 'Long wait / delay complaint (MA\u00a035)' },
-      { key: 'appeal', label: 'Appeal against a negative decision' },
       { key: 'retention', label: 'Retention or confirmation of Austrian citizenship' },
+      { key: 'permit', label: 'Renewal or change of a residence permit' },
+      { key: 'delay', label: 'Long wait / delay complaint' },
+      { key: 'appeal', label: 'Appeal against a decision' },
       { key: 'other', label: 'Other public-law enquiry' },
     ],
     topicPrefilledHint: 'Topic pre-selected based on the service you chose.',
-    deliveryDate: 'Delivery date of the decision',
+    deliveryDate: 'Delivery date of a decision',
     deliveryDateHint: 'If you have received a written decision, the delivery date determines when the appeal window closes.',
     language: 'Consultation language',
     languages: ['German', 'English', 'Turkish'],
-    message: 'How can I help you?',
-    messageHint: 'A few sentences are enough. Please note any running deadline and bring your documents to the meeting itself.',
+    message: 'What does your matter concern?',
+    messageHint: 'A few sentences are enough. Please do not send documents yet; we will go through them at the meeting.',
     consent: 'Data protection',
     consentText:
       'I agree to the processing of my details in order to answer my enquiry. Full information is set out in the <a href="{privacy}">privacy policy</a>.',

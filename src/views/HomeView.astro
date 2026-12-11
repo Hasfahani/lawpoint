@@ -1,22 +1,18 @@
 ---
 /**
- * Homepage – section order fixed by the design system (research/notes.md):
- * Hero · Facts · Situations · Deadline band · About + career · Process · Costs · (Team, off) · FAQ · Location
+ * Homepage – positioned for private clients, families and companies (research/notes.md, "Repositioning 2026-12-11"):
+ * Hero · Facts · Clients · Courts (dark band) · About + career · Mandate process + discretion · Fees · FAQ · Office
  *
- * Credentials appear in full only in the navy band; the hero caption and the About block
- * carry a short version.
+ * One primary action throughout ("arrange a consultation"); the phone is offered as a quiet text link.
  */
 import { Image } from 'astro:assets';
 import ContactBlock from '../components/ContactBlock.astro';
 import CtaButton from '../components/CtaButton.astro';
-import DeadlineBand from '../components/DeadlineBand.astro';
 import FactStrip from '../components/FactStrip.astro';
 import Faq from '../components/Faq.astro';
 import Hero from '../components/Hero.astro';
-import Icon from '../components/Icon.astro';
 import MapConsent from '../components/MapConsent.astro';
 import PhotoCredit from '../components/PhotoCredit.astro';
-import PracticeAreaCard from '../components/PracticeAreaCard.astro';
 import { firm } from '../data/firm';
 import { photos } from '../data/photos';
 import ProcessSteps from '../components/ProcessSteps.astro';
@@ -24,7 +20,7 @@ import Section from '../components/Section.astro';
 import Tbc from '../components/Tbc.astro';
 import TeamSection from '../components/TeamSection.astro';
 import { t, type Locale } from '../i18n';
-import { absoluteUrl, contactForTopic, pathFor } from '../i18n/routes';
+import { absoluteUrl, pathFor } from '../i18n/routes';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { HERO_MOBILE_MEDIA, heroPortrait, heroPortraitMobile } from '../lib/images';
 import { buildSchema } from '../lib/schema';
@@ -68,33 +64,49 @@ const schema = buildSchema({
   <!-- 1b Checkable facts -->
   <FactStrip locale={locale} />
 
-  <!-- 2 Situations -->
-  <Section id="schwerpunkte" tone="paper" eyebrow={h.situations.eyebrow} title={h.situations.title} intro={h.situations.intro}>
-    <ul class="cards" role="list">
+  <!-- 2 Client groups: three columns divided by hairlines, no tiles or icons -->
+  <Section id="mandanten" tone="paper" eyebrow={h.clients.eyebrow} title={h.clients.title} intro={h.clients.intro}>
+    <ul class="clients" role="list">
       {
-        h.situations.items.map((item) => (
-          <li class:list={{ 'cards__featured': item.featured }}>
-            <PracticeAreaCard
-              title={item.title}
-              text={item.text}
-              note={item.note}
-              figure={item.figure}
-              featured={item.featured}
-              icon={item.icon}
-              href={pathFor(locale, `practice/${item.practice}`, item.anchor)}
-              enquireHref={contactForTopic(locale, item.topicKey)}
-              enquireLabel={item.enquireLabel}
-            />
+        h.clients.groups.map((g) => (
+          <li class="client">
+            <h3 class="client__title">{g.title}</h3>
+            <p class="client__text">{g.text}</p>
+            <ul class="client__items" role="list">
+              {g.items.map((item) => <li>{item}</li>)}
+            </ul>
+            <p class="client__links">
+              <a href={pathFor(locale, `practice/${g.practice}`, g.anchor)}>{g.linkLabel} <span aria-hidden="true">→</span></a>
+            </p>
           </li>
         ))
       }
     </ul>
   </Section>
 
-  <!-- 2b Deadline band, right after the situations (the featured card is the Bescheid case) -->
-  <DeadlineBand locale={locale} />
+  <!-- 3 Courts: the Constitutional Court background as the firm's distinguishing strength -->
+  <Section id="verfahren" tone="navy">
+    <div class="courts">
+      <div class="courts__lead">
+        <span class="eyebrow">{h.courts.eyebrow}</span>
+        <h2 id="verfahren-titel">{h.courts.title}</h2>
+        <p class="courts__text">{h.courts.text}</p>
+        <p class="courts__link"><a href={pathFor(locale, 'practice/fremdenrecht', 'beschwerde')}>{h.courts.link} <span aria-hidden="true">→</span></a></p>
+      </div>
+      <ol class="courts__list" role="list">
+        {
+          h.courts.courts.map((c) => (
+            <li>
+              <span class="courts__name">{c.name}</span>
+              <span class="courts__what">{c.text}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </Section>
 
-  <!-- 3 About and career: architecture of the firm's building + verifiable career steps -->
+  <!-- 4 About and career: the firm's Otto Wagner building beside the dated career steps -->
   <Section id="ueber-mich" tone="paper">
     <div class="about">
       <div class="about__media">
@@ -151,36 +163,23 @@ const schema = buildSchema({
     </div>
   </Section>
 
-  <!-- 4 Process: navy band, steps beside the checklist of what to bring (lowers the effort of the first meeting) -->
-  <Section id="ablauf" tone="navy" eyebrow={h.process.eyebrow} title={h.process.title} intro={h.process.intro}>
+  <!-- 5 How a mandate runs, beside the discretion panel -->
+  <Section defer id="ablauf" tone="stone" eyebrow={h.process.eyebrow} title={h.process.title} intro={h.process.intro}>
     <div class="process">
       <ProcessSteps steps={h.process.steps} />
-      <div class="bring">
-        <h3>{h.process.bringTitle}</h3>
-        <ul class="bring__list" role="list">
-          {
-            h.process.bring.map((b) => (
-              <li>
-                <Icon name="check" size={20} />
-                <span>{b}</span>
-              </li>
-            ))
-          }
+      <aside class="discretion on-navy" aria-labelledby="diskretion-titel">
+        <h3 id="diskretion-titel">{h.process.discretionTitle}</h3>
+        <ul class="discretion__list" role="list">
+          {h.process.discretion.map((b) => <li>{b}</li>)}
         </ul>
-        <p class="bring__note">{h.process.bringNote}</p>
-      </div>
+        <p class="discretion__note">{h.process.discretionNote}</p>
+      </aside>
     </div>
   </Section>
 
-  <!-- 5 Costs: shown openly, before anyone has to ask (unknown cost is a main reason not to contact a lawyer) -->
-  <Section defer id="kosten" tone="stone" eyebrow={h.costs.eyebrow} title={h.costs.title} intro={h.costs.intro}>
+  <!-- 6 Fees: terms of engagement, set as ruled columns -->
+  <Section defer id="kosten" tone="paper" eyebrow={h.costs.eyebrow} title={h.costs.title} intro={h.costs.intro}>
     <ul class="fees" role="list">
-      <li class="fee fee--first on-navy">
-        <p class="fee__label">{h.costs.firstMeetingLabel}</p>
-        <p class="fee__text">{h.costs.firstMeeting}</p>
-        <Tbc locale={locale} note={h.costs.tbcNote} />
-        <a class="fee__cta" href={pathFor(locale, 'contact', 'anfrage')}>{d.ui.appointment} <span aria-hidden="true">→</span></a>
-      </li>
       {
         h.costs.models.map((m) => (
           <li class="fee">
@@ -190,31 +189,29 @@ const schema = buildSchema({
         ))
       }
     </ul>
-    <p class="fees__note">{h.costs.fees}</p>
+    <p class="fees__note">{h.costs.fees} <Tbc locale={locale} note={h.costs.tbcNote} /></p>
   </Section>
 
   <!-- (optional) Team – switched off via FEATURES.team -->
   <TeamSection />
 
   <!-- 7 FAQ -->
-  <Section defer split asideLast id="fragen" tone="paper" eyebrow={d.ui.faqEyebrow} title={d.ui.faqTitle}>
+  <Section defer split asideLast id="fragen" tone="stone" eyebrow={d.ui.faqEyebrow} title={d.ui.faqTitle}>
     <Fragment slot="aside">
       <div class="faq-aside">
         <p class="faq-aside__title">{h.faqAside.title}</p>
         <p class="faq-aside__text">{h.faqAside.text}</p>
-        <div class="btn-row faq-aside__actions">
+        <div class="faq-aside__actions">
           <CtaButton href={pathFor(locale, 'contact', 'anfrage')} icon="arrow">{d.ui.appointment}</CtaButton>
-          <CtaButton href={firm.phone.value.href} variant="secondary" icon="phone">
-            <span><span class="visually-hidden">{d.ui.call}: </span>{firm.phone.value.display}</span>
-          </CtaButton>
+          <a class="faq-aside__call" href={firm.phone.value.href}><span class="visually-hidden">{d.ui.call}: </span>{firm.phone.value.display}</a>
         </div>
       </div>
     </Fragment>
     <Faq items={h.faq} note={d.ui.faqNote} />
   </Section>
 
-  <!-- 8 Location & contact -->
-  <Section id="kontakt" tone="stone" eyebrow={h.location.eyebrow} title={h.location.title} intro={h.location.intro}>
+  <!-- 8 Office -->
+  <Section id="kontakt" tone="paper" eyebrow={h.location.eyebrow} title={h.location.title} intro={h.location.intro}>
     <div class="location">
       <div class="location__info">
         <ContactBlock locale={locale} />
@@ -229,46 +226,132 @@ const schema = buildSchema({
 </BaseLayout>
 
 <style>
-  .cards {
+  /* Client groups: ruled columns */
+  .clients {
     display: grid;
-    gap: var(--s-4);
+    gap: var(--s-7);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  /* 1 featured + 4: tablet = featured full width over a 2 × 2 grid;
-     desktop = featured spans two rows on the left, 2 × 2 on the right. */
-  @media (min-width: 40rem) {
-    .cards {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (min-width: 56rem) {
+    .clients {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
     }
-    .cards__featured {
-      grid-column: 1 / -1;
+
+    .client {
+      padding-inline: clamp(1.5rem, 3vw, 2.75rem);
+      border-inline-start: 1px solid var(--c-line);
     }
+
+    .client:first-child {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+
+    .client:last-child {
+      padding-inline-end: 0;
+    }
+  }
+
+  .client {
+    display: flex;
+    flex-direction: column;
+    padding-block-start: var(--s-5);
+    border-block-start: 1px solid var(--c-line);
+  }
+
+  .client__title {
+    font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.85rem);
+    font-weight: 400;
+  }
+
+  .client__text {
+    margin-block-start: var(--s-3);
+    color: var(--c-muted);
+  }
+
+  .client__items {
+    margin: var(--s-5) 0 0;
+    padding: 0;
+    list-style: none;
+    border-block-end: 1px solid var(--c-line);
+  }
+
+  .client__items li {
+    padding-block: 0.7rem;
+    border-block-start: 1px solid var(--c-line);
+    color: var(--c-ink);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .client__links {
+    margin-block-start: auto;
+    padding-block-start: var(--s-5);
+    font-weight: 600;
+  }
+
+  .client__links a {
+    color: var(--c-navy);
+    text-decoration-color: var(--c-brass-light);
+  }
+
+  /* Courts: statement left, the four courts as a ruled list right */
+  .courts {
+    display: grid;
+    gap: var(--s-7);
   }
 
   @media (min-width: 64rem) {
-    .cards {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .cards__featured {
-      grid-column: 1;
-      grid-row: span 2;
+    .courts {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: clamp(3rem, 7vw, 7rem);
+      align-items: end;
     }
   }
 
-  /* Situation tiles sit on paper: stone tiles instead of white boxes */
-  .cards > li:not(.cards__featured) :global(.card) {
-    background: var(--c-stone);
-    border-color: transparent;
-    box-shadow: none;
-  }
-  .cards > li:not(.cards__featured) :global(.card:hover) {
-    border-color: var(--c-brass-light);
+  .courts__text {
+    max-width: 36rem;
+    margin-block-start: var(--s-5);
+    font-size: var(--fs-lead);
+    line-height: 1.55;
   }
 
-  /* Process: steps on the left, checklist card on the right */
+  .courts__link {
+    margin-block-start: var(--s-5);
+    font-weight: 600;
+  }
+
+  .courts__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-end: 1px solid rgb(201 164 92 / 0.35);
+  }
+
+  .courts__list li {
+    display: grid;
+    gap: 0.2rem;
+    padding-block: 1.1rem;
+    border-block-start: 1px solid rgb(201 164 92 / 0.35);
+  }
+
+  .courts__name {
+    color: var(--c-on-navy);
+    font-family: var(--ff-serif);
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+
+  .courts__what {
+    color: var(--c-on-navy-muted);
+    font-size: 1rem;
+  }
+
+  /* Process: steps on the left, the discretion panel on the right */
   .process {
     display: grid;
     gap: var(--s-7);
@@ -287,138 +370,85 @@ const schema = buildSchema({
     }
   }
 
-  /* What to bring: a light card on the navy band */
-  .bring {
-    padding: var(--s-6);
-    background: var(--c-paper);
-    border-radius: var(--radius);
-    color: var(--c-ink);
+  .discretion {
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    background: var(--c-deep);
+    color: var(--c-on-navy-muted);
   }
 
-  .bring h3 {
-    color: var(--c-navy);
-    font-size: 1.35rem;
-    line-height: 1.25;
+  .discretion h3 {
+    color: var(--c-on-navy);
+    font-size: 1.6rem;
+    font-weight: 400;
   }
 
-  .bring__list {
-    display: grid;
-    gap: var(--s-3);
+  .discretion__list {
     margin: var(--s-4) 0 0;
     padding: 0;
     list-style: none;
   }
 
-  @media (min-width: 48rem) and (max-width: 63.999rem) {
-    .bring__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: var(--s-7);
-    }
-  }
-
-  .bring__list li {
-    display: grid;
-    grid-template-columns: 1.25rem 1fr;
-    gap: var(--s-3);
+  .discretion__list li {
+    padding-block: 0.75rem;
+    border-block-start: 1px solid rgb(201 164 92 / 0.35);
     font-size: 1.0625rem;
+    line-height: 1.45;
   }
 
-  .bring__list :global(svg) {
-    margin-block-start: 0.25rem;
-    color: var(--c-brass);
-  }
-
-  .bring__note {
-    margin-block-start: var(--s-5);
+  .discretion__note {
+    margin-block-start: var(--s-4);
     padding-block-start: var(--s-4);
-    border-block-start: 1px solid var(--c-line);
-    color: var(--c-muted);
-    font-size: 1rem;
+    border-block-start: 1px solid rgb(201 164 92 / 0.35);
+    font-size: 0.97rem;
   }
 
-  /* Costs: the first meeting as a navy card, then the three fee models */
+  /* Fees: three ruled columns */
   .fees {
     display: grid;
-    gap: var(--s-4);
+    gap: var(--s-5);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  @media (min-width: 40rem) {
+  @media (min-width: 48rem) {
     .fees {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 72rem) {
-    .fees {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 4vw, 3.5rem);
     }
   }
 
   .fee {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-2);
-    padding: var(--s-6) var(--s-5);
-    background: var(--c-white);
-    border: 1px solid var(--c-line);
-    border-radius: var(--radius);
+    padding-block-start: var(--s-5);
+    border-block-start: 1px solid var(--c-navy);
   }
 
   .fee h3 {
-    font-size: 1.3rem;
+    font-size: 1.5rem;
+    font-weight: 400;
   }
 
   .fee p {
+    margin-block-start: var(--s-3);
     color: var(--c-muted);
-    font-size: 1.0625rem;
-  }
-
-  .fee--first {
-    background: var(--c-navy);
-    border-color: var(--c-navy);
-  }
-
-  .fee--first .fee__label {
-    color: var(--c-brass-light);
-    font-size: var(--fs-eyebrow);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .fee--first .fee__text {
-    color: var(--c-on-navy-muted);
-  }
-
-  .fee__cta {
-    margin-block-start: auto;
-    padding-block-start: var(--s-3);
-    color: var(--c-on-navy);
-    font-weight: 600;
   }
 
   .fees__note {
     max-width: var(--measure);
-    margin-block-start: var(--s-6);
+    margin-block-start: var(--s-7);
     color: var(--c-muted);
   }
 
-  /* FAQ side panel: catches the visitor whose question is not listed */
+  /* FAQ side panel */
   .faq-aside {
-    padding: var(--s-5);
-    background: var(--c-stone);
-    border-block-start: 3px solid var(--c-brass-light);
-    border-radius: 0 0 var(--radius) var(--radius);
+    padding-block-start: var(--s-5);
+    border-block-start: 1px solid var(--c-line);
   }
 
   .faq-aside__title {
     color: var(--c-navy);
     font-family: var(--ff-serif);
-    font-size: 1.3rem;
-    font-weight: 600;
+    font-size: 1.5rem;
     line-height: 1.25;
   }
 
@@ -428,12 +458,21 @@ const schema = buildSchema({
   }
 
   .faq-aside__actions {
-    margin-block-start: var(--s-4);
-    gap: var(--s-3);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3) var(--s-5);
+    margin-block-start: var(--s-5);
   }
 
-
-
+  .faq-aside__call {
+    display: inline-block;
+    padding-block: 0.6rem;
+    color: var(--c-navy);
+    font-weight: 600;
+    text-decoration-color: var(--c-brass-light);
+    white-space: nowrap;
+  }
 
   /* About: two photos of the firm's Otto Wagner building next to the career steps */
   .about {
@@ -499,7 +538,6 @@ const schema = buildSchema({
     color: var(--c-brass);
     font-family: var(--ff-serif);
     font-size: 1.2rem;
-    font-weight: 600;
     line-height: 1.4;
     font-variant-numeric: lining-nums;
   }
@@ -508,12 +546,13 @@ const schema = buildSchema({
     display: grid;
     gap: 0.15rem;
     color: var(--c-muted);
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.5;
   }
 
   .creds__body strong {
     color: var(--c-navy);
+    font-weight: 600;
   }
 
   @media (max-width: 29.999rem) {
@@ -528,7 +567,7 @@ const schema = buildSchema({
     font-weight: 600;
   }
 
-  /* Location */
+  /* Office */
   .location {
     display: grid;
     gap: var(--s-7);

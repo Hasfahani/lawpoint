@@ -39,8 +39,8 @@ export default defineConfig({
       fallbacks: ['Georgia', 'serif'],
       options: {
         variants: [
-          { src: [`${serif}-latin-wght-normal.woff2`], weight: '200 900', style: 'normal', unicodeRange: [LATIN], display: 'swap' },
-          { src: [`${serif}-latin-ext-wght-normal.woff2`], weight: '200 900', style: 'normal', unicodeRange: [LATIN_EXT], display: 'swap' },
+          { src: [`${serif}-latin-opsz-normal.woff2`], weight: '200 900', style: 'normal', unicodeRange: [LATIN], display: 'swap' },
+          { src: [`${serif}-latin-ext-opsz-normal.woff2`], weight: '200 900', style: 'normal', unicodeRange: [LATIN_EXT], display: 'swap' },
         ],
       },
     },

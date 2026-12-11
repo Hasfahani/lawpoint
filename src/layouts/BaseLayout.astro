@@ -2,7 +2,6 @@
 import { Font, fontData } from 'astro:assets';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import MobileCallBar from '../components/MobileCallBar.astro';
 import Seo from '../components/Seo.astro';
 import { DEMO_MODE, PRESENTATION_MODE, withBase } from '../config';
 import { locales, t, type Locale } from '../i18n';
@@ -100,7 +99,6 @@ const preloadFonts = [fontData['--font-serif']?.[0]?.src[0]?.url, fontData['--fo
     <Header locale={locale} pageKey={pageKey} />
     <main id="inhalt" tabindex="-1">
       <slot />
-      <MobileCallBar locale={locale} />
     </main>
     <Footer locale={locale} pageKey={pageKey} />
   </body>

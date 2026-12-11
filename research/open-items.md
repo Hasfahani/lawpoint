@@ -40,9 +40,11 @@ language files) and run `npm run open-items` again.
 
 ## 3. Statements in the texts
 
-1. **Costs:** Honorarmodelle und Kosten des Erstgesprächs (homepage “Kosten”, FAQ “Was kostet eine Beratung?”).
-2. **Privacy policy – 5. Kontaktaufnahme per Telefon, E-Mail oder Formular:** Auftragsverarbeitungsvertrag und Drittlandtransfer-Grundlage für Resend (USA).
-3. **Legal statements:** 23 statements (deadlines, § references, fee rules) to be checked by Dr. Akyürek – see `research/proofreading.md`.
+1. **Costs:** Honorarmodelle (homepage “Kosten”, FAQ “Was kostet eine Beratung?”).
+2. **Ways of working (homepage “Wie ein Mandat verläuft”, “Diskretion”):** meetings by video call, ongoing support for companies (Laufende Betreuung), coordination with tax advisers and relocation providers, secure document exchange on request.
+3. **New legal statements (repositioning 11.12.2026):** § 44 NAG (own income twice the § 293 ASVG rate, quota, no employment); § 10 Abs 6 StbG (special interest of the Republic, no citizenship by investment); ICT permit and EU Blue Card; family of Red-White-Red Card and Blue Card holders receive the Red-White-Red Card plus.
+4. **Privacy policy – 5. Kontaktaufnahme per Telefon, E-Mail oder Formular:** Auftragsverarbeitungsvertrag und Drittlandtransfer-Grundlage für Resend (USA).
+5. **Legal statements:** 23 statements (deadlines, § references, fee rules) to be checked by Dr. Akyürek – see `research/proofreading.md`.
 
 ## 4. Outside the data files
 

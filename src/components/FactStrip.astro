@@ -28,7 +28,7 @@ const f = t(locale).home.facts;
 
 <style>
   .facts {
-    background: var(--c-white);
+    background: var(--c-paper);
     border-block-end: 1px solid var(--c-line);
   }
 
@@ -49,18 +49,19 @@ const f = t(locale).home.facts;
   /* 2 × 2 on phones: hairline between the columns and between the rows */
   .facts__list li:nth-child(even) {
     padding-inline-start: 0.9rem;
-    border-inline-start: 1px solid var(--c-stone);
+    border-inline-start: 1px solid var(--c-line);
   }
 
   .facts__list li:nth-child(n + 3) {
-    border-block-start: 1px solid var(--c-stone);
+    border-block-start: 1px solid var(--c-line);
   }
 
   .facts__value {
     color: var(--c-navy);
     font-family: var(--ff-serif);
-    font-size: 1.35rem;
-    font-weight: 600;
+    font-size: clamp(1.2rem, 0.95rem + 1.2vw, 1.4rem);
+    font-weight: 400;
+    white-space: nowrap;
     line-height: 1.15;
     font-variant-numeric: lining-nums;
   }
@@ -78,9 +79,9 @@ const f = t(locale).home.facts;
 
     .facts__list li,
     .facts__list li:nth-child(even) {
-      padding: 1.75rem 1.5rem;
+      padding: 2rem 1.75rem;
       border-block-start: 0;
-      border-inline-start: 1px solid var(--c-stone);
+      border-inline-start: 1px solid var(--c-line);
     }
 
     .facts__list li:first-child {
@@ -89,7 +90,7 @@ const f = t(locale).home.facts;
     }
 
     .facts__value {
-      font-size: 1.75rem;
+      font-size: 1.9rem;
     }
 
     .facts__label {

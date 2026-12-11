@@ -1,4 +1,4 @@
-import type { IconName, PracticeKey } from '../data/practice-areas';
+import type { PracticeKey } from '../data/practice-areas';
 
 /**
  * Shape of a language file. Every language file must provide all keys;
@@ -20,6 +20,7 @@ export interface FaqItem {
 }
 
 export type TopicKey =
+  | 'private'
   | 'permit'
   | 'family'
   | 'rwr'
@@ -116,18 +117,15 @@ export interface Dict {
 
   home: {
     hero: {
-      /** Practice-area line above the H1 (part of the H1 for search engines). */
+      /** Small line above the H1 (firm and place). */
       eyebrow: string;
-      /** Outcome-focused headline, no soft hyphens: must not break inside a word. */
+      /** Headline: who the firm is for. German compounds carry manual soft hyphens. */
       h1: string;
       lead: string;
-      /** Short caption next to / under the portrait. */
+      /** Name and one-line career note beside / on the portrait. */
       caption: { name: string; line: string };
-      reassurance: {
-        confidential: string;
-        languages: string;
-      };
-      feeLink: string;
+      /** Text before the phone number in the quiet second action ("or call …"). */
+      callLabel: string;
       portraitAlt: string;
     };
     aboutCard: {
@@ -139,35 +137,32 @@ export interface Dict {
       label: string;
       items: Array<{ value: string; label: string }>;
     };
-    deadline: {
-      title: string;
-      text: string;
-      call: string;
-      more: string;
-    };
-    situations: {
+    /** The three client groups the practice serves. */
+    clients: {
       eyebrow: string;
       title: string;
       intro: string;
-      /** The first item with `featured` is shown larger (deadline case). */
-      items: Array<{
+      groups: Array<{
         title: string;
         text: string;
-        note?: string;
-        /** Large key figure on the featured tile, e.g. the usual appeal period. */
-        figure?: { value: string; label: string };
-        featured?: boolean;
+        items: string[];
         practice: PracticeKey;
         anchor: string;
         topicKey: TopicKey;
-        enquireLabel: string;
-        icon: IconName;
+        linkLabel: string;
       }>;
+    };
+    /** Proceedings before the courts, framed through the Constitutional Court background. */
+    courts: {
+      eyebrow: string;
+      title: string;
+      text: string;
+      courts: Array<{ name: string; text: string }>;
+      link: string;
     };
     credentials: {
       title: string;
-      /** HTML in `text` */
-      /** `year`: large key date shown above the label */
+      /** HTML in `text`; `year` is the key date shown beside the label */
       items: Array<{ year: string; label: string; text: string }>;
       sourceNote: string;
     };
@@ -176,9 +171,9 @@ export interface Dict {
       title: string;
       intro: string;
       steps: Array<{ title: string; text: string }>;
-      bringTitle: string;
-      bring: string[];
-      bringNote: string;
+      discretionTitle: string;
+      discretion: string[];
+      discretionNote: string;
     };
     costs: {
       eyebrow: string;
@@ -186,9 +181,6 @@ export interface Dict {
       intro: string;
       models: Array<{ title: string; text: string }>;
       fees: string;
-      firstMeeting: string;
-      /** Label of the highlighted first-meeting card */
-      firstMeetingLabel: string;
       tbcNote: string;
     };
     about: {

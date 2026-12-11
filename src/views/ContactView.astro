@@ -2,7 +2,6 @@
 import { DEMO_MODE } from '../config';
 import ContactBlock from '../components/ContactBlock.astro';
 import ContactForm from '../components/ContactForm.astro';
-import Icon from '../components/Icon.astro';
 import MapConsent from '../components/MapConsent.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Tbc from '../components/Tbc.astro';
@@ -37,7 +36,6 @@ const schema = buildSchema({
 <BaseLayout locale={locale} pageKey="contact" title={d.pages.contact.title} description={d.pages.contact.description} schema={schema}>
   <PageHeader breadcrumbLabel={d.ui.breadcrumb} breadcrumbs={breadcrumbs} eyebrow={c.eyebrow} title={c.h1} lead={c.lead}>
     <p class="deadline">
-      <Icon name="clock" size={22} />
       <span>
         {c.deadlineHint}{' '}
         <a href={firm.phone.value.href}>{firm.phone.value.display}</a><Tbc locale={locale} show={!firm.phone.confirmed} />
@@ -71,22 +69,14 @@ const schema = buildSchema({
   .meeting { max-width: 57ch; }
   .alternatives { margin-block: .6rem 1.4rem; }
   .preview-note { font-size: .97rem; padding: .65rem 1rem; border-inline-start: 2px solid var(--c-brass); margin-block-end: 1.5rem; background: var(--c-stone); }
+  /* a quiet line for the rare urgent case, not a warning box */
   .deadline {
-    display: flex;
-    gap: var(--s-3);
-    align-items: flex-start;
     margin-block-start: var(--s-5);
-    padding: var(--s-4) var(--s-5);
-    background: var(--c-stone);
-    border-inline-start: 3px solid var(--c-brass);
-    border-radius: 0 var(--radius) var(--radius) 0;
+    padding-block-start: var(--s-4);
+    border-block-start: 1px solid var(--c-line);
     max-width: 44rem;
-  }
-
-  .deadline :global(svg) {
-    flex: none;
-    margin-block-start: 0.15rem;
-    color: var(--c-brass);
+    color: var(--c-muted);
+    font-size: var(--fs-small);
   }
 
   .deadline a {

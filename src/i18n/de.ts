@@ -20,8 +20,8 @@ export const de: Dict = {
     langSwitch: 'Sprache wählen',
     langSwitchCurrent: 'Aktuelle Sprache',
     call: 'Anrufen',
-    appointment: 'Erstgespräch anfragen',
-    appointmentShort: 'Erstgespräch',
+    appointment: 'Beratungstermin vereinbaren',
+    appointmentShort: 'Termin',
     writeEmail: 'E-Mail schreiben',
     breadcrumb: 'Navigationspfad',
     home: 'Startseite',
@@ -58,19 +58,19 @@ export const de: Dict = {
 
   pages: {
     home: {
-      title: 'Aufenthalt & Einbürgerung Wien | Dr. Metin Akyürek',
+      title: 'Aufenthalt & Staatsbürgerschaft Wien | Dr. Metin Akyürek',
       description:
-        'Rechtsanwalt in 1060 Wien für Aufenthaltstitel, Rot-Weiß-Rot-Karte, Familienzusammenführung und Staatsbürgerschaft. Vertretung vor MA\u00a035 und Gericht.',
+        'Rechtsanwalt in Wien für Privatklienten und Unternehmen: Niederlassung, Rot-Weiß-Rot-Karte, Blaue Karte EU, Familiennachzug und Staatsbürgerschaft.',
     },
     about: {
       title: 'Dr. Metin Akyürek | Rechtsanwalt in 1060 Wien',
       description:
-        'Rechtsanwalt seit 2013, zuvor Schriftführer am Verfassungsgerichtshof und Universitätsassistent in Salzburg. Fremden- und Staatsbürgerschaftsrecht.',
+        'Rechtsanwalt seit 2013, zuvor Schriftführer am Verfassungsgerichtshof und Universitätsassistent in Salzburg. Aufenthalt und Staatsbürgerschaft.',
     },
     contact: {
-      title: 'Erstgespräch in 1060 Wien | Akyürek Rechtsanwalts GmbH',
+      title: 'Beratungstermin in Wien | Akyürek Rechtsanwalts GmbH',
       description:
-        'Köstlergasse 1/23, 1060 Wien. Fragen Sie telefonisch, per E-Mail oder über das Formular nach einem Erstgespräch. Bei laufender Frist bitte anrufen.',
+        'Köstlergasse 1/23, 1060 Wien, im Otto-Wagner-Haus. Vereinbaren Sie einen vertraulichen Beratungstermin telefonisch, per E-Mail oder über das Formular.',
     },
     imprint: {
       title: 'Impressum | Akyürek Rechtsanwalts GmbH',
@@ -98,96 +98,92 @@ export const de: Dict = {
 
   home: {
     hero: {
-      eyebrow: 'Rechtsanwaltskanzlei in Wien · 1060 Mariahilf',
-      h1: 'Aufenthalt und Staats\u00adbürger\u00adschaft in Österreich',
-      lead: 'Ich prüfe Ihren Antrag, gehe Verzögerungen bei der MA\u00a035 nach und vertrete Sie vor Gericht, wenn Sie einen Bescheid anfechten möchten.',
+      eyebrow: 'Rechtsanwaltskanzlei in Wien · Otto-Wagner-Haus',
+      h1: 'Aufenthalt und Staats\u00adbürger\u00adschaft für Privatklienten und Unternehmen',
+      lead: 'Ich berate international tätige Privatpersonen, ihre Familien und Unternehmen beim Weg nach Österreich: vom passenden Aufenthaltstitel bis zur Staatsbürgerschaft und, wo nötig, vor den Höchstgerichten.',
       caption: {
         name: 'Dr. Metin Akyürek',
         line: 'Rechtsanwalt seit 2013 · zuvor Schriftführer am Verfassungsgerichtshof',
       },
-      reassurance: {
-        confidential: 'Anwaltliche Verschwiegenheit',
-        languages: 'Beratung auf Deutsch, Englisch und Türkisch',
-      },
-      feeLink: 'Was kostet das Erstgespräch?',
+      callLabel: 'oder direkt anrufen',
       portraitAlt: 'Dr. Metin Akyürek, Rechtsanwalt in Wien, im dunkelblauen Sakko vor hellem Hintergrund',
     },
 
     facts: {
       label: 'Auf einen Blick',
       items: [
-        { value: 'seit 2013', label: 'selbständiger Rechtsanwalt in Wien' },
+        { value: 'seit 2013', label: 'Rechtsanwalt in Wien' },
         { value: 'VfGH', label: 'Schriftführer am Verfassungsgerichtshof 2006–2008' },
-        { value: 'RAK Wien', label: 'Mitglied der Rechtsanwaltskammer Wien' },
-        { value: '3 Sprachen', label: 'Beratung auf Deutsch, Englisch und Türkisch' },
+        { value: 'Dr. iur.', label: 'Doktorat und Assistenz im öffentlichen Recht, Universität Salzburg' },
+        { value: 'DE · EN · TR', label: 'Beratung auf Deutsch, Englisch und Türkisch' },
       ],
     },
 
-    deadline: {
-      title: 'Läuft eine Rechtsmittelfrist?',
-      text: 'Die genaue Frist steht in der Rechtsmittelbelehrung am Ende Ihres Bescheids. Halten Sie beim Anruf bitte auch das Kuvert oder den Zustellnachweis bereit.',
-      call: 'Kanzlei anrufen',
-      more: 'Mehr zu Bescheid und Beschwerde',
-    },
-
-    situations: {
-      eyebrow: 'Ihr Anliegen',
-      title: 'Was trifft auf Sie zu?',
-      intro: 'Wählen Sie Ihr Anliegen, um mehr zu erfahren, oder senden Sie gleich eine Anfrage.',
-      items: [
+    clients: {
+      eyebrow: 'Mandanten',
+      title: 'Wen ich berate',
+      intro: 'Die meisten Mandate betreffen Menschen, die ihren Lebensmittelpunkt nach Österreich verlegen, und die Unternehmen, die sie hierher holen.',
+      groups: [
         {
-          title: 'Bescheid erhalten: Was ist jetzt zu tun?',
-          text: 'Gegen einen ablehnenden Bescheid ist Beschwerde an das Verwaltungsgericht möglich. Die Frist beträgt meist vier Wochen ab Zustellung.',
-          note: 'Bewahren Sie den Bescheid samt Kuvert auf, weil das Zustelldatum den Fristlauf bestimmt.',
-          figure: { value: '4 Wochen', label: 'übliche Beschwerdefrist ab Zustellung' },
-          featured: true,
+          title: 'Privatklienten und Familien',
+          text: 'Für Menschen, die von eigenem Vermögen oder Einkommen leben und mit ihrer Familie nach Österreich ziehen.',
+          items: [
+            'Niederlassung ohne Erwerbstätigkeit (§\u00a044\u00a0NAG)',
+            'Familiennachzug für Ehepartner und Kinder',
+            'Daueraufenthalt EU nach fünf Jahren',
+            'Staatsbürgerschaft und ihre Beibehaltung',
+          ],
           practice: 'fremdenrecht',
-          anchor: 'beschwerde',
-          topicKey: 'appeal',
-          enquireLabel: 'Bescheid prüfen lassen',
-          icon: 'letter',
+          anchor: 'privat',
+          topicKey: 'private',
+          linkLabel: 'Mehr für Privatklienten',
         },
         {
-          title: 'Aufenthaltstitel beantragen oder verlängern',
-          text: 'Ich kläre mit Ihnen, welcher Titel zu Ihrer Lebenssituation passt und welche Nachweise die Behörde verlangt.',
-          practice: 'fremdenrecht',
-          anchor: 'aufenthaltstitel',
-          topicKey: 'permit',
-          enquireLabel: 'Anfrage zum Aufenthaltstitel',
-          icon: 'permit',
-        },
-        {
-          title: 'Familie nach Österreich holen',
-          text: 'Familienzusammenführung zu österreichischen Staatsbürgern, EWR-Bürgern und Drittstaatsangehörigen.',
-          practice: 'fremdenrecht',
-          anchor: 'familie',
-          topicKey: 'family',
-          enquireLabel: 'Anfrage zur Familienzusammenführung',
-          icon: 'family',
-        },
-        {
-          title: 'Rot-Weiß-Rot-Karte und Unternehmen',
-          text: 'Zulassung von Fachkräften, Arbeitgeberwechsel, Betriebsansiedelung und grenzüberschreitende Entsendung.',
+          title: 'Führungskräfte und Spezialisten',
+          text: 'Für Geschäftsführer, Führungskräfte und Fachleute, die ein Unternehmen nach Österreich holt oder die hier selbst gründen.',
+          items: [
+            'Rot-Weiß-Rot-Karte, auch für besonders Hochqualifizierte',
+            'Blaue Karte EU',
+            'Konzerninterne Versetzung (Aufenthaltsbewilligung ICT)',
+            'Selbständige Schlüsselkräfte und Start-up-Gründer',
+          ],
           practice: 'fremdenrecht',
           anchor: 'rot-weiss-rot-karte',
           topicKey: 'rwr',
-          enquireLabel: 'Anfrage für Fachkräfte & Arbeitgeber',
-          icon: 'work',
+          linkLabel: 'Mehr für Führungskräfte',
         },
         {
-          title: 'Einbürgerung und lange Wartezeiten',
-          text: 'Voraussetzungen der Staatsbürgerschaft, Begleitung vor der MA\u00a035 und Säumnisbeschwerde bei Untätigkeit.',
-          practice: 'staatsbuergerschaft',
-          anchor: 'saeumnis',
-          topicKey: 'citizenship',
-          enquireLabel: 'Anfrage zur Staatsbürgerschaft',
-          icon: 'citizenship',
+          title: 'Unternehmen',
+          text: 'Für Unternehmen, die sich in Österreich ansiedeln oder regelmäßig Personal aus Drittstaaten beschäftigen.',
+          items: [
+            'Ansiedelung, Zweigniederlassung und Tochtergesellschaft',
+            'Entsendung von Personal nach Österreich',
+            'Koordinierte Verfahren für Beschäftigte und ihre Familien',
+            'Laufende Betreuung mit einem festen Ansprechpartner',
+          ],
+          practice: 'fremdenrecht',
+          anchor: 'unternehmen',
+          topicKey: 'business',
+          linkLabel: 'Mehr für Unternehmen',
         },
       ],
     },
 
+    courts: {
+      eyebrow: 'Verfahren',
+      title: 'Vertretung bis zu den Höchstgerichten',
+      text: 'Verzögert eine Behörde das Verfahren oder lehnt sie einen Antrag ab, vertrete ich Sie vor dem Verwaltungsgericht und, wo nötig, vor dem Verwaltungsgerichtshof und dem Verfassungsgerichtshof. Nach welchen Maßstäben ein Höchstgericht prüft, kenne ich aus meinen Jahren als Schriftführer am Verfassungsgerichtshof.',
+      courts: [
+        { name: 'Verwaltungsgericht Wien', text: 'Beschwerden gegen Bescheide der MA\u00a035 und Säumnisbeschwerden' },
+        { name: 'Bundesverwaltungsgericht', text: 'Beschwerden gegen Bescheide des BFA' },
+        { name: 'Verwaltungsgerichtshof', text: 'Revision gegen Erkenntnisse der Verwaltungsgerichte' },
+        { name: 'Verfassungsgerichtshof', text: 'Beschwerde wegen Verletzung verfassungsgesetzlich gewährleisteter Rechte' },
+      ],
+      link: 'Mehr zu Beschwerde und Säumnisbeschwerde',
+    },
+
     credentials: {
-      title: 'Erfahrung, die Sie nachprüfen können',
+      title: 'Werdegang',
       items: [
         {
           year: '2003',
@@ -202,7 +198,7 @@ export const de: Dict = {
         {
           year: '2007',
           label: 'Fachpublikation',
-          text: '<a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener">Beitrag zur Rechtsstellung drittstaatsangehöriger Familienmitglieder</a>, Zeitschrift für öffentliches Recht, 2007',
+          text: '<a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener">Beitrag zur Rechtsstellung drittstaatsangehöriger Familienmitglieder</a>, Zeitschrift für öffentliches Recht 62 (2007)',
         },
         {
           year: 'seit 2013',
@@ -214,60 +210,57 @@ export const de: Dict = {
     },
 
     process: {
-      eyebrow: 'Ablauf',
-      title: 'So arbeiten wir zusammen',
-      intro: 'Von der ersten Anfrage bis zur Vertretung wissen Sie jederzeit, wo Ihr Verfahren steht.',
+      eyebrow: 'Zusammenarbeit',
+      title: 'Wie ein Mandat verläuft',
+      intro: 'Sie haben einen Ansprechpartner, von der ersten Besprechung bis zur Entscheidung der Behörde.',
       steps: [
         {
-          title: 'Anfrage',
-          text: 'Sie schildern Ihr Anliegen telefonisch, per E-Mail oder über das Formular. Geben Sie bitte gleich bekannt, ob eine Frist läuft.',
+          title: 'Vertrauliches Erstgespräch',
+          text: 'In der Kanzlei oder per Videocall. Wir besprechen Ihr Ziel, Ihren Zeitrahmen und die Lage Ihrer Familie oder Ihres Unternehmens.',
         },
         {
-          title: 'Prüfung der Unterlagen',
-          text: 'Ich sichte Bescheide, Anträge und Behördenschreiben und kläre, welche Fristen gelten und welche Dokumente noch fehlen.',
+          title: 'Strategie und Honorar',
+          text: 'Sie erhalten eine schriftliche Einschätzung: welche Wege rechtlich offenstehen, wie lange sie dauern und was das Mandat kostet.',
         },
         {
-          title: 'Einschätzung und Honorar',
-          text: 'Sie erhalten eine realistische Einschätzung Ihrer Möglichkeiten und wissen im Voraus, mit welchen Kosten Sie rechnen müssen.',
+          title: 'Vorbereitung und Antrag',
+          text: 'Ich stelle die Unterlagen zusammen und stimme mich mit Arbeitgeber, Steuerberatung oder Relocation-Dienstleister ab, bevor der Antrag eingebracht wird.',
         },
         {
-          title: 'Vertretung',
-          text: 'Ich bringe Anträge ein, verfasse Stellungnahmen sowie Beschwerden und vertrete Sie vor der Behörde und dem Verwaltungsgericht.',
+          title: 'Bis zur Entscheidung und darüber hinaus',
+          text: 'Ich verfolge das Verfahren bei der Behörde und behalte Verlängerungen, Daueraufenthalt und Staatsbürgerschaft für Sie im Blick.',
         },
       ],
-      bringTitle: 'Was Sie zum ersten Termin mitbringen sollten',
-      bring: [
-        'Reisepass und aktuellen Aufenthaltstitel',
-        'alle Schreiben und Bescheide der Behörde samt Kuvert, da das Zustelldatum die Frist bestimmt',
-        'vorhandene Nachweise zu Einkommen, Mietvertrag und Krankenversicherung',
-        'Geburts- und Heiratsurkunden samt allfälligen Übersetzungen',
+      discretionTitle: 'Diskretion',
+      discretion: [
+        'Anwaltliche Verschwiegenheit nach §\u00a09\u00a0RAO für alles, was Sie mir anvertrauen',
+        'Auskünfte über Ihr Mandat nur an Personen, die Sie dazu ermächtigen',
+        'Sichere Übermittlung von Dokumenten auf Wunsch',
+        'Beratung auf Deutsch, Englisch und Türkisch',
       ],
-      bringNote: 'Fehlt noch eine Unterlage? Kommen Sie trotzdem zum Termin. Wir besprechen gemeinsam, was nachgereicht werden kann.',
+      discretionNote: 'Für Unternehmen gilt dasselbe: Mitarbeiterdaten werden nur im Rahmen des jeweiligen Verfahrens verwendet.',
     },
 
     costs: {
       eyebrow: 'Honorar',
-      title: 'Was kostet die Beratung?',
-      intro: 'Erstgespräch, weitere Vertretung und staatliche Gebühren werden getrennt ausgewiesen.',
+      title: 'Honorar und Mandatsbedingungen',
+      intro: 'Das Honorar wird schriftlich vereinbart, bevor ich für Sie tätig werde.',
       models: [
         {
           title: 'Pauschalhonorar',
-          text: 'Ein vorab vereinbarter Fixbetrag für einen klar abgegrenzten Auftrag, etwa eine Antragstellung oder eine Bescheidbeschwerde.',
+          text: 'Für klar umrissene Mandate, etwa einen Antrag samt Vorbereitung sämtlicher Unterlagen.',
         },
         {
           title: 'Zeithonorar',
-          text: 'Abrechnung nach dem tatsächlichen Zeitaufwand zu einem vorab vereinbarten Stundensatz.',
+          text: 'Für Beratung und Verfahren, deren Umfang sich vorab nicht verlässlich abschätzen lässt, zu einem vereinbarten Stundensatz.',
         },
         {
-          title: 'Gesetzlicher Tarif',
-          text: 'Abrechnung nach dem Rechtsanwaltstarifgesetz (RATG) sowie den Allgemeinen Honorar-Kriterien (AHK).',
+          title: 'Laufende Betreuung',
+          text: 'Für Unternehmen mit wiederkehrenden Verfahren, zu vorab vereinbarten Konditionen.',
         },
       ],
-      fees: 'Staatliche Eingabe- und Verleihungsgebühren verrechnet die Behörde gesondert. Ich informiere Sie vorab über die zu erwartenden Abgaben.',
-      firstMeeting:
-        'Fragen Sie bei Ihrer Kontaktaufnahme gerne nach dem Honorar für das Erstgespräch. Im Termin klären wir Ihre Erfolgsaussichten und den Kostenrahmen einer weiteren Vertretung.',
-      firstMeetingLabel: 'Erstgespräch',
-      tbcNote: 'Honorarmodelle und Kosten des Erstgesprächs',
+      fees: 'Behördliche Gebühren und Abgaben werden gesondert verrechnet. Ich nenne sie Ihnen vorab.',
+      tbcNote: 'Honorarmodelle',
     },
 
     aboutCard: {
@@ -278,7 +271,7 @@ export const de: Dict = {
     about: {
       eyebrow: 'Über mich',
       paragraphs: [
-        'Meine Jahre an der Universität Salzburg und am Verfassungsgerichtshof prägen meine Arbeit bis heute. Ich prüfe jedes Verfahren konsequent vom Gesetz und von der Verfassung her und begleite Sie vom ersten Antrag bis zur Vertretung vor Behörden und Verwaltungsgerichten.',
+        'Meine Jahre an der Universität Salzburg und am Verfassungsgerichtshof prägen meine Arbeit bis heute: Ich prüfe jede Frage vom Gesetz und von der Verfassung her. Seit 2013 bin ich Rechtsanwalt in Wien, heute mit der Akyürek Rechtsanwalts GmbH im Otto-Wagner-Haus an der Linken Wienzeile.',
       ],
       link: 'Mehr über meinen Werdegang',
       portraitAlt: 'Porträt von Dr. Metin Akyürek',
@@ -286,40 +279,44 @@ export const de: Dict = {
 
     faq: [
       {
-        q: 'Wie lange habe ich Zeit, gegen einen Bescheid Beschwerde zu erheben?',
-        a: 'In den meisten Verfahren nach dem Niederlassungs- und Aufenthaltsgesetz (NAG) sowie dem Staatsbürgerschaftsgesetz (StbG) beträgt die Beschwerdefrist vier Wochen ab Zustellung des Bescheids (§\u00a07\u00a0Abs\u00a04\u00a0VwGVG). In bestimmten Verfahren vor dem BFA ist sie kürzer. Maßgeblich ist die Rechtsmittelbelehrung am Ende des Bescheids. Melden Sie sich bitte möglichst rasch nach Erhalt.',
+        q: 'Kann ich in Österreich leben, ohne hier zu arbeiten?',
+        a: 'Ja. Für Drittstaatsangehörige, die von eigenen Mitteln leben, kommt die Niederlassungsbewilligung „ausgenommen Erwerbstätigkeit“ in Betracht (§\u00a044\u00a0NAG). Nachzuweisen sind feste und regelmäßige eigene Einkünfte in doppelter Höhe des Richtsatzes nach §\u00a0293\u00a0ASVG, eine ortsübliche Unterkunft und voller Krankenversicherungsschutz. Der Titel ist quotenpflichtig und erlaubt keine Erwerbstätigkeit in Österreich. Der Erstantrag wird in der Regel vor der Einreise bei der österreichischen Botschaft oder dem Konsulat gestellt.',
       },
       {
-        q: 'Was kann ich tun, wenn die MA\u00a035 über meinen Antrag nicht entscheidet?',
-        a: 'Die Behörde hat grundsätzlich innerhalb von sechs Monaten zu entscheiden (§\u00a073\u00a0AVG). Ist diese Frist abgelaufen, kann Säumnisbeschwerde an das Verwaltungsgericht Wien erhoben werden (§\u00a08\u00a0VwGVG). Da die Beschwerde nur Erfolg hat, wenn die Verzögerung überwiegend auf die Behörde zurückgeht, prüfe ich zuvor den Aktenstand.',
+        q: 'Gibt es die Staatsbürgerschaft gegen eine Investition?',
+        a: 'Nein. Das österreichische Recht kennt keinen Erwerb der Staatsbürgerschaft durch eine festgelegte Investition. §\u00a010\u00a0Abs\u00a06\u00a0StbG erlaubt die Verleihung, wenn die Bundesregierung bestätigt, dass sie wegen bereits erbrachter und noch zu erwartender außerordentlicher Leistungen im besonderen Interesse der Republik liegt. Diese Bestätigung wird nur im Einzelfall erteilt; einen Rechtsanspruch darauf gibt es nicht.',
       },
       {
-        q: 'Wann muss ich meinen Aufenthaltstitel verlängern?',
-        a: 'Der Verlängerungsantrag muss vor Ablauf der Gültigkeit eingebracht werden, frühestens jedoch drei Monate davor (§\u00a024\u00a0Abs\u00a01\u00a0NAG). Mit einem rechtzeitigen Antrag halten Sie sich bis zur Entscheidung weiterhin rechtmäßig in Österreich auf. Ein verspäteter Antrag gilt grundsätzlich als Erstantrag.',
+        q: 'Wie holt ein Unternehmen eine Führungskraft aus einem Drittstaat nach Österreich?',
+        a: 'Je nach Profil über die Rot-Weiß-Rot-Karte, die Blaue Karte EU oder, bei einer Versetzung innerhalb eines Konzerns, über die Aufenthaltsbewilligung ICT. Die arbeitsmarktrechtlichen Voraussetzungen prüft in der Regel das Arbeitsmarktservice (AMS). Ich stimme Kategorie, Gehalt und Unterlagen vorab mit dem Unternehmen ab, damit der Antrag vollständig eingebracht wird.',
       },
       {
-        q: 'Brauche ich für einen Antrag bei der MA\u00a035 zwingend einen Rechtsanwalt?',
-        a: 'Nein, eine anwaltliche Vertretung ist gesetzlich nicht vorgeschrieben. Empfehlenswert ist sie vor allem dann, wenn ein Antrag abgelehnt wurde, eine Frist läuft, das Verfahren seit Monaten stillsteht oder schwierige Fragen zu Einkommen, Aufenthaltslücken oder Verwaltungsstrafen bestehen.',
+        q: 'Kann meine Familie gleich mitkommen?',
+        a: 'In vielen Fällen ja. Welche Voraussetzungen gelten, hängt vom Aufenthaltstitel des Hauptantragstellers ab. Familienangehörige von Inhabern einer Rot-Weiß-Rot-Karte erhalten etwa die Rot-Weiß-Rot-Karte plus. Ich plane die Anträge Ihrer Familie gemeinsam mit Ihrem eigenen.',
       },
       {
-        q: 'Kann ein Unternehmen eine Fachkraft aus einem Drittstaat einstellen?',
-        a: 'Ja, meist über die Rot-Weiß-Rot-Karte. Je nach Kategorie gelten unterschiedliche Kriterien, etwa für Fachkräfte in Mangelberufen, sonstige Schlüsselkräfte oder Studienabsolventen. Ob sie erfüllt sind, prüft das Arbeitsmarktservice (AMS). Ich begleite Arbeitgeber und Fachkräfte durch das gesamte Zulassungsverfahren.',
+        q: 'Kann ich die österreichische Staatsbürgerschaft behalten, wenn ich eine weitere annehme?',
+        a: 'Nur wenn die Beibehaltung vor dem Erwerb der fremden Staatsangehörigkeit bewilligt wurde (§§\u00a027 und 28\u00a0StbG). Andernfalls geht die österreichische Staatsbürgerschaft mit dem Erwerb kraft Gesetzes verloren. Der Antrag sollte daher frühzeitig vorbereitet werden.',
       },
       {
-        q: 'Wie erfahre ich, was meine Vertretung kosten wird?',
-        a: 'Wir besprechen das Honorar offen, bevor ich für Sie tätig werde. Für klar abgegrenzte Verfahrensschritte biete ich nach Möglichkeit ein Pauschalhonorar an. Behördliche Gebühren kommen gesondert hinzu.',
+        q: 'Wie lange dauert ein Verfahren?',
+        a: 'Gesetzlich hat die Behörde grundsätzlich sechs Monate Zeit (§\u00a073\u00a0AVG). In der Praxis hängt die Dauer vom Titel, von der Behörde und von der Vollständigkeit der Unterlagen ab. Entscheidet die Behörde nicht rechtzeitig, kommt eine Säumnisbeschwerde an das Verwaltungsgericht in Betracht.',
+      },
+      {
+        q: 'Wie wird das Honorar vereinbart?',
+        a: 'Schriftlich und bevor ich tätig werde: als Pauschale für klar umrissene Mandate, nach Zeitaufwand oder, für Unternehmen, als laufende Betreuung. Behördliche Gebühren kommen gesondert hinzu.',
       },
     ],
 
     faqAside: {
-      title: 'Ihre Frage ist nicht dabei?',
-      text: 'Rufen Sie an oder schildern Sie Ihr Anliegen kurz im Formular. Sie erhalten eine Rückmeldung zu den nächsten Schritten.',
+      title: 'Lieber direkt besprechen?',
+      text: 'Schreiben Sie mir kurz, worum es geht, oder rufen Sie in der Kanzlei an. Sie erhalten eine persönliche Rückmeldung.',
     },
 
     location: {
-      eyebrow: 'Standort',
-      title: 'Kanzlei in 1060 Wien',
-      intro: 'Die Kanzlei liegt im 6. Bezirk im Otto-Wagner-Haus an der Ecke Köstlergasse und Linke Wienzeile, unmittelbar beim Naschmarkt. Termine finden nach Vereinbarung statt.',
+      eyebrow: 'Kanzlei',
+      title: 'Im Otto-Wagner-Haus an der Linken Wienzeile',
+      intro: 'Die Kanzlei liegt im 6. Bezirk in Otto Wagners Haus an der Ecke Köstlergasse und Linke Wienzeile, beim Naschmarkt und wenige Gehminuten von der U4-Station Kettenbrückengasse. Besprechungen finden nach Vereinbarung statt.',
       privacyNote: 'Die Straßenkarte wird erst nach Ihrem Klick geladen.',
     },
   },
@@ -327,94 +324,115 @@ export const de: Dict = {
   practice: {
     fremdenrecht: {
       slug: 'fremden-und-aufenthaltsrecht',
-      navLabel: 'Fremden- & Aufenthaltsrecht',
+      navLabel: 'Aufenthalt & Niederlassung',
       meta: {
-        title: 'Anwalt Fremden- & Aufenthaltsrecht Wien | Dr. Akyürek',
+        title: 'Aufenthalt & Niederlassung in Österreich | Dr. Akyürek',
         description:
-          'Aufenthaltstitel, Rot-Weiß-Rot-Karte, Familienzusammenführung und Daueraufenthalt EU: Beratung und Vertretung vor MA\u00a035, BFA und Verwaltungsgericht.',
+          'Niederlassung ohne Erwerbstätigkeit, Rot-Weiß-Rot-Karte, Blaue Karte EU, ICT und Familiennachzug: Beratung für Privatklienten und Unternehmen in Wien.',
       },
       eyebrow: 'Tätigkeitsschwerpunkt',
-      h1: 'Fremden- und Aufenthaltsrecht',
-      lead: 'Wenn Sie in Österreich leben, arbeiten oder Ihre Familie nachholen möchten, kläre ich mit Ihnen den passenden Aufenthaltstitel, bereite die Unterlagen vor und vertrete Sie in Beschwerdeverfahren.',
+      h1: 'Aufenthalt und Niederlassung in Österreich',
+      lead: 'Für Privatpersonen, die nach Österreich ziehen, für Führungskräfte und Spezialisten und für die Unternehmen, die sie beschäftigen: Ich kläre den passenden Aufenthaltstitel, bereite die Unterlagen vor und vertrete Sie, falls ein Bescheid angefochten werden muss.',
       imageAlt: 'Eckturm des Otto-Wagner-Hauses Linke Wienzeile 38 mit vergoldetem Fassadenschmuck vor blauem Himmel',
-      keyFactsTitle: 'Wichtige gesetzliche Fristen im Überblick',
+      keyFactsTitle: 'Eckpunkte im Überblick',
       keyFacts: [
-        { term: 'Verlängerungsantrag (§\u00a024\u00a0Abs\u00a01\u00a0NAG)', detail: 'Vor Ablauf der Karte einbringen, frühestens drei Monate vor Gültigkeitsende.' },
-        { term: 'Entscheidungsfrist (§\u00a073\u00a0AVG)', detail: 'Grundsätzlich sechs Monate; danach kommt eine Säumnisbeschwerde in Betracht.' },
-        { term: 'Bescheidbeschwerde (§\u00a07\u00a0Abs\u00a04\u00a0VwGVG)', detail: 'Regelmäßig vier Wochen ab Zustellung; vor dem BFA teils kürzere Fristen.' },
+        { term: 'Ohne Erwerbstätigkeit (§\u00a044\u00a0NAG)', detail: 'Eigene Einkünfte in doppelter Höhe des ASVG-Richtsatzes; quotenpflichtig.' },
+        { term: 'Verlängerung (§\u00a024\u00a0Abs\u00a01\u00a0NAG)', detail: 'Vor Ablauf der Karte einbringen, frühestens drei Monate vor Gültigkeitsende.' },
         { term: 'Daueraufenthalt EU (§\u00a045\u00a0NAG)', detail: 'Nach fünf Jahren ununterbrochener Niederlassung und erfülltem Modul 2 (Deutsch B1).' },
+        { term: 'Entscheidungsfrist (§\u00a073\u00a0AVG)', detail: 'Grundsätzlich sechs Monate; danach kommt eine Säumnisbeschwerde in Betracht.' },
       ],
       sections: [
         {
-          id: 'aufenthaltstitel',
-          title: 'Aufenthaltstitel beantragen und verlängern',
+          id: 'privat',
+          title: 'Privatklienten: in Österreich leben, ohne hier zu arbeiten',
           paragraphs: [
-            'Welcher Aufenthaltstitel in Betracht kommt, richtet sich nach Ihrem Aufenthaltszweck: Erwerbstätigkeit, Familie, Ausbildung oder dauerhafte Niederlassung. In Wien führt die Magistratsabteilung 35 (MA\u00a035) die Verfahren nach dem Niederlassungs- und Aufenthaltsgesetz (NAG).',
-            'Erstanträge sind grundsätzlich vor der Einreise bei der zuständigen österreichischen Botschaft oder dem Konsulat im Ausland zu stellen. Eine Inlandsantragstellung ist nur in gesetzlich geregelten Fällen zulässig. Verlängerungsanträge müssen zwingend vor Ablauf des bestehenden Titels eingebracht werden.',
+            'Wer von eigenem Vermögen, Kapitalerträgen oder einer Pension lebt, kann als Drittstaatsangehöriger die Niederlassungsbewilligung „ausgenommen Erwerbstätigkeit“ erhalten (§\u00a044\u00a0NAG). Verlangt werden feste und regelmäßige eigene Einkünfte in doppelter Höhe des Richtsatzes nach §\u00a0293\u00a0ASVG, ein Rechtsanspruch auf eine ortsübliche Unterkunft und voller Krankenversicherungsschutz.',
+            'Der Titel ist quotenpflichtig: Pro Jahr steht nur eine begrenzte Zahl an Plätzen zur Verfügung. Der Erstantrag wird in der Regel vor der Einreise bei der österreichischen Botschaft oder dem Konsulat gestellt. Eine Erwerbstätigkeit in Österreich ist mit diesem Titel nicht erlaubt.',
           ],
           list: {
-            intro: 'Ich unterstütze Sie insbesondere bei:',
+            intro: 'Ich übernehme insbesondere:',
             items: [
-              'der Auswahl des rechtlich passenden Aufenthaltstitels',
-              'vollständig belegten Erst- und Verlängerungsanträgen',
-              'Zweckänderungen, etwa nach Studienabschluss auf eine Rot-Weiß-Rot-Karte',
-              'dem Wechsel auf den unbefristeten Titel Daueraufenthalt EU nach fünf Jahren Niederlassung',
+              'die Prüfung, ob Ihre Einkünfte den gesetzlichen Nachweis tragen',
+              'die Abstimmung mit Ihrer Steuerberatung, wenn sich Wohnsitz und Einkünfte ändern',
+              'die Antragstellung bei der Vertretungsbehörde und die Verbindung zur MA\u00a035',
+              'die Anträge Ihrer Familienangehörigen und den späteren Wechsel auf Daueraufenthalt EU',
             ],
           },
-          topicKey: 'permit',
-          enquireLabel: 'Erstgespräch zu Aufenthaltstitel anfragen',
+          topicKey: 'private',
+          enquireLabel: 'Beratungstermin für Privatklienten anfragen',
         },
         {
           id: 'familie',
-          title: 'Familienzusammenführung',
+          title: 'Familiennachzug',
           paragraphs: [
-            'Die Voraussetzungen für den Familiennachzug hängen davon ab, wer in Österreich lebt: österreichische Staatsbürger, freizügigkeitsberechtigte EWR- und Unionsbürger oder Drittstaatsangehörige mit eigenem Aufenthaltstitel.',
-            'Regelmäßig verlangt die Behörde feste und ausreichende Einkünfte, einen Rechtsanspruch auf eine ortsübliche Wohnung, vollen Krankenversicherungsschutz sowie häufig bereits vor Zuzug einen Deutsch-Nachweis. Für bestimmte Konstellationen gelten zudem jährliche Quotenplätze.',
+            'Die Voraussetzungen für den Familiennachzug hängen davon ab, wer in Österreich lebt: österreichische Staatsbürger, freizügigkeitsberechtigte EWR- und Unionsbürger oder Drittstaatsangehörige mit eigenem Aufenthaltstitel. Familienangehörige von Inhabern einer Rot-Weiß-Rot-Karte oder Blauen Karte EU erhalten in der Regel die Rot-Weiß-Rot-Karte plus.',
+            'Regelmäßig verlangt die Behörde feste und ausreichende Einkünfte, einen Rechtsanspruch auf eine ortsübliche Wohnung und vollen Krankenversicherungsschutz, in manchen Fällen auch einen Deutsch-Nachweis vor dem Zuzug. Für bestimmte Konstellationen gelten jährliche Quotenplätze.',
           ],
           note: 'Mit der Rechtsstellung drittstaatsangehöriger Familienangehöriger habe ich mich auch wissenschaftlich befasst, unter anderem in einem <a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener">Aufsatz in der Zeitschrift für öffentliches Recht</a>.',
           topicKey: 'family',
-          enquireLabel: 'Erstgespräch zur Familienzusammenführung anfragen',
+          enquireLabel: 'Beratungstermin zum Familiennachzug anfragen',
         },
         {
           id: 'rot-weiss-rot-karte',
-          title: 'Rot-Weiß-Rot-Karte und Fachkräfte',
+          title: 'Führungskräfte und Spezialisten',
           paragraphs: [
             'Über die Rot-Weiß-Rot-Karte erhalten qualifizierte Fachkräfte aus Drittstaaten kombinierten Zugang zu Aufenthalt und Arbeitsmarkt. Das Gesetz unterscheidet besonders Hochqualifizierte, Fachkräfte in Mangelberufen, sonstige Schlüsselkräfte, Studienabsolventen österreichischer Hochschulen sowie Stammmitarbeiter. Das Arbeitsmarktservice (AMS) beurteilt dabei Punkte und Gehaltsgrenzen.',
+            'Für Hochqualifizierte kommt daneben die Blaue Karte EU in Betracht. Wer innerhalb eines internationalen Konzerns als Führungskraft, Spezialist oder Trainee nach Österreich versetzt wird, erhält in der Regel eine Aufenthaltsbewilligung ICT.',
           ],
           list: {
-            intro: 'Meine Leistungen für Fachkräfte und künftige Arbeitgeber:',
+            intro: 'Für Führungskräfte, Spezialisten und ihre Arbeitgeber:',
             items: [
-              'Vorabprüfung der passenden Kategorie und der erreichbaren Punkte',
-              'Antragseinbringung durch die Fachkraft oder direkt durch den Arbeitgeber',
-              'Begleitung bei Arbeitgeberwechsel, Verlängerung und Umstieg auf die Rot-Weiß-Rot-Karte plus',
+              'Vorabprüfung von Kategorie, Punkten und Gehaltsgrenzen',
+              'Antragstellung durch die Fachkraft oder direkt durch den Arbeitgeber',
+              'Anträge der mitziehenden Familie im selben Zug',
+              'Arbeitgeberwechsel, Verlängerung und Umstieg auf die Rot-Weiß-Rot-Karte plus',
             ],
           },
           topicKey: 'rwr',
-          enquireLabel: 'Erstgespräch zur Rot-Weiß-Rot-Karte anfragen',
+          enquireLabel: 'Beratungstermin für Führungskräfte anfragen',
         },
         {
           id: 'unternehmen',
-          title: 'Für Unternehmen: Betriebsansiedelung und Entsendung',
+          title: 'Für Unternehmen: Ansiedelung, Entsendung und laufende Betreuung',
           paragraphs: [
-            'Ausländische Unternehmerinnen, Unternehmer und Gesellschaften berate ich bei der Ansiedelung in Österreich. Das umfasst die aufenthaltsrechtliche Absicherung von Gründern und Geschäftsführern ebenso wie die Gründung österreichischer Niederlassungen und die Entsendung von Personal.',
+            'Internationale Unternehmen berate ich bei der Ansiedelung in Österreich: von der aufenthaltsrechtlichen Absicherung der Gründer und Geschäftsführer über die Gründung einer Zweigniederlassung oder Tochtergesellschaft bis zur Entsendung von Personal.',
+            'Unternehmen, die regelmäßig Beschäftigte aus Drittstaaten nach Österreich holen, betreue ich auch laufend, mit einem festen Ansprechpartner für Geschäftsführung und Personalabteilung.',
           ],
           list: {
             items: [
               'Aufenthaltstitel für selbständige Schlüsselkräfte und Start-up-Gründer',
               'Gründung von Zweigniederlassungen und Tochtergesellschaften in Österreich',
               'Entsendebewilligungen und grenzüberschreitender Personaleinsatz',
-              'koordinierte Antragsverfahren für mehrere Beschäftigte',
+              'koordinierte Verfahren für mehrere Beschäftigte und ihre Familien',
             ],
           },
           topicKey: 'business',
           enquireLabel: 'Unternehmensanfrage senden',
         },
         {
+          id: 'aufenthaltstitel',
+          title: 'Verlängerung, Zweckänderung und Daueraufenthalt',
+          paragraphs: [
+            'Welcher Aufenthaltstitel in Betracht kommt, richtet sich nach dem Aufenthaltszweck: Erwerbstätigkeit, Familie, Ausbildung oder dauerhafte Niederlassung. In Wien führt die Magistratsabteilung 35 (MA\u00a035) die Verfahren nach dem Niederlassungs- und Aufenthaltsgesetz (NAG).',
+            'Erstanträge sind grundsätzlich vor der Einreise bei der zuständigen österreichischen Botschaft oder dem Konsulat zu stellen; eine Antragstellung im Inland ist nur in gesetzlich geregelten Fällen zulässig. Verlängerungsanträge müssen vor Ablauf des bestehenden Titels eingebracht werden.',
+          ],
+          list: {
+            intro: 'Ich unterstütze Sie insbesondere bei:',
+            items: [
+              'vollständig belegten Verlängerungsanträgen',
+              'Zweckänderungen, etwa nach Studienabschluss auf eine Rot-Weiß-Rot-Karte',
+              'dem Wechsel auf den unbefristeten Titel Daueraufenthalt EU nach fünf Jahren Niederlassung',
+            ],
+          },
+          topicKey: 'permit',
+          enquireLabel: 'Beratungstermin zum Aufenthaltstitel anfragen',
+        },
+        {
           id: 'wartezeit',
           title: 'Wenn die MA\u00a035 noch nicht entschieden hat',
           paragraphs: [
-            'Dauert ein Verfahren ungewöhnlich lange, sichte ich Ihr Antragsdatum, die Geschäftszahl und den bisherigen Schriftverkehr mit der Behörde. Ich kläre, ob noch Verbesserungsaufträge offen sind, wann die gesetzliche Entscheidungsfrist abläuft und ob eine Säumnisbeschwerde Ihr Verfahren beschleunigt.',
-            'Betrifft die Verzögerung Ihre Einbürgerung? Lesen Sie dazu den Abschnitt <a href="../staatsbuergerschaft/#saeumnis">Wartezeit und Säumnisbeschwerde im Staatsbürgerschaftsverfahren</a>.',
+            'Dauert ein Verfahren ungewöhnlich lange, sichte ich Antragsdatum, Geschäftszahl und den bisherigen Schriftverkehr mit der Behörde. Ich kläre, ob noch Verbesserungsaufträge offen sind, wann die gesetzliche Entscheidungsfrist abläuft und ob eine Säumnisbeschwerde das Verfahren voranbringt.',
+            'Betrifft die Verzögerung eine Einbürgerung? Lesen Sie dazu den Abschnitt <a href="../staatsbuergerschaft/#saeumnis">Wartezeit und Säumnisbeschwerde im Staatsbürgerschaftsverfahren</a>.',
           ],
           topicKey: 'delay',
           enquireLabel: 'Anfrage wegen langer Wartezeit senden',
@@ -424,34 +442,34 @@ export const de: Dict = {
           title: 'Bescheid erhalten: Beschwerde und Rechtsmittel',
           paragraphs: [
             'Über Beschwerden gegen Bescheide der MA\u00a035 entscheidet das Verwaltungsgericht Wien, über Beschwerden gegen Bescheide des Bundesamts für Fremdenwesen und Asyl (BFA) das Bundesverwaltungsgericht. Gegen deren Erkenntnisse stehen Revision an den Verwaltungsgerichtshof und Beschwerde an den Verfassungsgerichtshof offen.',
-            'Die Beschwerdefrist beträgt meist vier Wochen, in einzelnen BFA-Verfahren deutlich weniger. Bewahren Sie unbedingt das Kuvert oder den gelben Abholschein auf: Wurde das Schriftstück beim Postamt hinterlegt, beginnt die Frist regelmäßig schon mit dem ersten Tag der Abholfrist zu laufen.',
-            'Droht eine Rückkehrentscheidung, kommt der Grundrechtsabwägung nach Art\u00a08 EMRK besonderes Gewicht zu. Ihr bestehendes Privat- und Familienleben sowie Ihre berufliche Integration in Österreich müssen sorgfältig dargelegt werden.',
+            'Die Beschwerdefrist beträgt meist vier Wochen, in einzelnen BFA-Verfahren deutlich weniger. Bewahren Sie das Kuvert oder den Abholschein auf: Wurde das Schriftstück beim Postamt hinterlegt, beginnt die Frist regelmäßig schon mit dem ersten Tag der Abholfrist zu laufen.',
+            'Steht eine Rückkehrentscheidung im Raum, kommt der Abwägung nach Art\u00a08 EMRK besonderes Gewicht zu. Privat- und Familienleben sowie die berufliche Verankerung in Österreich müssen dann sorgfältig dargelegt werden.',
           ],
           topicKey: 'appeal',
-          enquireLabel: 'Bescheid jetzt prüfen lassen',
+          enquireLabel: 'Bescheid prüfen lassen',
         },
       ],
       faq: [
         {
-          q: 'Kann ich mit der Rot-Weiß-Rot-Karte den Arbeitgeber wechseln?',
-          a: 'Die Rot-Weiß-Rot-Karte ist während der ersten zwei Jahre an einen konkreten Arbeitgeber gebunden. Ein Wechsel erfordert grundsätzlich einen neuen Zulassungsantrag, bevor Sie die neue Stelle antreten. Klären Sie die Voraussetzungen daher unbedingt vor einer Kündigung.',
+          q: 'Kann ich mit der Niederlassungsbewilligung „ausgenommen Erwerbstätigkeit“ in Österreich arbeiten?',
+          a: 'Nein. Der Titel setzt voraus, dass Sie von eigenen Mitteln leben, und erlaubt keine Erwerbstätigkeit in Österreich. Wer hier eine Tätigkeit aufnehmen möchte, braucht einen anderen Titel, etwa eine Rot-Weiß-Rot-Karte. Ein Zweckwechsel sollte vorab geprüft werden.',
         },
         {
-          q: 'Welches Einkommen muss ich für die Familienzusammenführung nachweisen?',
+          q: 'Kann ich mit der Rot-Weiß-Rot-Karte den Arbeitgeber wechseln?',
+          a: 'Die Rot-Weiß-Rot-Karte ist während der ersten zwei Jahre an einen konkreten Arbeitgeber gebunden. Ein Wechsel erfordert grundsätzlich eine neue Zulassung, bevor Sie die neue Stelle antreten. Klären Sie die Voraussetzungen daher vor einer Kündigung.',
+        },
+        {
+          q: 'Welches Einkommen muss für den Familiennachzug nachgewiesen werden?',
           a: 'Nachzuweisen sind feste und regelmäßige eigene Einkünfte, die eine Inanspruchnahme von Sozialhilfe ausschließen (§\u00a011\u00a0Abs\u00a05\u00a0NAG). Richtschnur sind die jährlich angepassten Ausgleichszulagenrichtsätze nach §\u00a0293\u00a0ASVG, erhöht um regelmäßige Belastungen wie Miete, Kreditraten oder Unterhaltspflichten. Ein Betrag in Höhe der freien Station (§\u00a0292\u00a0Abs\u00a03\u00a0ASVG) bleibt dabei unberücksichtigt.',
         },
         {
           q: 'Was bedeutet der Aufenthaltstitel Daueraufenthalt EU?',
-          a: 'Er verleiht Drittstaatsangehörigen nach fünf Jahren ununterbrochener rechtmäßiger Niederlassung ein unbefristetes Aufenthaltsrecht samt freiem Arbeitsmarktzugang, sofern auch Modul 2 der Integrationsvereinbarung (Deutsch auf Niveau B1) erfüllt ist. Nur die physische Karte wird alle fünf Jahre erneuert.',
-        },
-        {
-          q: 'Was passiert, wenn ich die Verlängerungsfrist versäume?',
-          a: 'Wird der Verlängerungsantrag erst nach Ablauf des Aufenthaltstitels gestellt, gilt er grundsätzlich als Erstantrag (§\u00a024\u00a0Abs\u00a01\u00a0NAG), sofern kein unabwendbares oder unvorhergesehenes Ereignis vorlag. Handeln Sie in einem solchen Fall sofort, da sehr kurze Wiedereinsetzungsfristen laufen können.',
+          a: 'Er verleiht Drittstaatsangehörigen nach fünf Jahren ununterbrochener rechtmäßiger Niederlassung ein unbefristetes Aufenthaltsrecht samt freiem Arbeitsmarktzugang, sofern auch Modul 2 der Integrationsvereinbarung (Deutsch auf Niveau B1) erfüllt ist. Nur die Karte selbst wird alle fünf Jahre erneuert.',
         },
       ],
       cta: {
-        title: 'Steht ein Antrag an oder haben Sie einen Bescheid erhalten?',
-        text: 'Schildern Sie mir kurz Ihren Fall. Ich gebe Ihnen eine klare Rückmeldung zu den nächsten sinnvollen Schritten.',
+        title: 'Planen Sie den Umzug nach Österreich, für sich oder für Ihr Team?',
+        text: 'Schildern Sie kurz Ihr Vorhaben. Ich melde mich persönlich mit einer ersten Einschätzung.',
       },
     },
 
@@ -461,18 +479,18 @@ export const de: Dict = {
       meta: {
         title: 'Anwalt für Staatsbürgerschaft in Wien | Dr. Metin Akyürek',
         description:
-          'Einbürgerung in Wien: Voraussetzungen, Verfahren bei der MA\u00a035, Säumnisbeschwerde bei langer Wartezeit und Beschwerde an das Verwaltungsgericht Wien.',
+          'Einbürgerung, Verleihung im besonderen Interesse der Republik, Beibehaltung für Österreicher im Ausland und Verfahren vor der MA\u00a035 und dem Verwaltungsgericht.',
       },
       eyebrow: 'Tätigkeitsschwerpunkt',
-      h1: 'Staats\u00adbürger\u00adschaft und Ein\u00adbürgerung in Wien',
-      lead: 'Ich prüfe vorab, ob Sie sämtliche gesetzlichen Voraussetzungen für die österreichische Staatsbürgerschaft erfüllen, begleite Ihr Verfahren vor der MA\u00a035 und vertrete Sie bei langer Verfahrensdauer oder einem ablehnenden Bescheid.',
+      h1: 'Staats\u00adbürger\u00adschaft und Ein\u00adbürgerung',
+      lead: 'Ich prüfe vorab, ob und auf welchem Weg Ihnen die österreichische Staatsbürgerschaft offensteht, begleite das Verfahren vor der MA\u00a035 und berate Österreicherinnen und Österreicher, die eine weitere Staatsangehörigkeit annehmen möchten.',
       imageAlt: 'Das Wiener Rathaus mit seinem Mittelturm vor blauem Himmel',
-      keyFactsTitle: 'Eckpunkte im Staatsbürgerschaftsverfahren',
+      keyFactsTitle: 'Eckpunkte im Staatsbürgerschaftsrecht',
       keyFacts: [
         { term: 'Aufenthaltsdauer (§§\u00a010, 11a StbG)', detail: 'Regelmäßig zehn Jahre (davon fünf niedergelassen); in Sonderfällen sechs Jahre.' },
-        { term: 'Lebensunterhalt (§\u00a010\u00a0Abs\u00a01\u00a0Z\u00a07\u00a0StbG)', detail: 'Durchschnittsnachweis über 36 Monate innerhalb der letzten sechs Jahre vor Antrag.' },
-        { term: 'Entscheidungsfrist (§\u00a073\u00a0AVG)', detail: 'Sechs Monate ab vollständigem Antrag; danach Säumnisbeschwerde prüfbar.' },
+        { term: 'Besonderes Interesse (§\u00a010\u00a0Abs\u00a06\u00a0StbG)', detail: 'Bestätigung durch die Bundesregierung im Einzelfall; kein Rechtsanspruch.' },
         { term: 'Beibehaltung (§\u00a028\u00a0StbG)', detail: 'Muss vor Annahme einer fremden Staatsangehörigkeit beantragt und bewilligt sein.' },
+        { term: 'Entscheidungsfrist (§\u00a073\u00a0AVG)', detail: 'Sechs Monate ab Antrag; danach ist eine Säumnisbeschwerde prüfbar.' },
       ],
       sections: [
         {
@@ -482,7 +500,7 @@ export const de: Dict = {
             'Der häufigste Weg zur Verleihung setzt zehn Jahre rechtmäßigen und ununterbrochenen Aufenthalt in Österreich voraus, davon mindestens fünf Jahre mit einem Aufenthaltstitel, der zur Niederlassung berechtigt. Bei besonders nachhaltiger Integration, für Ehegatten österreichischer Staatsbürger oder für EWR-Bürger bestehen verkürzte Fristen ab sechs Jahren.',
           ],
           list: {
-            intro: 'Daneben prüft die Behörde unter anderem folgende Kriterien:',
+            intro: 'Daneben prüft die Behörde unter anderem:',
             items: [
               'einen hinreichend gesicherten Lebensunterhalt über den gesetzlichen Durchrechnungszeitraum',
               'Deutschkenntnisse (in der Regel Niveau B1, bei sechs Jahren teils B2) sowie die Staatsbürgerschaftsprüfung',
@@ -495,10 +513,30 @@ export const de: Dict = {
           enquireLabel: 'Voraussetzungen der Einbürgerung prüfen lassen',
         },
         {
+          id: 'besonderes-interesse',
+          title: 'Verleihung im besonderen Interesse der Republik',
+          paragraphs: [
+            'Neben der Einbürgerung nach Aufenthaltsdauer kennt das Gesetz einen Sonderweg: Die Staatsbürgerschaft kann verliehen werden, wenn die Bundesregierung bestätigt, dass dies wegen bereits erbrachter und noch zu erwartender außerordentlicher Leistungen im besonderen Interesse der Republik liegt (§\u00a010\u00a0Abs\u00a06\u00a0StbG). Die Leistungen müssen in ihrem Bereich weit über dem Durchschnitt liegen.',
+            'Eine Staatsbürgerschaft gegen eine festgelegte Investition gibt es in Österreich nicht, und auf die Bestätigung besteht kein Rechtsanspruch. Ich prüfe mit Ihnen offen, ob ein Antrag Aussicht hat, und bereite ihn für die zuständige Landesregierung vor.',
+          ],
+          topicKey: 'citizenship',
+          enquireLabel: 'Vertrauliche Einschätzung anfragen',
+        },
+        {
+          id: 'feststellung',
+          title: 'Beibehaltung und Feststellung der Staatsbürgerschaft',
+          paragraphs: [
+            'Wer freiwillig eine fremde Staatsangehörigkeit annimmt, verliert kraft Gesetzes die österreichische Staatsbürgerschaft, sofern die Beibehaltung nicht schon vor dem Erwerb schriftlich bewilligt wurde (§§\u00a027 und 28\u00a0StbG). Das betrifft häufig Österreicherinnen und Österreicher, die im Ausland leben, arbeiten oder dort ein Unternehmen führen.',
+            'Ist unklar, ob die österreichische Staatsbürgerschaft besteht, klärt dies ein behördliches Feststellungsverfahren. Ich berate und vertrete Sie bei Anträgen auf Beibehaltung sowie in Feststellungsverfahren.',
+          ],
+          topicKey: 'retention',
+          enquireLabel: 'Anfrage zu Beibehaltung oder Feststellung senden',
+        },
+        {
           id: 'ablauf',
           title: 'Das Verfahren bei der MA\u00a035',
           paragraphs: [
-            'In Wien führt die MA\u00a035 die Einbürgerungsverfahren. Nach Antragstellung kontrolliert die Behörde lückenlos Ihre Aufenthaltszeiten, Einkommensnachweise und Strafregisterauskünfte. Unvollständige Unterlagen oder unklare Einkommensberechnungen verzögern Verfahren oft um viele Monate.',
+            'In Wien führt die MA\u00a035 die Einbürgerungsverfahren. Nach Antragstellung prüft die Behörde lückenlos Aufenthaltszeiten, Einkommensnachweise und Strafregisterauskünfte. Unvollständige Unterlagen oder unklare Einkommensberechnungen verzögern Verfahren oft um viele Monate.',
           ],
           list: {
             intro: 'Dabei begleite ich Sie Schritt für Schritt:',
@@ -510,7 +548,7 @@ export const de: Dict = {
             ],
           },
           topicKey: 'citizenship',
-          enquireLabel: 'Erstgespräch zum MA-35-Verfahren anfragen',
+          enquireLabel: 'Beratungstermin zum MA-35-Verfahren anfragen',
         },
         {
           id: 'saeumnis',
@@ -526,43 +564,33 @@ export const de: Dict = {
           id: 'beschwerde',
           title: 'Ablehnender Bescheid: Beschwerde an das Verwaltungsgericht',
           paragraphs: [
-            'Weist die MA\u00a035 Ihren Einbürgerungsantrag ab, steht innerhalb von vier Wochen ab Zustellung die Beschwerde an das Verwaltungsgericht Wien offen. Im Anschluss kommen Revision an den Verwaltungsgerichtshof sowie bei Grundrechtsfragen Beschwerde an den Verfassungsgerichtshof in Betracht.',
+            'Weist die MA\u00a035 einen Einbürgerungsantrag ab, steht innerhalb von vier Wochen ab Zustellung die Beschwerde an das Verwaltungsgericht Wien offen. Im Anschluss kommen Revision an den Verwaltungsgerichtshof sowie bei Grundrechtsfragen Beschwerde an den Verfassungsgerichtshof in Betracht.',
           ],
           topicKey: 'appeal',
           enquireLabel: 'Ablehnenden Bescheid prüfen lassen',
         },
-        {
-          id: 'feststellung',
-          title: 'Beibehaltung und Feststellung der Staatsbürgerschaft',
-          paragraphs: [
-            'Wer freiwillig eine fremde Staatsangehörigkeit annimmt, verliert kraft Gesetzes die österreichische Staatsbürgerschaft, sofern die Beibehaltung nicht schon vor dem Erwerb schriftlich bewilligt wurde (§§\u00a027 und 28\u00a0StbG). Ist unklar, ob die österreichische Staatsbürgerschaft besteht, klärt dies ein behördliches Feststellungsverfahren.',
-            'Ich berate und vertrete Sie bei Anträgen auf Bewilligung der Beibehaltung sowie in Feststellungsverfahren.',
-          ],
-          topicKey: 'retention',
-          enquireLabel: 'Anfrage zu Beibehaltung oder Feststellung senden',
-        },
       ],
       faq: [
         {
-          q: 'Wie lange dauert ein Staatsbürgerschaftsverfahren in Wien?',
-          a: 'Gesetzlich beträgt die Entscheidungsfrist sechs Monate (§\u00a073\u00a0AVG). Tatsächlich dauern Verfahren in Wien häufig länger, insbesondere wenn Dokumente nachgefordert werden. Eine sorgfältig geprüfte und vollständige Einreichung reduziert Rückfragen erheblich.',
+          q: 'Gibt es die Staatsbürgerschaft gegen eine Investition?',
+          a: 'Nein. Eine Verleihung allein gegen eine festgelegte Investition sieht das österreichische Recht nicht vor. Der Sonderweg nach §\u00a010\u00a0Abs\u00a06\u00a0StbG setzt außerordentliche Leistungen im besonderen Interesse der Republik voraus, die die Bundesregierung im Einzelfall bestätigt.',
         },
         {
-          q: 'Mit welchen Gebühren muss ich bei der Einbürgerung rechnen?',
-          a: 'Neben Bundesgebühren fallen Wiener Landesverwaltungsabgaben an, deren Höhe vom jeweiligen Verleihungstatbestand abhängt. Hinzu kommen Kosten für Urkunden, Apostillen und beglaubigte Übersetzungen. Ich beziehe die aktuellen Gebührensätze in unsere Erstbesprechung ein.',
+          q: 'Wie lange dauert ein Staatsbürgerschaftsverfahren in Wien?',
+          a: 'Gesetzlich beträgt die Entscheidungsfrist sechs Monate (§\u00a073\u00a0AVG). Tatsächlich dauern Verfahren in Wien häufig länger, insbesondere wenn Dokumente nachgefordert werden. Eine sorgfältig geprüfte und vollständige Einreichung reduziert Rückfragen erheblich.',
         },
         {
           q: 'Muss ich meine bisherige Staatsbürgerschaft aufgeben?',
           a: 'Das österreichische Staatsbürgerschaftsrecht sieht grundsätzlich die Vermeidung von Doppelstaatsbürgerschaften vor. Nach der Zusicherung haben Sie in der Regel zwei Jahre Zeit, aus der bisherigen Staatsangehörigkeit auszuscheiden. Gesetzliche Ausnahmen gelten unter anderem bei Unmöglichkeit oder Unzumutbarkeit sowie bei Anzeigen nach §\u00a058c StbG.',
         },
         {
-          q: 'Ab wann kann ich eine Säumnisbeschwerde einbringen?',
-          a: 'Frühestens sechs Monate nach Einlangen Ihres Antrags bei der MA\u00a035. Ob dieser Schritt in Ihrem Fall schon zweckmäßig ist, kläre ich anhand Ihres bisherigen Verfahrensverlaufs.',
+          q: 'Mit welchen Gebühren ist bei der Einbürgerung zu rechnen?',
+          a: 'Neben Bundesgebühren fallen Wiener Landesverwaltungsabgaben an, deren Höhe vom jeweiligen Verleihungstatbestand abhängt. Hinzu kommen Kosten für Urkunden, Apostillen und beglaubigte Übersetzungen. Ich nenne Ihnen die aktuellen Sätze im Erstgespräch.',
         },
       ],
       cta: {
-        title: 'Sie planen Ihre Einbürgerung oder warten bereits auf die MA\u00a035?',
-        text: 'Ich prüfe Ihre Unterlagen und gebe Ihnen eine verlässliche Einschätzung Ihrer nächsten Schritte.',
+        title: 'Planen Sie die Einbürgerung oder die Beibehaltung Ihrer Staatsbürgerschaft?',
+        text: 'Ich prüfe Ihre Ausgangslage vertraulich und nenne Ihnen den Weg, der rechtlich offensteht.',
       },
     },
   },
@@ -570,12 +598,12 @@ export const de: Dict = {
   about: {
     eyebrow: 'Über mich',
     h1: 'Dr. Metin Akyürek',
-    lead: 'Rechtsanwalt in Wien mit den Schwerpunkten Fremden-, Aufenthalts- und Staatsbürgerschaftsrecht.',
+    lead: 'Rechtsanwalt in Wien für Aufenthalt, Niederlassung und Staatsbürgerschaft von Privatklienten und Unternehmen.',
     portraitAlt: 'Dr. Metin Akyürek, Rechtsanwalt in Wien, im dunkelblauen Sakko',
     intro: [
       'Seit 2013 bin ich selbständiger Rechtsanwalt in Wien. Seit 2026 führe ich meine Kanzlei als Akyürek Rechtsanwalts GmbH. Mein Schwerpunkt liegt im österreichischen öffentlichen Recht, insbesondere bei Aufenthaltstiteln und der Staatsbürgerschaft.',
       'Vor meiner Zulassung als Rechtsanwalt war ich Universitätsassistent am Fachbereich Öffentliches Recht der Universität Salzburg sowie Schriftführer am Verfassungsgerichtshof in Wien. Dort habe ich aus nächster Nähe erfahren, nach welchen Maßstäben Behörden und Höchstgerichte Verfahren beurteilen. Diese Erfahrung bringe ich heute in jedes Mandat ein.',
-      'Darüber hinaus berate ich internationale Unternehmen und Gründer bei der Betriebsansiedelung sowie bei Aufenthaltsbewilligungen für Schlüsselkräfte.',
+      'Ich berate international tätige Privatpersonen und ihre Familien ebenso wie Unternehmen, die sich in Österreich ansiedeln oder Führungskräfte aus Drittstaaten beschäftigen.',
     ],
     focusTitle: 'Tätigkeitsschwerpunkte',
     focus: [
@@ -626,8 +654,8 @@ export const de: Dict = {
         text: 'Ich prüfe Zustelldaten, Nachweise und Bescheidbegründungen bis ins Detail, weil im Verwaltungsverfahren oft Feinheiten entscheiden.',
       },
       {
-        title: 'Verständliche Kommunikation',
-        text: 'Juristische Schritte erkläre ich ohne Juristendeutsch, damit Sie jede Entscheidung nachvollziehen können.',
+        title: 'Diskretion',
+        text: 'Was Sie mir anvertrauen, schützt die anwaltliche Verschwiegenheit. Auskünfte erhalten nur Personen, die Sie dazu ermächtigen.',
       },
     ],
     languagesTitle: 'Sprachen',
@@ -638,21 +666,21 @@ export const de: Dict = {
     membershipText:
       'Mitglied der Rechtsanwaltskammer Wien. Es gelten die Rechtsanwaltsordnung (RAO) sowie die Richtlinien für die Ausübung des Rechtsanwaltsberufes (RL-BA).',
     cta: {
-      title: 'Besprechen wir Ihr Anliegen persönlich',
-      text: 'Im Erstgespräch klären wir Ihre Ausgangslage und die konkreten nächsten Schritte.',
+      title: 'Besprechen wir Ihr Vorhaben',
+      text: 'Im ersten Gespräch klären wir Ihr Ziel, den rechtlichen Weg dorthin und den Zeitrahmen.',
     },
   },
 
   contact: {
     meeting:
-      'Schildern Sie kurz Ihr Anliegen und erkundigen Sie sich gerne vorab nach dem Honorar für das Erstgespräch. Das Absenden des Formulars reserviert noch keinen fixen Termin; die Kanzlei meldet sich zeitnah zur Terminabstimmung bei Ihnen.',
+      'Schildern Sie kurz Ihr Vorhaben. Das Absenden des Formulars reserviert noch keinen fixen Termin; die Kanzlei meldet sich zur Terminabstimmung bei Ihnen, für ein Gespräch in der Kanzlei oder per Videocall.',
     preview: 'Vorschaumodus: Sie können das Formular vollständig testen. Es werden derzeit keine Daten versendet.',
     eyebrow: 'Kontakt',
-    h1: 'Ihr Erstgespräch in Wien',
-    lead: 'Im ersten Gespräch ordnen wir Ihren Verfahrensstand ein, prüfen fehlende Unterlagen und legen die nächsten Schritte fest.',
-    deadlineHint: 'Läuft bereits eine Rechtsmittelfrist nach Zustellung eines Bescheids? Bitte rufen Sie direkt an:',
+    h1: 'Beratungstermin vereinbaren',
+    lead: 'Im ersten Gespräch klären wir Ihr Ziel, die rechtlichen Wege nach Österreich und den Zeitrahmen. Alles, was Sie mir schildern, unterliegt der anwaltlichen Verschwiegenheit.',
+    deadlineHint: 'Wurde Ihnen ein Bescheid mit laufender Frist zugestellt? Dann rufen Sie bitte direkt an:',
     detailsTitle: 'Kanzleidaten',
-    formTitle: 'Erstgespräch anfragen',
+    formTitle: 'Anfrage senden',
     mapTitle: 'Anfahrt',
   },
 
@@ -665,23 +693,24 @@ export const de: Dict = {
     topic: 'Ihr Anliegen',
     topicChoose: 'Bitte Thema wählen',
     topics: [
-      { key: 'permit', label: 'Aufenthaltstitel (Erstantrag oder Verlängerung)' },
-      { key: 'family', label: 'Familienzusammenführung' },
-      { key: 'rwr', label: 'Rot-Weiß-Rot-Karte und Fachkräfte' },
-      { key: 'business', label: 'Unternehmen, Betriebsansiedelung und Entsendung' },
-      { key: 'citizenship', label: 'Österreichische Staatsbürgerschaft und Einbürgerung' },
-      { key: 'delay', label: 'Lange Wartezeit / Säumnisbeschwerde (MA\u00a035)' },
-      { key: 'appeal', label: 'Beschwerde gegen einen ablehnenden Bescheid' },
+      { key: 'private', label: 'Privatklienten: Niederlassung ohne Erwerbstätigkeit' },
+      { key: 'family', label: 'Familiennachzug' },
+      { key: 'rwr', label: 'Führungskräfte und Spezialisten (Rot-Weiß-Rot-Karte, Blaue Karte EU, ICT)' },
+      { key: 'business', label: 'Unternehmen: Ansiedelung, Entsendung, laufende Betreuung' },
+      { key: 'citizenship', label: 'Staatsbürgerschaft und Einbürgerung' },
       { key: 'retention', label: 'Beibehaltung oder Feststellung der Staatsbürgerschaft' },
+      { key: 'permit', label: 'Verlängerung oder Zweckänderung eines Aufenthaltstitels' },
+      { key: 'delay', label: 'Lange Verfahrensdauer / Säumnisbeschwerde' },
+      { key: 'appeal', label: 'Beschwerde gegen einen Bescheid' },
       { key: 'other', label: 'Sonstiges öffentlich-rechtliches Anliegen' },
     ],
     topicPrefilledHint: 'Das Thema wurde passend zu Ihrer Auswahl vorausgewählt.',
-    deliveryDate: 'Zustelldatum des Bescheids',
+    deliveryDate: 'Zustelldatum eines Bescheids',
     deliveryDateHint: 'Falls Ihnen bereits ein Bescheid zugestellt wurde, hilft das Datum bei der Fristberechnung.',
     language: 'Beratungssprache',
     languages: ['Deutsch', 'Englisch', 'Türkisch'],
-    message: 'Wie kann ich Ihnen helfen?',
-    messageHint: 'Einige kurze Sätze genügen. Nennen Sie bitte allfällige Fristen und bringen Sie Dokumente erst zum Termin mit.',
+    message: 'Worum geht es?',
+    messageHint: 'Einige Sätze genügen. Senden Sie bitte noch keine Dokumente; diese besprechen wir im Termin.',
     consent: 'Datenschutz',
     consentText:
       'Ich stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu. Nähere Informationen stehen in der <a href="{privacy}">Datenschutzerklärung</a>.',
