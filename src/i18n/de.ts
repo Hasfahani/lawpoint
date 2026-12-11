@@ -266,6 +266,7 @@ export const de: Dict = {
       fees: 'Staatliche Eingabe- und Verleihungsgebühren verrechnet die Behörde gesondert. Ich informiere Sie vorab über die zu erwartenden Abgaben.',
       firstMeeting:
         'Fragen Sie bei Ihrer Kontaktaufnahme gerne nach dem Honorar für das Erstgespräch. Im Termin klären wir Ihre Erfolgsaussichten und den Kostenrahmen einer weiteren Vertretung.',
+      firstMeetingLabel: 'Erstgespräch',
       tbcNote: 'Honorarmodelle und Kosten des Erstgesprächs',
     },
 

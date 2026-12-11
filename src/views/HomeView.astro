@@ -95,7 +95,7 @@ const schema = buildSchema({
   <DeadlineBand locale={locale} />
 
   <!-- 3 About and career: architecture of the firm's building + verifiable career steps -->
-  <Section defer id="ueber-mich" tone="paper">
+  <Section id="ueber-mich" tone="paper">
     <div class="about">
       <div class="about__media">
         <figure class="about__fig about__fig--corner">
@@ -172,34 +172,32 @@ const schema = buildSchema({
     </div>
   </Section>
 
-  <!-- 5 Costs -->
-  <Section defer split id="kosten" tone="stone" eyebrow={h.costs.eyebrow} title={h.costs.title} intro={h.costs.intro}>
-    <Fragment slot="aside">
-      <p class="first-meeting">{h.costs.firstMeeting} <Tbc locale={locale} note={h.costs.tbcNote} /></p>
-    </Fragment>
-    <ul class="models" role="list">
+  <!-- 5 Costs: shown openly, before anyone has to ask (unknown cost is a main reason not to contact a lawyer) -->
+  <Section defer id="kosten" tone="stone" eyebrow={h.costs.eyebrow} title={h.costs.title} intro={h.costs.intro}>
+    <ul class="fees" role="list">
+      <li class="fee fee--first on-navy">
+        <p class="fee__label">{h.costs.firstMeetingLabel}</p>
+        <p class="fee__text">{h.costs.firstMeeting}</p>
+        <Tbc locale={locale} note={h.costs.tbcNote} />
+        <a class="fee__cta" href={pathFor(locale, 'contact', 'anfrage')}>{d.ui.appointment} <span aria-hidden="true">→</span></a>
+      </li>
       {
         h.costs.models.map((m) => (
-          <li class="model">
+          <li class="fee">
             <h3>{m.title}</h3>
             <p>{m.text}</p>
           </li>
         ))
       }
     </ul>
-    <div class="costs__notes prose">
-      <p>{h.costs.fees}</p>
-      <p class="costs__cta">
-        <a href={pathFor(locale, 'contact', 'anfrage')}>{d.ui.appointment} →</a>
-      </p>
-    </div>
+    <p class="fees__note">{h.costs.fees}</p>
   </Section>
 
   <!-- (optional) Team – switched off via FEATURES.team -->
   <TeamSection />
 
   <!-- 7 FAQ -->
-  <Section defer split asideLast id="fragen" tone="stone" eyebrow={d.ui.faqEyebrow} title={d.ui.faqTitle}>
+  <Section defer split asideLast id="fragen" tone="paper" eyebrow={d.ui.faqEyebrow} title={d.ui.faqTitle}>
     <Fragment slot="aside">
       <div class="faq-aside">
         <p class="faq-aside__title">{h.faqAside.title}</p>
@@ -216,7 +214,7 @@ const schema = buildSchema({
   </Section>
 
   <!-- 8 Location & contact -->
-  <Section id="kontakt" tone="paper" eyebrow={h.location.eyebrow} title={h.location.title} intro={h.location.intro}>
+  <Section id="kontakt" tone="stone" eyebrow={h.location.eyebrow} title={h.location.title} intro={h.location.intro}>
     <div class="location">
       <div class="location__info">
         <ContactBlock locale={locale} />
@@ -338,51 +336,80 @@ const schema = buildSchema({
     font-size: 1rem;
   }
 
-  /* Costs */
-  .first-meeting {
-    max-width: 62ch;
-    padding-inline-start: 1rem;
-    border-inline-start: 2px solid var(--c-brass);
-  }
-
-  /* Fee models: a calm ruled list in the right-hand column */
-  .models {
+  /* Costs: the first meeting as a navy card, then the three fee models */
+  .fees {
     display: grid;
+    gap: var(--s-4);
     margin: 0;
     padding: 0;
     list-style: none;
-    border-block-start: 3px solid var(--c-brass-light);
-  }
-
-  .model {
-    padding-block: var(--s-5);
-    border-block-end: 1px solid var(--c-line);
   }
 
   @media (min-width: 40rem) {
-    .model {
-      display: grid;
-      grid-template-columns: 12rem minmax(0, 1fr);
-      gap: var(--s-5);
-      align-items: baseline;
+    .fees {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  .model h3 {
-    margin-block-end: var(--s-2);
-    font-size: 1.25rem;
+  @media (min-width: 72rem) {
+    .fees {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
-  @media (min-width: 40rem) {
-    .model h3 {
-      margin-block-end: 0;
-    }
+  .fee {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    padding: var(--s-6) var(--s-5);
+    background: var(--c-white);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+  }
+
+  .fee h3 {
+    font-size: 1.3rem;
+  }
+
+  .fee p {
+    color: var(--c-muted);
+    font-size: 1.0625rem;
+  }
+
+  .fee--first {
+    background: var(--c-navy);
+    border-color: var(--c-navy);
+  }
+
+  .fee--first .fee__label {
+    color: var(--c-brass-light);
+    font-size: var(--fs-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .fee--first .fee__text {
+    color: var(--c-on-navy-muted);
+  }
+
+  .fee__cta {
+    margin-block-start: auto;
+    padding-block-start: var(--s-3);
+    color: var(--c-on-navy);
+    font-weight: 600;
+  }
+
+  .fees__note {
+    max-width: var(--measure);
+    margin-block-start: var(--s-6);
+    color: var(--c-muted);
   }
 
   /* FAQ side panel: catches the visitor whose question is not listed */
   .faq-aside {
     padding: var(--s-5);
-    background: var(--c-paper);
+    background: var(--c-stone);
     border-block-start: 3px solid var(--c-brass-light);
     border-radius: 0 0 var(--radius) var(--radius);
   }
@@ -405,18 +432,8 @@ const schema = buildSchema({
     gap: var(--s-3);
   }
 
-  .model p {
-    color: var(--c-muted);
-    font-size: 1.0625rem;
-  }
 
-  .costs__notes {
-    margin-block-start: var(--s-6);
-  }
 
-  .costs__cta a {
-    font-weight: 600;
-  }
 
   /* About: two photos of the firm's Otto Wagner building next to the career steps */
   .about {

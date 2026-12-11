@@ -266,6 +266,7 @@ export const en: Dict = {
       fees: 'Government application charges and naturalisation fees are billed separately by the authorities. I will outline the expected official charges in advance.',
       firstMeeting:
         'Feel free to ask about the fee for an initial consultation when you get in touch. At that meeting we clarify your legal options and the expected cost of any further representation.',
+      firstMeetingLabel: 'Initial consultation',
       tbcNote: 'fee models and cost of the initial consultation',
     },
 

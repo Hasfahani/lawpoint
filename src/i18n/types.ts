@@ -187,6 +187,8 @@ export interface Dict {
       models: Array<{ title: string; text: string }>;
       fees: string;
       firstMeeting: string;
+      /** Label of the highlighted first-meeting card */
+      firstMeetingLabel: string;
       tbcNote: string;
     };
     about: {
