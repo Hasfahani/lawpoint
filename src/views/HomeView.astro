@@ -6,6 +6,8 @@
  * Credentials appear in full only in the navy band; the hero caption and the About block
  * carry a short version.
  */
+import { Image } from 'astro:assets';
+import jugendstilFacade from '../../assets/raw/vienna-jugendstil-detail.jpg';
 import ContactBlock from '../components/ContactBlock.astro';
 import CtaButton from '../components/CtaButton.astro';
 import DeadlineBand from '../components/DeadlineBand.astro';
@@ -19,7 +21,7 @@ import Section from '../components/Section.astro';
 import Tbc from '../components/Tbc.astro';
 import TeamSection from '../components/TeamSection.astro';
 import { t, type Locale } from '../i18n';
-import { absoluteUrl, pathFor } from '../i18n/routes';
+import { absoluteUrl, contactForTopic, pathFor } from '../i18n/routes';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { heroPortrait } from '../lib/images';
 import { buildSchema } from '../lib/schema';
@@ -72,6 +74,8 @@ const schema = buildSchema({
               featured={item.featured}
               icon={item.icon}
               href={pathFor(locale, `practice/${item.practice}`, item.anchor)}
+              enquireHref={contactForTopic(locale, item.topicKey)}
+              enquireLabel={item.enquireLabel}
             />
           </li>
         ))
@@ -130,23 +134,41 @@ const schema = buildSchema({
     </ul>
     <div class="costs__notes prose">
       <p>{h.costs.fees}</p>
-
+      <p class="costs__cta">
+        <a href={pathFor(locale, 'contact', 'anfrage')}>{d.ui.appointment} →</a>
+      </p>
     </div>
   </Section>
 
   <!-- 6 About -->
   <Section id="ueber-mich" tone="paper">
     <div class="about">
-      <div class="advisory" lang="en"><span>ma law</span>Austrian Residency &amp;<br /> Citizenship Advisory</div>
+      <aside class="practice-card" aria-label={h.aboutCard.label}>
+        <Image
+          class="practice-card__img"
+          src={jugendstilFacade}
+          alt={h.aboutCard.facadeAlt}
+          widths={[360, 560, 800]}
+          sizes="(min-width: 48rem) 18rem, 92vw"
+          format="webp"
+          quality={80}
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="practice-card__body">
+          <p class="practice-card__firm">{d.brand.name}</p>
+          <ul role="list">
+            {h.aboutCard.items.map((line) => <li>{line}</li>)}
+          </ul>
+        </div>
+      </aside>
       <div class="about__text">
         <span class="eyebrow">{h.about.eyebrow}</span>
         <h2 id="ueber-mich-titel">{h.about.title}</h2>
         <div class="prose">
           {h.about.paragraphs.map((p) => <p set:html={p} />)}
         </div>
-        <p class="about__link">
-          <a href={pathFor(locale, 'about')}>{h.about.link}</a>
-        </p>
+        <p class="about__link"><a href={pathFor(locale, 'about')}>{h.about.link}</a></p>
       </div>
     </div>
   </Section>
@@ -330,6 +352,10 @@ const schema = buildSchema({
     margin-block-start: var(--s-6);
   }
 
+  .costs__cta a {
+    font-weight: 600;
+  }
+
   /* About */
   .about {
     display: grid;
@@ -337,22 +363,57 @@ const schema = buildSchema({
     align-items: start;
   }
 
-  @media (min-width: 40rem) {
+  @media (min-width: 48rem) {
     .about {
-      grid-template-columns: 14rem minmax(0, 1fr);
+      grid-template-columns: 18.5rem minmax(0, 1fr);
       gap: var(--s-7);
     }
   }
 
-  .advisory {
-    padding: 1.5rem;
-    border-top: 2px solid var(--c-brass);
-    border-bottom: 1px solid var(--c-line);
-    color: var(--c-navy);
-    font-size: 1rem;
-    line-height: 1.45;
+  .practice-card {
+    overflow: hidden;
+    background: var(--c-stone);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
   }
-  .advisory span { display: block; margin-bottom: .65rem; font: 500 2.8rem/1 var(--ff-serif); }
+
+  .practice-card__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-block-end: 3px solid var(--c-brass-light);
+  }
+
+  .practice-card__body {
+    padding: var(--s-5);
+  }
+
+  .practice-card__firm {
+    margin-block-end: var(--s-3);
+    font-family: var(--ff-serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--c-navy);
+  }
+
+  .practice-card ul {
+    display: grid;
+    gap: var(--s-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--c-muted);
+  }
+
+  .practice-card li + li {
+    padding-block-start: var(--s-2);
+    border-block-start: 1px solid var(--c-line);
+  }
+
   .about__text h2 {
     margin-block-end: var(--s-4);
   }

@@ -1,7 +1,7 @@
 ---
 /**
- * Situation tile: the whole card is clickable through one link in the heading.
- * `featured`: navy, larger – used for the deadline case (visual priority).
+ * Situation tile: the card links to the detailed section on the practice page,
+ * and offers a direct pre-filled consultation enquiry link at the footer of the tile.
  */
 import type { IconName } from '../data/practice-areas';
 import Icon from './Icon.astro';
@@ -10,20 +10,27 @@ interface Props {
   title: string;
   text: string;
   href: string;
+  enquireHref: string;
+  enquireLabel: string;
   icon: IconName;
   note?: string;
   featured?: boolean;
 }
 
-const { title, text, href, icon, note, featured = false } = Astro.props;
+const { title, text, href, enquireHref, enquireLabel, icon, note, featured = false } = Astro.props;
 ---
 
 <article class:list={['card', { 'card--featured': featured }]}>
   <span class="card__icon"><Icon name={icon} size={28} /></span>
-  <h3 class="card__title"><a href={href}>{title}</a></h3>
+  <h3 class="card__title"><a class="card__mainlink" href={href}>{title}</a></h3>
   <p class="card__text">{text}</p>
   {note && <p class="card__note">{note}</p>}
-  <span class="card__arrow" aria-hidden="true"><Icon name="arrow" size={22} /></span>
+  <div class="card__footer">
+    <a class="card__enquire" href={enquireHref}>
+      <span>{enquireLabel}</span>
+      <Icon name="arrow" size={18} />
+    </a>
+  </div>
 </article>
 
 <style>
@@ -33,7 +40,7 @@ const { title, text, href, icon, note, featured = false } = Astro.props;
     flex-direction: column;
     gap: var(--s-3);
     height: 100%;
-    padding: var(--s-5) var(--s-5) var(--s-6);
+    padding: var(--s-5) var(--s-5) var(--s-5);
     background: var(--c-white);
     border: 1px solid var(--c-line);
     border-radius: var(--radius);
@@ -59,20 +66,26 @@ const { title, text, href, icon, note, featured = false } = Astro.props;
     line-height: 1.25;
   }
 
-  .card__title a {
+  .card__mainlink {
     color: var(--c-navy);
     text-decoration: none;
   }
 
-  .card__title a:focus-visible {
+  .card__mainlink:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .card__mainlink:focus-visible {
     outline: none;
   }
 
-  /* Stretch the link over the whole card */
-  .card__title a::after {
+  /* Stretch the detail link over the card body; the footer enquiry link sits above it (z-index: 2). */
+  .card__mainlink::after {
     content: '';
     position: absolute;
     inset: 0;
+    z-index: 1;
   }
 
   .card__text {
@@ -80,53 +93,94 @@ const { title, text, href, icon, note, featured = false } = Astro.props;
     font-size: 1.0625rem;
   }
 
-  .card__arrow {
+  .card__footer {
     margin-block-start: auto;
+    padding-block-start: var(--s-3);
+    border-block-start: 1px solid rgb(28 42 74 / 0.12);
+  }
+
+  .card__enquire {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 40px;
+    color: var(--c-navy-2);
+    font-size: 0.96rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .card__enquire:hover {
     color: var(--c-navy);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .card__enquire :global(svg) {
+    flex: none;
     transition: transform 150ms ease;
   }
 
-  .card:hover .card__arrow {
-    transform: translateX(4px);
+  .card__enquire:hover :global(svg) {
+    transform: translateX(3px);
   }
 
   /* Featured (deadline) card */
   .card--featured {
     gap: var(--s-4);
-    padding: var(--s-6) var(--s-5) var(--s-6);
+    padding: var(--s-6) var(--s-5) var(--s-5);
     background: var(--c-navy);
     border-color: var(--c-navy);
     border-block-start: 4px solid var(--c-brass-light);
   }
+
   .card--featured:hover {
     border-color: var(--c-brass-light);
   }
+
   .card--featured:focus-within {
     outline-color: var(--c-navy);
   }
+
   .card--featured .card__icon {
     color: var(--c-brass-light);
   }
+
   .card--featured .card__title {
     font-size: clamp(1.45rem, 1.3rem + 0.6vw, 1.75rem);
   }
-  .card--featured .card__title a {
+
+  .card--featured .card__mainlink {
     color: var(--c-on-navy);
   }
+
   .card--featured .card__text {
     color: var(--c-on-navy-muted);
     font-size: var(--fs-body);
   }
+
   .card__note {
     padding-inline-start: var(--s-4);
     border-inline-start: 3px solid var(--c-brass-light);
     color: var(--c-on-navy);
     font-size: 1.0625rem;
   }
-  .card--featured .card__arrow {
+
+  .card--featured .card__footer {
+    border-block-start-color: rgb(255 255 255 / 0.18);
+  }
+
+  .card--featured .card__enquire {
     color: var(--c-brass-light);
   }
-  :global([dir='rtl']) .card__arrow {
+
+  .card--featured .card__enquire:hover {
+    color: var(--c-on-navy);
+  }
+
+  :global([dir='rtl']) .card__enquire :global(svg) {
     transform: scaleX(-1);
   }
 </style>

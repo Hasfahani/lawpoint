@@ -25,7 +25,7 @@ const a = firm.address.value;
         <span class="cblock__label">{d.ui.address}</span>
         <address>
           {a.street}<br />
-          {a.postalCode} {locale === 'tr' ? 'Viyana' : locale === 'de' ? a.locality : a.localityEn}, {locale === 'tr' ? 'Avusturya' : locale === 'de' ? a.country : a.countryEn}
+          {a.postalCode} {locale === 'de' ? a.locality : a.localityEn}, {locale === 'de' ? a.country : a.countryEn}
         </address>
       </div>
     </li>

@@ -28,7 +28,7 @@ interface Context {
   env: Env;
 }
 
-type Lang = 'de' | 'en' | 'tr';
+type Lang = 'de' | 'en';
 
 const LIMITS = { name: 200, email: 254, phone: 50, topic: 200, language: 50, message: 5000 } as const;
 const MIN_FILL_MS = 3000;
@@ -42,12 +42,6 @@ const TEXT = {
     unavailable: 'Das Formular ist derzeit nicht verfügbar. Bitte rufen Sie an oder schreiben Sie eine E-Mail.',
     back: 'Zurück zur Kontaktseite',
     backHref: '/kontakt/',
-  },
-  tr: {
-    ok: 'Teşekkür ederiz. Talebiniz büroya ulaştı. Size e-postayla yanıt vereceğiz.',
-    invalid: 'Lütfen adınızı, geçerli bir e-posta adresini ve mesajınızı girip onay kutusunu işaretleyin.',
-    unavailable: 'Form şu anda kullanılamıyor. Lütfen büroyu arayın veya e-posta gönderin.',
-    back: 'İletişim sayfasına dön', backHref: '/tr/iletisim/',
   },
   en: {
     ok: 'Thank you. Your enquiry has been received; you will get a reply as soon as possible.',
@@ -67,8 +61,7 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
   }
 
   const field = (name: string) => String(form.get(name) ?? '').trim();
-  const requested = field('lang');
-  const lang: Lang = requested === 'en' || requested === 'tr' ? requested : 'de';
+  const lang: Lang = field('lang') === 'en' ? 'en' : 'de';
 
   // Same-origin check: browsers always send Origin on cross-site POSTs.
   const origin = request.headers.get('Origin');
@@ -107,23 +100,22 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
   }
 
   const oneLine = (s: string) => s.replace(/[\r\n]+/g, ' ');
-  const subject = `Website-Anfrage: ${oneLine(data.topic || 'Ohne Thema')} – ${oneLine(data.name)}`.slice(0, 180);
+  const subject = `Website-Anfrage (${oneLine(data.topic || 'Allgemein')}): ${oneLine(data.name)}`.slice(0, 180);
   const text = [
     'Neue Anfrage über das Kontaktformular der Website',
     '',
     `Name:               ${oneLine(data.name)}`,
     `E-Mail:             ${data.email}`,
-    `Telefon:            ${oneLine(data.phone) || '–'}`,
-    `Thema:              ${oneLine(data.topic) || '–'}`,
-    `Bevorzugte Sprache: ${oneLine(data.language) || '–'}`,
-    `Zustelldatum:       ${data.deliveryDate ? formatDate(data.deliveryDate) : '–'}`,
-    `Seite:              ${lang === 'tr' ? 'Türkisch' : lang === 'en' ? 'Englisch' : 'Deutsch'}`,
+    `Telefon:            ${oneLine(data.phone) || 'nicht angegeben'}`,
+    `Thema:              ${oneLine(data.topic) || 'nicht angegeben'}`,
+    `Bevorzugte Sprache: ${oneLine(data.language) || 'nicht angegeben'}`,
+    `Zustelldatum:       ${data.deliveryDate ? formatDate(data.deliveryDate) : 'nicht angegeben'}`,
+    `Seite:              ${lang === 'en' ? 'Englisch' : 'Deutsch'}`,
     'Einwilligung:       ja (Datenschutzerklärung)',
     '',
     'Nachricht:',
     data.message,
     '',
-    '—',
     'Antworten Sie direkt auf diese E-Mail, um der anfragenden Person zu schreiben.',
   ].join('\n');
 

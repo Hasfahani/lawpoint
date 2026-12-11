@@ -2,6 +2,7 @@ import { BASE_PATH, SITE_URL } from '../config';
 import { practiceAreas, type PracticeKey } from '../data/practice-areas';
 import { dictionaries } from './index';
 import { defaultLocale, localeCodes, locales, type Locale } from './locales';
+import type { TopicKey } from './types';
 
 /** Every page of the site, independent of language. */
 export type PageKey = 'home' | 'about' | 'contact' | 'imprint' | 'privacy' | `practice/${PracticeKey}`;
@@ -40,6 +41,12 @@ function routePath(locale: Locale, key: PageKey): string {
 export function pathFor(locale: Locale, key: PageKey, hash?: string): string {
   const path = BASE_PATH + routePath(locale, key);
   return hash ? `${path}#${hash}` : path;
+}
+
+/** Direct enquiry form URL pre-selecting a specific service topic. */
+export function contactForTopic(locale: Locale, topicKey: TopicKey): string {
+  const path = BASE_PATH + routePath(locale, 'contact');
+  return `${path}?topic=${encodeURIComponent(topicKey)}#anfrage`;
 }
 
 export function absoluteUrl(path: string): string {

@@ -26,10 +26,6 @@ export const locales = {
     label: 'English',
     short: 'EN',
   },
-  tr: {
-    code: 'tr', htmlLang: 'tr', hreflang: 'tr', ogLocale: 'tr_TR',
-    dir: 'ltr', label: 'Türkçe', short: 'TR',
-  },
 } as const satisfies Record<string, LocaleConfig>;
 
 export interface LocaleConfig {

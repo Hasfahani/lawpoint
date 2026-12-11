@@ -1,6 +1,5 @@
 import { de } from './de';
 import { en } from './en';
-import { tr } from './tr';
 import type { Locale } from './locales';
 import type { Dict } from './types';
 
@@ -34,7 +33,6 @@ function deepTypo<T>(value: T, key = ''): T {
 export const dictionaries: Record<Locale, Dict> = {
   de: deepTypo(de),
   en: deepTypo(en),
-  tr: deepTypo(tr),
 };
 
 export function t(locale: Locale): Dict {

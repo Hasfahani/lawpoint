@@ -44,7 +44,7 @@ const [surname, ...companyForm] = firm.legalName.value.split(' ');
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="menu-toggle__bars" aria-hidden="true"></span>
-      <span class="visually-hidden">{d.ui.menu}</span>
+      <span class="menu-toggle__label">{d.ui.menu}</span>
     </button>
 
     <div class="site-nav" id="site-nav">
@@ -145,6 +145,11 @@ const [surname, ...companyForm] = firm.legalName.value.split(' ');
     letter-spacing: 0.02em;
   }
 
+  @media (max-width: 22rem) {
+    .site-header__inner { padding-inline: .5rem; column-gap: .2rem; }
+    .brand__tagline { font-size: .75rem; }
+  }
+
   .site-nav__list {
     display: flex;
     flex-direction: column;
@@ -194,7 +199,7 @@ const [surname, ...companyForm] = firm.legalName.value.split(' ');
   .language-nav a {
     display: grid;
     place-items: center;
-    min-width: 2rem;
+    min-width: 44px;
     min-height: 44px;
     color: var(--c-muted);
     font-size: .85rem;
@@ -214,6 +219,15 @@ const [surname, ...companyForm] = firm.legalName.value.split(' ');
     display: none;
   }
 
+  .menu-toggle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .site-nav {
     flex-basis: 100%;
     display: flex;
@@ -225,19 +239,29 @@ const [surname, ...companyForm] = firm.legalName.value.split(' ');
   :global(html.js) .menu-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 0.6em;
+    gap: 0.5em;
     min-height: 44px;
     justify-content: center;
-    width: 44px;
-    padding: 0;
+    min-width: 44px;
+    padding-inline: 0.65rem;
     border: 1px solid var(--c-navy);
     border-radius: var(--radius);
     background: transparent;
     color: var(--c-navy);
     font: inherit;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 0.95rem;
     cursor: pointer;
+  }
+
+  @media (min-width: 27rem) {
+    .menu-toggle__label {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+    }
   }
 
   .menu-toggle__bars,

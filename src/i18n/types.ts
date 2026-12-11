@@ -19,6 +19,17 @@ export interface FaqItem {
   a: string;
 }
 
+export type TopicKey =
+  | 'permit'
+  | 'family'
+  | 'rwr'
+  | 'business'
+  | 'citizenship'
+  | 'delay'
+  | 'appeal'
+  | 'retention'
+  | 'other';
+
 export interface ContentSection {
   id: string;
   title: string;
@@ -27,6 +38,9 @@ export interface ContentSection {
   list?: { intro?: string; items: string[] };
   /** HTML, shown as a highlighted note */
   note?: string;
+  /** Pre-selected contact form topic and tailored action label for this service */
+  topicKey: TopicKey;
+  enquireLabel: string;
 }
 
 export interface PracticeContent {
@@ -36,6 +50,9 @@ export interface PracticeContent {
   eyebrow: string;
   h1: string;
   lead: string;
+  imageAlt: string;
+  keyFactsTitle: string;
+  keyFacts: Array<{ term: string; detail: string }>;
   sections: ContentSection[];
   faq: FaqItem[];
   cta: { title: string; text: string };
@@ -107,8 +124,17 @@ export interface Dict {
       caption: { name: string; line: string };
       routesLabel: string;
       routes: Array<{ label: string; practice: PracticeKey; anchor: string }>;
+      reassurance: {
+        confidential: string;
+        languages: string;
+      };
       feeLink: string;
       portraitAlt: string;
+    };
+    aboutCard: {
+      label: string;
+      facadeAlt: string;
+      items: string[];
     };
     deadline: {
       title: string;
@@ -121,7 +147,17 @@ export interface Dict {
       title: string;
       intro: string;
       /** The first item with `featured` is shown larger (deadline case). */
-      items: Array<{ title: string; text: string; note?: string; featured?: boolean; practice: PracticeKey; anchor: string; icon: IconName }>;
+      items: Array<{
+        title: string;
+        text: string;
+        note?: string;
+        featured?: boolean;
+        practice: PracticeKey;
+        anchor: string;
+        topicKey: TopicKey;
+        enquireLabel: string;
+        icon: IconName;
+      }>;
     };
     credentials: {
       eyebrow: string;
@@ -211,7 +247,8 @@ export interface Dict {
     required: string;
     topic: string;
     topicChoose: string;
-    topics: string[];
+    topics: Array<{ key: TopicKey; label: string }>;
+    topicPrefilledHint: string;
     deliveryDate: string;
     deliveryDateHint: string;
     language: string;

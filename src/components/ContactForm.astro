@@ -74,10 +74,11 @@ const consentHtml = f.consentText.replace('{privacy}', pathFor(locale, 'privacy'
 
     <div class="field">
       <label for="f-topic">{f.topic} <span class="opt">({f.optional})</span></label>
-      <select id="f-topic" name="topic">
+      <select id="f-topic" name="topic" aria-describedby="f-topic-hint">
         <option value="">{f.topicChoose}</option>
-        {f.topics.map((topic) => <option>{topic}</option>)}
+        {f.topics.map((topic) => <option value={topic.label} data-topic-key={topic.key}>{topic.label}</option>)}
       </select>
+      <p id="f-topic-hint" class="field__hint field__hint--prefill" hidden>{f.topicPrefilledHint}</p>
     </div>
 
     <div class="field">
@@ -107,6 +108,19 @@ const consentHtml = f.consentText.replace('{privacy}', pathFor(locale, 'privacy'
     var button = form.querySelector('button[type="submit"]');
     button.disabled = false;
     form.elements.namedItem('t').value = String(Date.now());
+    try {
+      var params = new URLSearchParams(location.search);
+      var prefillKey = params.get('topic') || params.get('thema');
+      if (prefillKey) {
+        var select = document.getElementById('f-topic');
+        var match = select && select.querySelector('option[data-topic-key="' + CSS.escape(prefillKey) + '"]');
+        if (match) {
+          select.value = match.value;
+          var hint = document.getElementById('f-topic-hint');
+          if (hint) hint.hidden = false;
+        }
+      }
+    } catch (_) {}
     function show(kind, attr) {
       status.textContent = form.getAttribute(attr);
       status.className = 'form__status is-' + kind;
@@ -240,6 +254,11 @@ const consentHtml = f.consentText.replace('{privacy}', pathFor(locale, 'privacy'
   .field__hint {
     font-size: 0.95rem;
     color: var(--c-muted);
+  }
+
+  .field__hint--prefill {
+    color: var(--c-ok);
+    font-weight: 600;
   }
 
   .field__err {

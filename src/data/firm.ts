@@ -128,7 +128,7 @@ export const lawyer = {
 } as const;
 
 /** Formatted single-line address, e.g. for the footer. */
-export function addressLine(locale: 'de' | 'en' | string = 'de'): string {
+export function addressLine(locale: 'de' | 'en' = 'de'): string {
   const a = firm.address.value;
-  return `${a.street}, ${a.postalCode} ${locale === 'tr' ? 'Viyana' : locale === 'de' ? a.locality : a.localityEn}`;
+  return `${a.street}, ${a.postalCode} ${locale === 'de' ? a.locality : a.localityEn}`;
 }

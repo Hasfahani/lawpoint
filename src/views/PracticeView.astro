@@ -1,18 +1,23 @@
 ---
 /**
  * Template for every practice-area page. Content: `practice.<key>` in the language files.
- * Adding a practice area = one entry in src/data/practice-areas.ts + content per language.
+ * Includes an editorial visual banner, a scannable statutory key-facts summary, and a
+ * pre-filled consultation enquiry link at the end of every individual service section.
  */
+import { Image } from 'astro:assets';
+import consultationImg from '../../assets/raw/vienna-consultation-table.jpg';
+import viennaAvenueImg from '../../assets/raw/vienna-morning-avenue.jpg';
 import CtaBand from '../components/CtaBand.astro';
 import CtaButton from '../components/CtaButton.astro';
 import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
 import Tbc from '../components/Tbc.astro';
 import { firm, lawyer } from '../data/firm';
 import type { PracticeKey } from '../data/practice-areas';
 import { t, type Locale } from '../i18n';
-import { absoluteUrl, pathFor } from '../i18n/routes';
+import { absoluteUrl, contactForTopic, pathFor } from '../i18n/routes';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { squarePortrait } from '../lib/images';
 import { buildSchema } from '../lib/schema';
@@ -26,6 +31,7 @@ const { locale, practice } = Astro.props;
 const d = t(locale);
 const p = d.practice[practice];
 const key = `practice/${practice}` as const;
+const editorialImage = practice === 'fremdenrecht' ? consultationImg : viennaAvenueImg;
 
 const breadcrumbs = [
   { name: d.ui.home, path: pathFor(locale, 'home') },
@@ -48,7 +54,9 @@ const schema = buildSchema({
 <BaseLayout locale={locale} pageKey={key} title={p.meta.title} description={p.meta.description} schema={schema}>
   <PageHeader breadcrumbLabel={d.ui.breadcrumb} breadcrumbs={breadcrumbs} eyebrow={p.eyebrow} title={p.h1} lead={p.lead}>
     <div class="btn-row">
-      <CtaButton href={pathFor(locale, 'contact', 'anfrage')} icon="arrow">{d.ui.appointment}</CtaButton>
+      <CtaButton href={contactForTopic(locale, practice === 'staatsbuergerschaft' ? 'citizenship' : 'permit')} icon="arrow">
+        {d.ui.appointment}
+      </CtaButton>
       <CtaButton href={firm.phone.value.href} variant="secondary" icon="phone">
         <span><span class="visually-hidden">{d.ui.call}: </span>{firm.phone.value.display}</span>
       </CtaButton>
@@ -92,6 +100,33 @@ const schema = buildSchema({
     </aside>
 
     <div class="practice__content">
+      <figure class="practice__banner">
+        <Image
+          src={editorialImage}
+          alt={p.imageAlt}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 64rem) 46rem, 92vw"
+          format="webp"
+          quality={80}
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
+      <aside class="keyfacts" aria-labelledby="keyfacts-titel">
+        <h2 id="keyfacts-titel" class="keyfacts__title">{p.keyFactsTitle}</h2>
+        <dl class="keyfacts__grid">
+          {
+            p.keyFacts.map((kf) => (
+              <div>
+                <dt>{kf.term}</dt>
+                <dd>{kf.detail}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </aside>
+
       {
         p.sections.map((s) => (
           <section id={s.id} class="psec" aria-labelledby={`${s.id}-titel`}>
@@ -112,6 +147,12 @@ const schema = buildSchema({
               )}
               {s.note && <p class="psec__note" set:html={s.note} />}
             </div>
+            <p class="psec__action">
+              <a class="psec__enquire" href={contactForTopic(locale, s.topicKey)}>
+                <span>{s.enquireLabel}</span>
+                <Icon name="arrow" size={18} />
+              </a>
+            </p>
           </section>
         ))
       }
@@ -129,7 +170,7 @@ const schema = buildSchema({
   .practice {
     display: grid;
     gap: var(--s-7);
-    padding-block: clamp(3rem, 6vw, 5rem);
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
   }
 
   @media (min-width: 64rem) {
@@ -159,6 +200,64 @@ const schema = buildSchema({
   .practice__aside {
     display: grid;
     gap: var(--s-5);
+  }
+
+  .practice__banner {
+    margin: 0 0 var(--s-6);
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--c-line);
+    background: var(--c-stone);
+  }
+
+  .practice__banner :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .keyfacts {
+    margin-block-end: var(--s-8);
+    padding: var(--s-5);
+    background: var(--c-stone);
+    border-block-start: 3px solid var(--c-brass-light);
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  .keyfacts__title {
+    margin-block-end: var(--s-4);
+    font-family: var(--ff-sans);
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-brass);
+  }
+
+  .keyfacts__grid {
+    display: grid;
+    gap: var(--s-4) var(--s-6);
+  }
+
+  @media (min-width: 40rem) {
+    .keyfacts__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .keyfacts__grid dt {
+    font-family: var(--ff-serif);
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--c-navy);
+  }
+
+  .keyfacts__grid dd {
+    margin: 0.2rem 0 0;
+    font-size: 0.98rem;
+    line-height: 1.45;
+    color: var(--c-ink);
   }
 
   .toc {
@@ -261,5 +360,41 @@ const schema = buildSchema({
     background: var(--c-stone);
     border-inline-start: 3px solid var(--c-brass);
     border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
+  .psec__action {
+    margin-block-start: var(--s-5);
+  }
+
+  .psec__enquire {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid var(--c-navy);
+    border-radius: var(--radius);
+    background: var(--c-paper);
+    color: var(--c-navy);
+    font-size: 0.98rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .psec__enquire:hover {
+    background: var(--c-navy);
+    color: var(--c-on-navy);
+  }
+
+  .psec__enquire :global(svg) {
+    flex: none;
+    transition: transform 150ms ease;
+  }
+
+  .psec__enquire:hover :global(svg) {
+    transform: translateX(3px);
   }
 </style>
