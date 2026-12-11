@@ -136,6 +136,7 @@ export const de: Dict = {
           title: 'Bescheid erhalten: Was ist jetzt zu tun?',
           text: 'Gegen einen ablehnenden Bescheid ist Beschwerde an das Verwaltungsgericht möglich. Die Frist beträgt meist vier Wochen ab Zustellung.',
           note: 'Bewahren Sie den Bescheid samt Kuvert auf, weil das Zustelldatum den Fristlauf bestimmt.',
+          figure: { value: '4 Wochen', label: 'übliche Beschwerdefrist ab Zustellung' },
           featured: true,
           practice: 'fremdenrecht',
           anchor: 'beschwerde',
@@ -194,7 +195,7 @@ export const de: Dict = {
         },
         {
           label: 'Universität Salzburg',
-          text: 'Doktorat der Rechtswissenschaften 2003, danach Universitätsassistent am Fachbereich Öffentliches Recht',
+          text: 'Doktorat der Rechtswissenschaften 2003; Universitätsassistent am Fachbereich Öffentliches Recht',
         },
         {
           label: 'Fachpublikation',
@@ -568,7 +569,7 @@ export const de: Dict = {
     lead: 'Rechtsanwalt in Wien mit den Schwerpunkten Fremden-, Aufenthalts- und Staatsbürgerschaftsrecht.',
     portraitAlt: 'Dr. Metin Akyürek, Rechtsanwalt in Wien, im dunkelblauen Sakko',
     intro: [
-      'Gemeinsam mit Philipp Haas-Köhler habe ich ma law (Austrian Residency & Citizenship Advisory) aufgebaut. Unsere Tätigkeit konzentriert sich auf das österreichische öffentliche Recht, insbesondere auf Aufenthaltstitel und Staatsbürgerschaft.',
+      'Seit 2013 bin ich selbständiger Rechtsanwalt in Wien. Seit 2026 führe ich meine Kanzlei als Akyürek Rechtsanwalts GmbH. Mein Schwerpunkt liegt im österreichischen öffentlichen Recht, insbesondere bei Aufenthaltstiteln und der Staatsbürgerschaft.',
       'Vor meiner Zulassung als Rechtsanwalt war ich Universitätsassistent am Fachbereich Öffentliches Recht der Universität Salzburg sowie Schriftführer am Verfassungsgerichtshof in Wien. Dort habe ich aus nächster Nähe erfahren, nach welchen Maßstäben Behörden und Höchstgerichte Verfahren beurteilen. Diese Erfahrung bringe ich heute in jedes Mandat ein.',
       'Darüber hinaus berate ich internationale Unternehmen und Gründer bei der Betriebsansiedelung sowie bei Aufenthaltsbewilligungen für Schlüsselkräfte.',
     ],
@@ -622,12 +623,12 @@ export const de: Dict = {
       },
       {
         title: 'Verständliche Kommunikation',
-        text: 'Juristische Schritte erkläre ich ohne Fachchinesisch, damit Sie jede Entscheidung nachvollziehen können.',
+        text: 'Juristische Schritte erkläre ich ohne Juristendeutsch, damit Sie jede Entscheidung nachvollziehen können.',
       },
     ],
     languagesTitle: 'Sprachen',
     languagesText:
-      'Ich berate auf Deutsch und Türkisch auf muttersprachlichem Niveau sowie verhandlungssicher auf Englisch. Mein Berufsprofil führt zudem Italienisch und Spanisch an.',
+      'Ich berate auf Deutsch, Türkisch und Englisch.',
     languagesTbc: 'Beratungssprachen',
     membershipTitle: 'Kammerzugehörigkeit',
     membershipText:

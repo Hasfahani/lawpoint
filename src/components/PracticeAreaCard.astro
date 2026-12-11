@@ -14,10 +14,11 @@ interface Props {
   enquireLabel: string;
   icon: IconName;
   note?: string;
+  figure?: { value: string; label: string };
   featured?: boolean;
 }
 
-const { title, text, href, enquireHref, enquireLabel, icon, note, featured = false } = Astro.props;
+const { title, text, href, enquireHref, enquireLabel, icon, note, figure, featured = false } = Astro.props;
 ---
 
 <article class:list={['card', { 'card--featured': featured }]}>
@@ -25,6 +26,14 @@ const { title, text, href, enquireHref, enquireLabel, icon, note, featured = fal
   <h3 class="card__title"><a class="card__mainlink" href={href}>{title}</a></h3>
   <p class="card__text">{text}</p>
   {note && <p class="card__note">{note}</p>}
+  {
+    figure && (
+      <p class="card__figure">
+        <span class="card__figure-value">{figure.value}</span>
+        <span class="card__figure-label">{figure.label}</span>
+      </p>
+    )
+  }
   <div class="card__footer">
     <a class="card__enquire" href={enquireHref}>
       <span>{enquireLabel}</span>
@@ -166,6 +175,34 @@ const { title, text, href, enquireHref, enquireLabel, icon, note, featured = fal
     border-inline-start: 3px solid var(--c-brass-light);
     color: var(--c-on-navy);
     font-size: 1.0625rem;
+  }
+
+  /* Key figure: fills the tall featured tile with the one number visitors must remember */
+  .card__figure {
+    display: grid;
+    gap: 0.2rem;
+    margin-block-start: auto;
+    padding-block-start: var(--s-5);
+  }
+
+  .card__figure-value {
+    color: var(--c-brass-light);
+    font-family: var(--ff-serif);
+    font-size: clamp(2.75rem, 2.2rem + 2vw, 3.75rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: lining-nums;
+  }
+
+  .card__figure-label {
+    color: var(--c-on-navy-muted);
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+  }
+
+  .card__figure + .card__footer {
+    margin-block-start: var(--s-3);
   }
 
   .card--featured .card__footer {

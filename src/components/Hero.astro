@@ -288,6 +288,14 @@ const h = d.home.hero;
       height: auto;
       aspect-ratio: 4 / 4.7;
       object-position: 50% 22%;
+      /* offset stone plate + brass hairline: anchors the portrait on the paper background */
+      box-shadow:
+        1.1rem 1.1rem 0 0 var(--c-stone),
+        1.1rem 1.1rem 0 1px var(--c-brass-line);
+    }
+
+    .hero__caption {
+      margin-block-start: 0.6rem;
     }
 
     .routes {

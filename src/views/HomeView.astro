@@ -71,6 +71,7 @@ const schema = buildSchema({
               title={item.title}
               text={item.text}
               note={item.note}
+              figure={item.figure}
               featured={item.featured}
               icon={item.icon}
               href={pathFor(locale, `practice/${item.practice}`, item.anchor)}
@@ -143,32 +144,39 @@ const schema = buildSchema({
   <!-- 6 About -->
   <Section id="ueber-mich" tone="paper">
     <div class="about">
-      <aside class="practice-card" aria-label={h.aboutCard.label}>
+      <figure class="about__media">
         <Image
-          class="practice-card__img"
+          class="about__img"
           src={jugendstilFacade}
           alt={h.aboutCard.facadeAlt}
-          widths={[360, 560, 800]}
-          sizes="(min-width: 48rem) 18rem, 92vw"
+          widths={[480, 720, 960, 1280]}
+          sizes="(min-width: 64rem) 30rem, (min-width: 48rem) 42vw, 92vw"
           format="webp"
           quality={80}
           loading="lazy"
           decoding="async"
         />
-        <div class="practice-card__body">
-          <p class="practice-card__firm">{d.brand.name}</p>
-          <ul role="list">
-            {h.aboutCard.items.map((line) => <li>{line}</li>)}
-          </ul>
-        </div>
-      </aside>
+      </figure>
       <div class="about__text">
         <span class="eyebrow">{h.about.eyebrow}</span>
         <h2 id="ueber-mich-titel">{h.about.title}</h2>
         <div class="prose">
           {h.about.paragraphs.map((p) => <p set:html={p} />)}
         </div>
-        <p class="about__link"><a href={pathFor(locale, 'about')}>{h.about.link}</a></p>
+        <div class="firm-facts" role="group" aria-label={h.aboutCard.label}>
+          <p class="firm-facts__name">{d.brand.name}</p>
+          <ul role="list">
+            {
+              h.aboutCard.items.map((line, i) => (
+                <li>
+                  <Icon name={(['pin', 'speech', 'citizenship'] as const)[i] ?? 'check'} size={20} />
+                  <span>{line}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <p class="about__link"><a href={pathFor(locale, 'about')}>{h.about.link} <span aria-hidden="true">→</span></a></p>
       </div>
     </div>
   </Section>
@@ -356,40 +364,62 @@ const schema = buildSchema({
     font-weight: 600;
   }
 
-  /* About */
+  /* About: editorial split, large architectural image + text with firm facts */
   .about {
     display: grid;
     gap: var(--s-6);
-    align-items: start;
+    align-items: center;
   }
 
   @media (min-width: 48rem) {
     .about {
-      grid-template-columns: 18.5rem minmax(0, 1fr);
-      gap: var(--s-7);
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(2.5rem, 6vw, 5.5rem);
     }
   }
 
-  .practice-card {
-    overflow: hidden;
-    background: var(--c-stone);
-    border: 1px solid var(--c-line);
-    border-radius: var(--radius);
+  .about__media {
+    position: relative;
+    margin: 0;
   }
 
-  .practice-card__img {
+  /* offset brass frame gives depth without decoration */
+  @media (min-width: 48rem) {
+    .about__media::before {
+      content: '';
+      position: absolute;
+      inset: 1.25rem -1.25rem -1.25rem 1.25rem;
+      border: 1px solid var(--c-brass-light);
+      border-radius: var(--radius);
+      pointer-events: none;
+    }
+  }
+
+  .about__img {
+    position: relative;
+    display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
-    border-block-end: 3px solid var(--c-brass-light);
+    object-position: 72% 50%;
+    border-radius: var(--radius);
+    background: var(--c-stone);
   }
 
-  .practice-card__body {
+  .about__text h2 {
+    margin-block-end: var(--s-4);
+  }
+
+  .firm-facts {
+    margin-block-start: var(--s-6);
     padding: var(--s-5);
+    background: var(--c-stone);
+    border-inline-start: 3px solid var(--c-brass-light);
+    border-radius: 0 var(--radius) var(--radius) 0;
   }
 
-  .practice-card__firm {
+  .firm-facts__name {
     margin-block-end: var(--s-3);
     font-family: var(--ff-serif);
     font-size: 1.2rem;
@@ -398,24 +428,26 @@ const schema = buildSchema({
     color: var(--c-navy);
   }
 
-  .practice-card ul {
+  .firm-facts ul {
     display: grid;
-    gap: var(--s-2);
+    gap: var(--s-3);
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 0.95rem;
+  }
+
+  .firm-facts li {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: var(--s-3);
+    align-items: start;
+    font-size: 1.0625rem;
     line-height: 1.45;
-    color: var(--c-muted);
   }
 
-  .practice-card li + li {
-    padding-block-start: var(--s-2);
-    border-block-start: 1px solid var(--c-line);
-  }
-
-  .about__text h2 {
-    margin-block-end: var(--s-4);
+  .firm-facts :global(svg) {
+    margin-block-start: 0.15rem;
+    color: var(--c-brass);
   }
 
   .about__link {

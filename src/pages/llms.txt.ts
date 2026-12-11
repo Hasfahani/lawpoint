@@ -25,7 +25,7 @@ export const GET: APIRoute = () => {
     `- Legal entity: ${firm.legalName.value} (${firm.registerNumber.value}, ${firm.registerCourt.value})`,
     `- Lawyer: ${lawyer.name}, independent Austrian lawyer (Rechtsanwalt) since 2013; bar exam passed with distinction (2012); member of ${firm.chamber.value.name}`,
     `- Public-law background: Clerk (Schriftführer) at the Constitutional Court of Austria (Verfassungsgerichtshof, 2006 to 2008); Dr. iur. (2003) and former university assistant in public law at the University of Salzburg`,
-    `- Peer-reviewed scholarship: "${lawyer.publication.title}", ${lawyer.publication.journal} ${lawyer.publication.volume} (${lawyer.publication.year}), https://doi.org/10.1007/s00708-007-0202-5`,
+    `- Academic publication: "${lawyer.publication.title}", ${lawyer.publication.journal} ${lawyer.publication.volume} (${lawyer.publication.year}), https://doi.org/10.1007/s00708-007-0202-5`,
     `- Office address: ${addressLine('de')}, Österreich (near Naschmarkt / ${firm.transit.value})`,
     `- Consultation languages: German, English, Turkish`,
     `- Full machine-readable reference: ${absoluteUrl(withBase('/llms-full.txt'))}`,

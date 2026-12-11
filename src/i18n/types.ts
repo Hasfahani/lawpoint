@@ -151,6 +151,8 @@ export interface Dict {
         title: string;
         text: string;
         note?: string;
+        /** Large key figure on the featured tile, e.g. the usual appeal period. */
+        figure?: { value: string; label: string };
         featured?: boolean;
         practice: PracticeKey;
         anchor: string;

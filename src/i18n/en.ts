@@ -100,7 +100,7 @@ export const en: Dict = {
     hero: {
       eyebrow: 'Law firm in Vienna · 1060 Mariahilf',
       h1: 'Austrian residence permits and citizenship',
-      lead: 'I review your application, follow up on delays at Vienna’s immigration authority (MA 35), and represent you before the courts if you need to challenge a refusal.',
+      lead: 'I review your application, follow up on delays at Vienna’s immigration authority (MA 35) and represent you before the courts if you need to challenge a refusal.',
       caption: {
         name: 'Dr. Metin Akyürek',
         line: 'Austrian lawyer since 2013 · former clerk at the Constitutional Court',
@@ -136,6 +136,7 @@ export const en: Dict = {
           title: 'Received a refusal: what happens next?',
           text: 'You can challenge a negative decision before the administrative court. In most cases the appeal window is four weeks from formal delivery.',
           note: 'Keep the decision letter together with its postal envelope, as the date of service sets your legal deadline.',
+          figure: { value: '4 weeks', label: 'usual appeal period from service' },
           featured: true,
           practice: 'fremdenrecht',
           anchor: 'beschwerde',
@@ -154,7 +155,7 @@ export const en: Dict = {
         },
         {
           title: 'Bringing your family to Austria',
-          text: 'Family reunification for relatives of Austrian citizens, EEA nationals and third-country residents.',
+          text: 'Family reunification for relatives of Austrian citizens, EEA nationals and third-country nationals.',
           practice: 'fremdenrecht',
           anchor: 'familie',
           topicKey: 'family',
@@ -186,7 +187,7 @@ export const en: Dict = {
       eyebrow: 'Background',
       title: 'Experience you can verify',
       intro:
-        'Immigration and citizenship law is rooted in Austrian public and constitutional law. My career led through university research and the Constitutional Court before founding my practice.',
+        'Immigration and citizenship law is rooted in Austrian public and constitutional law. My path led from university research and the Constitutional Court to my own practice.',
       items: [
         {
           label: 'Constitutional Court',
@@ -194,11 +195,11 @@ export const en: Dict = {
         },
         {
           label: 'University of Salzburg',
-          text: 'Doctorate in law (Dr. iur.) in 2003, followed by research and teaching as university assistant in public law',
+          text: 'Doctorate in law (Dr. iur.) in 2003; university assistant in public law, with research and teaching',
         },
         {
           label: 'Academic publication',
-          text: '<a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener" hreflang="de">Peer-reviewed article on the legal status of third-country family members</a> (in German), Journal of Public Law (ZÖR), 2007',
+          text: '<a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener" hreflang="de">Article on the legal status of third-country family members</a> (in German), Journal of Public Law (ZÖR), 2007',
         },
         {
           label: 'Independent lawyer',
@@ -211,7 +212,7 @@ export const en: Dict = {
     process: {
       eyebrow: 'Working together',
       title: 'How your case moves forward',
-      intro: 'Four clear steps ensure you always know where your procedure stands and what comes next.',
+      intro: 'Four clear steps ensure you always know where your case stands and what comes next.',
       steps: [
         {
           title: 'Initial enquiry',
@@ -243,7 +244,7 @@ export const en: Dict = {
     costs: {
       eyebrow: 'Fees',
       title: 'How legal fees are structured',
-      intro: 'The initial consultation, ongoing representation and government filing fees are kept separate and transparent.',
+      intro: 'The initial consultation, further representation and government fees are itemised separately.',
       models: [
         {
           title: 'Fixed fee',
@@ -251,7 +252,7 @@ export const en: Dict = {
         },
         {
           title: 'Hourly rate',
-          text: 'Billed according to actual time invested at an hourly rate agreed in advance.',
+          text: 'Billed by the time actually spent, at an hourly rate agreed in advance.',
         },
         {
           title: 'Statutory tariff',
@@ -268,9 +269,9 @@ export const en: Dict = {
       label: 'The firm at a glance',
       facadeAlt: 'Viennese Jugendstil cream plaster facade with gilded laurel relief and a deep-navy casement window',
       items: [
-        'Köstlergasse 1/23, 1060 Vienna (by Naschmarkt)',
+        'Köstlergasse 1/23, 1060 Vienna (near the Naschmarkt)',
         'Consultations in German, English and Turkish',
-        'Admitted to the Vienna Bar Association',
+        'Member of the Vienna Bar Association',
       ],
     },
 
@@ -278,7 +279,7 @@ export const en: Dict = {
       eyebrow: 'About',
       title: 'Dr. Metin Akyürek',
       paragraphs: [
-        'My years at the University of Salzburg and at Austria’s Constitutional Court continue to shape my legal work today. I examine every procedure from its statutory and constitutional foundations and represent clients from initial filings right through administrative court proceedings.',
+        'My years at the University of Salzburg and at Austria’s Constitutional Court continue to shape my legal work today. I approach every case from its statutory and constitutional foundations and represent clients from the first application through to administrative court proceedings.',
       ],
       link: 'More about my background',
       portraitAlt: 'Portrait of Dr. Metin Akyürek',
@@ -314,7 +315,7 @@ export const en: Dict = {
     location: {
       eyebrow: 'Office',
       title: 'Practice in 1060 Vienna',
-      intro: 'Our office on Köstlergasse in Vienna’s 6th district sits just steps from Naschmarkt and U4 Kettenbrückengasse. Meetings are arranged by appointment.',
+      intro: 'Our office on Köstlergasse in Vienna’s 6th district is a few minutes’ walk from the Naschmarkt and Kettenbrückengasse underground station (U4). Meetings are arranged by appointment.',
       privacyNote: 'This site sets no cookies and uses no tracking scripts. The street map loads only if you click to open it.',
     },
   },
@@ -329,7 +330,7 @@ export const en: Dict = {
           'Residence permits, Red-White-Red Card, family reunification and EU long-term residence: advice and representation before MA 35, BFA and Austrian courts.',
       },
       eyebrow: 'Area of practice',
-      h1: 'Immigration and Residence Law',
+      h1: 'Immigration and residence law',
       lead: 'Whether you plan to relocate to Austria, hire international talent, reunite your family or challenge a refusal, I help you select the right permit, prepare a complete file and represent you before authorities and courts.',
       imageAlt: 'Sunlit solid oak consultation table with a document folder in a Viennese Altbau room (illustrative photograph)',
       keyFactsTitle: 'Key statutory deadlines at a glance',
@@ -353,7 +354,7 @@ export const en: Dict = {
               'identifying the permit category best suited to your personal or professional plans',
               'preparing complete first-time and renewal submissions',
               'changing your residence purpose, such as transitioning from a student permit to a Red-White-Red Card',
-              'securing permanent EU long-term residence (Daueraufenthalt EU) after five years of uninterrupted settlement',
+              'moving to permanent EU long-term residence (Daueraufenthalt EU) after five years of uninterrupted settlement',
             ],
           },
           topicKey: 'permit',
@@ -374,7 +375,7 @@ export const en: Dict = {
           id: 'rot-weiss-rot-karte',
           title: 'Red-White-Red Card and skilled professionals',
           paragraphs: [
-            'The Red-White-Red Card grants qualified professionals from non-EU countries combined residence and work authorisation. Categories cover very highly qualified individuals, skilled workers in shortage occupations, other key workers, graduates of Austrian universities and regular core employees. Points and statutory salary thresholds are reviewed by the Public Employment Service (AMS).',
+            'The Red-White-Red Card grants qualified professionals from non-EU countries combined residence and work authorisation. Categories cover very highly qualified individuals, skilled workers in shortage occupations, other key workers, graduates of Austrian universities and regular workers (Stammmitarbeiter). Points and statutory salary thresholds are reviewed by the Public Employment Service (AMS).',
           ],
           list: {
             intro: 'Support for professionals and sponsoring employers:',
@@ -433,7 +434,7 @@ export const en: Dict = {
         },
         {
           q: 'How much income is required for family reunification?',
-          a: 'You must demonstrate regular, independent income high enough to ensure no reliance on social assistance (§ 11 Abs 5 NAG). Authorities calculate this using the annual reference rates under § 293 ASVG plus recurring housing costs, loan instalments and maintenance duties above the statutory deductible.',
+          a: 'You must demonstrate regular, independent income high enough to ensure no reliance on social assistance (§ 11 Abs 5 NAG). The benchmark is the annually adjusted reference rates under § 293 ASVG, plus regular commitments such as rent, loan repayments and maintenance obligations, less a statutory housing allowance (freie Station, § 292 Abs 3 ASVG).',
         },
         {
           q: 'What does EU long-term residence (Daueraufenthalt EU) offer?',
@@ -459,7 +460,7 @@ export const en: Dict = {
           'Naturalisation in Vienna: eligibility check, MA 35 procedure, delay complaints (Säumnisbeschwerde) and appeals to the Vienna Administrative Court.',
       },
       eyebrow: 'Area of practice',
-      h1: 'Austrian Citizenship and Naturalisation in Vienna',
+      h1: 'Austrian citizenship and naturalisation in Vienna',
       lead: 'I check whether you meet every statutory requirement before you apply, guide you through MA 35 scrutiny, and represent you before the Vienna Administrative Court if your file stalls or is refused.',
       imageAlt: 'Quiet Viennese residential avenue with 19th-century facades, linden trees and tram rails in warm morning sunlight (illustrative photograph)',
       keyFactsTitle: 'Key rules in Austrian citizenship cases',
@@ -474,18 +475,18 @@ export const en: Dict = {
           id: 'voraussetzungen',
           title: 'Requirements for naturalisation',
           paragraphs: [
-            'A primary route to Austrian citizenship requires ten years of lawful and uninterrupted residence in Austria, including at least five years with a settlement permit. Reduced six-year residence routes exist under the Citizenship Act (StbG), including for spouses of Austrian citizens, EEA citizens and applicants demonstrating exceptional personal or professional integration.',
+            'The most common route to Austrian citizenship requires ten years of lawful and uninterrupted residence in Austria, including at least five years with a settlement permit. Reduced six-year residence routes exist under the Citizenship Act (StbG), including for spouses of Austrian citizens, EEA citizens and applicants demonstrating exceptional personal or professional integration.',
           ],
           list: {
             intro: 'Across routes, applicants generally need to demonstrate:',
             items: [
-              'secure, independent means of subsistence across the statutory calculation period without social-aid reliance',
+              'secure, independent means of subsistence over the statutory calculation period, without relying on social assistance',
               'German proficiency (normally level B1, or B2 on certain six-year routes) and passing the Austrian citizenship exam',
               'a clean record free of disqualifying criminal convictions or serious administrative penalties',
               'renunciation of their previous nationality following formal assurance of Austrian citizenship, unless an exception applies',
             ],
           },
-          note: 'Persecuted victims of the Nazi regime and their direct descendants qualify under a separate, fee-exempt declaration procedure (§ 58c StbG) while keeping their existing nationality.',
+          note: 'Victims of persecution by the Nazi regime and their direct descendants can acquire citizenship through a separate, fee-exempt notification procedure (§ 58c StbG) while keeping their existing nationality.',
           topicKey: 'citizenship',
           enquireLabel: 'Request a citizenship eligibility check',
         },
@@ -493,7 +494,7 @@ export const en: Dict = {
           id: 'ablauf',
           title: 'Navigating the MA 35 procedure',
           paragraphs: [
-            'In Vienna, MA 35 administers citizenship files. Once lodged, the authority audits every month of residence, income calculation and background clearance across multiple agencies. Incomplete paperwork or miscalculated income averages frequently add many months to processing times.',
+            'In Vienna, MA 35 handles citizenship applications. Once an application has been lodged, the authority checks every period of residence, the income calculation and criminal-record information from several agencies. Incomplete paperwork or miscalculated income averages frequently add many months to processing times.',
           ],
           list: {
             intro: 'How I support your application from start to finish:',
@@ -512,7 +513,7 @@ export const en: Dict = {
           title: 'When naturalisation stalls: delay complaints (Säumnisbeschwerde)',
           paragraphs: [
             'Under § 73 AVG, the authority is required to decide on a citizenship application within six months. Where no decision is issued, applicants may lodge a formal delay complaint (Säumnisbeschwerde) with the Vienna Administrative Court (§ 8 VwGVG). Filed at MA 35, it gives the authority a final three-month window to issue its decision before jurisdiction transfers directly to the court.',
-            'For a delay complaint to succeed, the delay must rest predominantly with the authority rather than missing applicant documents. Where possible, I inspect the official case file beforehand to verify that your application is ready for decision.',
+            'For a delay complaint to succeed, the delay must be predominantly the authority’s responsibility, not the result of documents missing from the applicant. Where possible, I inspect the official case file beforehand to verify that your application is ready for decision.',
           ],
           topicKey: 'delay',
           enquireLabel: 'Have a citizenship delay complaint assessed',
@@ -548,7 +549,7 @@ export const en: Dict = {
         },
         {
           q: 'Do I have to give up my current citizenship?',
-          a: 'As a general principle, Austrian law restricts dual citizenship upon naturalisation. MA 35 first issues a conditional assurance (Zusicherung), giving you typically two years to document release from your previous nationality. Statutory exceptions exist where release is legally impossible or unreasonable, as well as for § 58c StbG declarations.',
+          a: 'As a general principle, Austrian law restricts dual citizenship upon naturalisation. MA 35 first issues a conditional assurance (Zusicherung), which typically gives you two years to document your release from your previous nationality. Statutory exceptions exist where release is legally impossible or unreasonable, as well as for § 58c StbG declarations.',
         },
         {
           q: 'When does a delay complaint (Säumnisbeschwerde) make sense?',
@@ -568,8 +569,8 @@ export const en: Dict = {
     lead: 'Austrian lawyer in Vienna focusing on immigration, residence and citizenship law.',
     portraitAlt: 'Dr. Metin Akyürek, lawyer in Vienna, smiling in a navy jacket',
     intro: [
-      'Together with Philipp Haas-Köhler, I co-founded ma law (Austrian Residency & Citizenship Advisory). Our work centres on Austrian public law, with particular emphasis on residence rights and Austrian citizenship.',
-      'Before entering private practice, I served as a university assistant in the Department of Public Law at the University of Salzburg and as a clerk (Schriftführer) at Austria’s Constitutional Court in Vienna. Working inside the Constitutional Court taught me first-hand how administrative authorities and supreme courts scrutinise public-law cases, insight I apply directly for my clients today.',
+      'I have practised as an independent lawyer in Vienna since 2013 and have run my practice as Akyürek Rechtsanwalts GmbH since 2026. My work centres on Austrian public law, in particular residence rights and Austrian citizenship.',
+      'Before entering private practice, I served as a university assistant in the Department of Public Law at the University of Salzburg and as a clerk (Schriftführer) at Austria’s Constitutional Court in Vienna. My time at the Constitutional Court showed me first-hand how authorities and the highest courts assess public-law cases. I bring that insight to every case today.',
       'I also advise international companies, founders and employers on business establishment in Austria and work-residence permits for key personnel.',
     ],
     focusTitle: 'Areas of focus',
@@ -627,7 +628,7 @@ export const en: Dict = {
     ],
     languagesTitle: 'Languages',
     languagesText:
-      'I advise in German and Turkish at native or bilingual level and practise fluently in English. My professional profile also includes Italian and Spanish.',
+      'I advise in German, Turkish and English.',
     languagesTbc: 'consultation languages',
     membershipTitle: 'Bar admission and regulation',
     membershipText:
@@ -709,7 +710,7 @@ export const en: Dict = {
   },
 
   imprint: {
-    h1: 'Legal Notice',
+    h1: 'Legal notice',
     intro:
       'Statutory disclosures pursuant to § 5 of the Austrian E-Commerce Act (ECG), § 14 of the Austrian Business Code (UGB) and § 25 of the Austrian Media Act (MedienG).',
     rows: {
@@ -753,7 +754,7 @@ export const en: Dict = {
   privacy: {
     previewHosting:
       'Preview notice: this public draft is served via GitHub Pages, which receives technical connection data such as your IP address upon access. Entries typed into the preview form are not transmitted. The Cloudflare and Resend disclosures below describe the intended live production setup.',
-    h1: 'Privacy Policy',
+    h1: 'Privacy policy',
     updated: 'As of December 2026',
     sections: [
       {
