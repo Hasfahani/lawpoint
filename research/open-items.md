@@ -49,5 +49,7 @@ language files) and run `npm run open-items` again.
 1. **Domain:** akyuerek.at is registered but does not serve a website. Confirm the final domain (`SITE_URL`).
 2. **Portrait:** confirm the right to use the photo on the website and the photographer credit.
 3. **Further photos:** office interiors and a working portrait – see `research/missing-images.md`.
+3a. **Illustrative images:** confirm the source and licence of the three Vienna motifs in `assets/raw/vienna-*.jpg` (1344 × 756 px, no metadata; possibly AI-generated). They are labelled as illustrative images on the site.
+3b. **About page:** an earlier draft named a co-founded venture (“ma law”) and a second person. That sentence was removed because the site names no other persons and the claim is not in the verified sources; restore it only with Dr. Akyürek’s approval.
 4. **Contact form:** mail service account (Resend), data processing agreement, recipient address – see README, “Contact form”.
 5. **Go-live:** steps for switching off demo mode – see `research/placeholders.md`, section 5.

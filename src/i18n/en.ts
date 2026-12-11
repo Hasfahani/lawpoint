@@ -60,7 +60,7 @@ export const en: Dict = {
     home: {
       title: 'Immigration & Citizenship Lawyer Vienna | Akyürek GmbH',
       description:
-        'Lawyer in 1060 Vienna for residence permits, Red-White-Red Card, family reunification and Austrian citizenship. Representation before MA 35 and courts.',
+        'Lawyer in 1060 Vienna for residence permits, Red-White-Red Card, family reunification and Austrian citizenship. Representation before MA\u00a035 and courts.',
     },
     about: {
       title: 'Dr. Metin Akyürek | Public & Immigration Lawyer in Vienna',
@@ -75,7 +75,7 @@ export const en: Dict = {
     imprint: {
       title: 'Legal Notice | Akyürek Rechtsanwalts GmbH',
       description:
-        'Legal notice and statutory disclosure of Akyürek Rechtsanwalts GmbH, Köstlergasse 1/23, 1060 Vienna, under § 5 ECG, § 14 UGB and § 25 MedienG.',
+        'Legal notice and statutory disclosure of Akyürek Rechtsanwalts GmbH, Köstlergasse 1/23, 1060 Vienna, under §\u00a05\u00a0ECG, §\u00a014\u00a0UGB and §\u00a025\u00a0MedienG.',
     },
     privacy: {
       title: 'Privacy Policy | Akyürek Rechtsanwalts GmbH',
@@ -100,7 +100,7 @@ export const en: Dict = {
     hero: {
       eyebrow: 'Law firm in Vienna · 1060 Mariahilf',
       h1: 'Austrian residence permits and citizenship',
-      lead: 'I review your application, follow up on delays at Vienna’s immigration authority (MA 35) and represent you before the courts if you need to challenge a refusal.',
+      lead: 'I review your application, follow up on delays at Vienna’s immigration authority (MA\u00a035) and represent you before the courts if you need to challenge a refusal.',
       caption: {
         name: 'Dr. Metin Akyürek',
         line: 'Austrian lawyer since 2013 · former clerk at the Constitutional Court',
@@ -109,7 +109,7 @@ export const en: Dict = {
       routes: [
         { label: 'Apply for or renew a residence permit', practice: 'fremdenrecht', anchor: 'aufenthaltstitel' },
         { label: 'Apply for Austrian citizenship', practice: 'staatsbuergerschaft', anchor: 'voraussetzungen' },
-        { label: 'I’m still waiting for MA 35 to decide', practice: 'fremdenrecht', anchor: 'wartezeit' },
+        { label: 'I’m still waiting for MA\u00a035 to decide', practice: 'fremdenrecht', anchor: 'wartezeit' },
         { label: 'I’ve received a decision or refusal', practice: 'fremdenrecht', anchor: 'beschwerde' },
       ],
       reassurance: {
@@ -146,7 +146,7 @@ export const en: Dict = {
         },
         {
           title: 'Applying for or renewing a residence permit',
-          text: 'I check which permit category fits your plans and make sure your supporting documents meet MA 35 requirements.',
+          text: 'I check which permit category fits your plans and make sure your supporting documents meet MA\u00a035 requirements.',
           practice: 'fremdenrecht',
           anchor: 'aufenthaltstitel',
           topicKey: 'permit',
@@ -172,8 +172,8 @@ export const en: Dict = {
           icon: 'work',
         },
         {
-          title: 'Citizenship and delayed MA 35 applications',
-          text: 'Eligibility reviews for naturalisation, guidance through MA 35 proceedings and formal delay complaints.',
+          title: 'Citizenship and delayed MA\u00a035 applications',
+          text: 'Eligibility reviews for naturalisation, guidance through MA\u00a035 proceedings and formal delay complaints.',
           practice: 'staatsbuergerschaft',
           anchor: 'saeumnis',
           topicKey: 'citizenship',
@@ -228,7 +228,7 @@ export const en: Dict = {
         },
         {
           title: 'Representation',
-          text: 'I prepare submissions, legal statements and court appeals, representing you before MA 35, the BFA and the administrative courts.',
+          text: 'I prepare submissions, legal statements and court appeals, representing you before MA\u00a035, the BFA and the administrative courts.',
         },
       ],
       bringTitle: 'What to bring to our first meeting',
@@ -288,18 +288,18 @@ export const en: Dict = {
     faq: [
       {
         q: 'How long do I have to appeal against a negative decision?',
-        a: 'In most proceedings under the Settlement and Residence Act (NAG) and the Citizenship Act (StbG), the appeal period is four weeks from formal service of the decision (§ 7 Abs 4 VwGVG). Certain procedures before the BFA carry shorter deadlines. Check the legal remedies section (Rechtsmittelbelehrung) at the end of your decision and seek advice promptly.',
+        a: 'In most proceedings under the Settlement and Residence Act (NAG) and the Citizenship Act (StbG), the appeal period is four weeks from formal service of the decision (§\u00a07\u00a0Abs\u00a04\u00a0VwGVG). Certain procedures before the BFA carry shorter deadlines. Check the legal remedies section (Rechtsmittelbelehrung) at the end of your decision and seek advice promptly.',
       },
       {
-        q: 'What can I do if MA 35 has not decided after many months?',
-        a: 'Austrian administrative authorities generally have six months to issue a decision (§ 73 AVG). Once six months have elapsed, you can file a formal delay complaint (Säumnisbeschwerde) to the Vienna Administrative Court (§ 8 VwGVG). Because the complaint succeeds only where the authority is predominantly at fault for the delay, inspecting the case file first is advisable.',
+        q: 'What can I do if MA\u00a035 has not decided after many months?',
+        a: 'Austrian administrative authorities generally have six months to issue a decision (§\u00a073\u00a0AVG). Once six months have elapsed, you can file a formal delay complaint (Säumnisbeschwerde) to the Vienna Administrative Court (§\u00a08\u00a0VwGVG). Because the complaint succeeds only where the authority is predominantly at fault for the delay, inspecting the case file first is advisable.',
       },
       {
         q: 'When should I apply to renew my residence permit?',
-        a: 'You must file your renewal application before your current card expires, and no earlier than three months prior to expiry (§ 24 Abs 1 NAG). Filing on time preserves your lawful residence in Austria while you wait for a decision. A late application is normally treated as a new first-time application.',
+        a: 'You must file your renewal application before your current card expires, and no earlier than three months prior to expiry (§\u00a024\u00a0Abs\u00a01\u00a0NAG). Filing on time preserves your lawful residence in Austria while you wait for a decision. A late application is normally treated as a new first-time application.',
       },
       {
-        q: 'Is a lawyer mandatory for an application at MA 35?',
+        q: 'Is a lawyer mandatory for an application at MA\u00a035?',
         a: 'No, you are allowed to apply in person without legal counsel. Engaging a lawyer is particularly valuable where an application has been refused, a strict deadline is running, your file has stalled for months, or complex questions arise around income thresholds, gaps in residence or prior offences.',
       },
       {
@@ -327,7 +327,7 @@ export const en: Dict = {
       meta: {
         title: 'Immigration & Residence Lawyer Vienna | Dr. Metin Akyürek',
         description:
-          'Residence permits, Red-White-Red Card, family reunification and EU long-term residence: advice and representation before MA 35, BFA and Austrian courts.',
+          'Residence permits, Red-White-Red Card, family reunification and EU long-term residence: advice and representation before MA\u00a035, BFA and Austrian courts.',
       },
       eyebrow: 'Area of practice',
       h1: 'Immigration and residence law',
@@ -335,17 +335,17 @@ export const en: Dict = {
       imageAlt: 'Sunlit solid oak consultation table with a document folder in a Viennese Altbau room (illustrative photograph)',
       keyFactsTitle: 'Key statutory deadlines at a glance',
       keyFacts: [
-        { term: 'Permit renewal (§ 24 Abs 1 NAG)', detail: 'File before your current card expires, and at the earliest three months before expiry.' },
-        { term: 'Authority decision period (§ 73 AVG)', detail: 'Six months as a general rule; after that a formal delay complaint may be filed.' },
-        { term: 'Court appeal window (§ 7 Abs 4 VwGVG)', detail: 'Usually four weeks from formal delivery; shorter windows apply in certain BFA cases.' },
-        { term: 'EU long-term residence (§ 45 NAG)', detail: 'Available after five years of continuous settlement plus German at B1 level (Module 2).' },
+        { term: 'Permit renewal (§\u00a024\u00a0Abs\u00a01\u00a0NAG)', detail: 'File before your current card expires, and at the earliest three months before expiry.' },
+        { term: 'Authority decision period (§\u00a073\u00a0AVG)', detail: 'Six months as a general rule; after that a formal delay complaint may be filed.' },
+        { term: 'Court appeal window (§\u00a07\u00a0Abs\u00a04\u00a0VwGVG)', detail: 'Usually four weeks from formal delivery; shorter windows apply in certain BFA cases.' },
+        { term: 'EU long-term residence (§\u00a045\u00a0NAG)', detail: 'Available after five years of continuous settlement plus German at B1 level (Module 2).' },
       ],
       sections: [
         {
           id: 'aufenthaltstitel',
           title: 'Applying for and renewing a residence permit',
           paragraphs: [
-            'The right Austrian residence permit depends on the purpose of your stay: skilled employment, family life, university studies or long-term settlement. In Vienna, Municipal Department 35 (MA 35) handles applications under the Settlement and Residence Act (NAG).',
+            'The right Austrian residence permit depends on the purpose of your stay: skilled employment, family life, university studies or long-term settlement. In Vienna, Municipal Department 35 (MA\u00a035) handles applications under the Settlement and Residence Act (NAG).',
             'First-time applicants are generally required to file abroad at the competent Austrian embassy or consulate before entering Austria; filing inside Austria is permitted only under specific statutory exceptions. Renewal applications must always be submitted before your existing permit expires.',
           ],
           list: {
@@ -407,19 +407,19 @@ export const en: Dict = {
         },
         {
           id: 'wartezeit',
-          title: 'Still waiting for a decision from MA 35?',
+          title: 'Still waiting for a decision from MA\u00a035?',
           paragraphs: [
-            'When an application remains pending for months, I review your filing date, MA 35 reference number and prior correspondence. I verify whether any document requests remain open, calculate when the statutory decision period expires and advise whether a formal delay complaint (Säumnisbeschwerde) is the right step.',
+            'When an application remains pending for months, I review your filing date, MA\u00a035 reference number and prior correspondence. I verify whether any document requests remain open, calculate when the statutory decision period expires and advise whether a formal delay complaint (Säumnisbeschwerde) is the right step.',
             'Are you waiting on a naturalisation file? See <a href="../austrian-citizenship/#saeumnis">delays and delay complaints in Austrian citizenship cases</a>.',
           ],
           topicKey: 'delay',
-          enquireLabel: 'Enquire about a delayed MA 35 application',
+          enquireLabel: 'Enquire about a delayed MA\u00a035 application',
         },
         {
           id: 'beschwerde',
           title: 'Received a decision: appeals and court remedies',
           paragraphs: [
-            'Appeals against decisions issued by MA 35 are heard by the Vienna Administrative Court (Verwaltungsgericht Wien), whereas appeals against decisions of the Federal Office for Immigration and Asylum (BFA) go to the Federal Administrative Court (BVwG). Further remedies may lie before the Supreme Administrative Court (VwGH) and the Constitutional Court (VfGH).',
+            'Appeals against decisions issued by MA\u00a035 are heard by the Vienna Administrative Court (Verwaltungsgericht Wien), whereas appeals against decisions of the Federal Office for Immigration and Asylum (BFA) go to the Federal Administrative Court (BVwG). Further remedies may lie before the Supreme Administrative Court (VwGH) and the Constitutional Court (VfGH).',
             'Most administrative appeals must be filed within four weeks of service, though certain BFA decisions carry shorter deadlines. Always keep the envelope and any postal collection slip: where a registered letter is deposited at the post office, the appeal period generally starts on the very first day it became available for collection.',
             'Where a return decision is at stake, balancing private and family life in Austria under Article 8 of the European Convention on Human Rights is often decisive and requires careful factual and legal presentation.',
           ],
@@ -434,7 +434,7 @@ export const en: Dict = {
         },
         {
           q: 'How much income is required for family reunification?',
-          a: 'You must demonstrate regular, independent income high enough to ensure no reliance on social assistance (§ 11 Abs 5 NAG). The benchmark is the annually adjusted reference rates under § 293 ASVG, plus regular commitments such as rent, loan repayments and maintenance obligations, less a statutory housing allowance (freie Station, § 292 Abs 3 ASVG).',
+          a: 'You must demonstrate regular, independent income high enough to ensure no reliance on social assistance (§\u00a011\u00a0Abs\u00a05\u00a0NAG). The benchmark is the annually adjusted reference rates under §\u00a0293\u00a0ASVG, plus regular commitments such as rent, loan repayments and maintenance obligations, less a statutory housing allowance (freie Station, §\u00a0292\u00a0Abs\u00a03\u00a0ASVG).',
         },
         {
           q: 'What does EU long-term residence (Daueraufenthalt EU) offer?',
@@ -442,7 +442,7 @@ export const en: Dict = {
         },
         {
           q: 'What if my residence card has already expired?',
-          a: 'An application lodged after expiry is treated by law as a first-time application (§ 24 Abs 1 NAG) unless an unforeseen or unavoidable event prevented timely filing. Seek legal advice immediately, because strict deadlines apply to requests for reinstatement.',
+          a: 'An application lodged after expiry is treated by law as a first-time application (§\u00a024\u00a0Abs\u00a01\u00a0NAG) unless an unforeseen or unavoidable event prevented timely filing. Seek legal advice immediately, because strict deadlines apply to requests for reinstatement.',
         },
       ],
       cta: {
@@ -457,18 +457,18 @@ export const en: Dict = {
       meta: {
         title: 'Austrian Citizenship Lawyer Vienna | Dr. Metin Akyürek',
         description:
-          'Naturalisation in Vienna: eligibility check, MA 35 procedure, delay complaints (Säumnisbeschwerde) and appeals to the Vienna Administrative Court.',
+          'Naturalisation in Vienna: eligibility check, MA\u00a035 procedure, delay complaints (Säumnisbeschwerde) and appeals to the Vienna Administrative Court.',
       },
       eyebrow: 'Area of practice',
       h1: 'Austrian citizenship and naturalisation in Vienna',
-      lead: 'I check whether you meet every statutory requirement before you apply, guide you through MA 35 scrutiny, and represent you before the Vienna Administrative Court if your file stalls or is refused.',
+      lead: 'I check whether you meet every statutory requirement before you apply, guide you through MA\u00a035 scrutiny, and represent you before the Vienna Administrative Court if your file stalls or is refused.',
       imageAlt: 'Quiet Viennese residential avenue with 19th-century facades, linden trees and tram rails in warm morning sunlight (illustrative photograph)',
       keyFactsTitle: 'Key rules in Austrian citizenship cases',
       keyFacts: [
-        { term: 'Residence period (§§ 10, 11a StbG)', detail: 'Standard route: ten years (five settled); six years for qualifying spouses, EEA citizens or strong integration.' },
-        { term: 'Income calculation (§ 10 Abs 1 Z 7 StbG)', detail: 'Assessed across 36 months within the six years immediately preceding the application.' },
-        { term: 'Statutory decision time (§ 73 AVG)', detail: 'Six months from application; a delay complaint to the court can be assessed thereafter.' },
-        { term: 'Retaining citizenship (§ 28 StbG)', detail: 'Written approval must be obtained before voluntarily acquiring another nationality.' },
+        { term: 'Residence period (§§\u00a010, 11a StbG)', detail: 'Standard route: ten years (five settled); six years for qualifying spouses, EEA citizens or strong integration.' },
+        { term: 'Income calculation (§\u00a010\u00a0Abs\u00a01\u00a0Z\u00a07\u00a0StbG)', detail: 'Assessed across 36 months within the six years immediately preceding the application.' },
+        { term: 'Statutory decision time (§\u00a073\u00a0AVG)', detail: 'Six months from application; a delay complaint to the court can be assessed thereafter.' },
+        { term: 'Retaining citizenship (§\u00a028\u00a0StbG)', detail: 'Written approval must be obtained before voluntarily acquiring another nationality.' },
       ],
       sections: [
         {
@@ -486,33 +486,33 @@ export const en: Dict = {
               'renunciation of their previous nationality following formal assurance of Austrian citizenship, unless an exception applies',
             ],
           },
-          note: 'Victims of persecution by the Nazi regime and their direct descendants can acquire citizenship through a separate, fee-exempt notification procedure (§ 58c StbG) while keeping their existing nationality.',
+          note: 'Victims of persecution by the Nazi regime and their direct descendants can acquire citizenship through a separate, fee-exempt notification procedure (§\u00a058c StbG) while keeping their existing nationality.',
           topicKey: 'citizenship',
           enquireLabel: 'Request a citizenship eligibility check',
         },
         {
           id: 'ablauf',
-          title: 'Navigating the MA 35 procedure',
+          title: 'Navigating the MA\u00a035 procedure',
           paragraphs: [
-            'In Vienna, MA 35 handles citizenship applications. Once an application has been lodged, the authority checks every period of residence, the income calculation and criminal-record information from several agencies. Incomplete paperwork or miscalculated income averages frequently add many months to processing times.',
+            'In Vienna, MA\u00a035 handles citizenship applications. Once an application has been lodged, the authority checks every period of residence, the income calculation and criminal-record information from several agencies. Incomplete paperwork or miscalculated income averages frequently add many months to processing times.',
           ],
           list: {
             intro: 'How I support your application from start to finish:',
             items: [
               'auditing your complete residence history, 36-month income window and administrative record prior to filing',
               'structuring documents and clarifying apostille, legalisation and certified-translation requirements',
-              'drafting formal legal replies when MA 35 raises objections (right to be heard / Parteiengehör)',
+              'drafting formal legal replies when MA\u00a035 raises objections (right to be heard / Parteiengehör)',
               'guiding you through the assurance stage (Zusicherung) and proof of release from your prior citizenship',
             ],
           },
           topicKey: 'citizenship',
-          enquireLabel: 'Request a consultation on an MA 35 citizenship file',
+          enquireLabel: 'Request a consultation on an MA\u00a035 citizenship file',
         },
         {
           id: 'saeumnis',
           title: 'When naturalisation stalls: delay complaints (Säumnisbeschwerde)',
           paragraphs: [
-            'Under § 73 AVG, the authority is required to decide on a citizenship application within six months. Where no decision is issued, applicants may lodge a formal delay complaint (Säumnisbeschwerde) with the Vienna Administrative Court (§ 8 VwGVG). Filed at MA 35, it gives the authority a final three-month window to issue its decision before jurisdiction transfers directly to the court.',
+            'Under §\u00a073\u00a0AVG, the authority is required to decide on a citizenship application within six months. Where no decision is issued, applicants may lodge a formal delay complaint (Säumnisbeschwerde) with the Vienna Administrative Court (§\u00a08\u00a0VwGVG). Filed at MA\u00a035, it gives the authority a final three-month window to issue its decision before jurisdiction transfers directly to the court.',
             'For a delay complaint to succeed, the delay must be predominantly the authority’s responsibility, not the result of documents missing from the applicant. Where possible, I inspect the official case file beforehand to verify that your application is ready for decision.',
           ],
           topicKey: 'delay',
@@ -522,7 +522,7 @@ export const en: Dict = {
           id: 'beschwerde',
           title: 'Refusal of citizenship: administrative court appeal',
           paragraphs: [
-            'If MA 35 refuses your application, you have four weeks from service of the decision to lodge an appeal with the Vienna Administrative Court. Subsequent review may be sought before the Supreme Administrative Court (VwGH) and, on constitutional grounds, the Constitutional Court (VfGH).',
+            'If MA\u00a035 refuses your application, you have four weeks from service of the decision to lodge an appeal with the Vienna Administrative Court. Subsequent review may be sought before the Supreme Administrative Court (VwGH) and, on constitutional grounds, the Constitutional Court (VfGH).',
           ],
           topicKey: 'appeal',
           enquireLabel: 'Challenge a negative citizenship decision',
@@ -531,7 +531,7 @@ export const en: Dict = {
           id: 'feststellung',
           title: 'Retaining and confirming Austrian citizenship',
           paragraphs: [
-            'Voluntarily acquiring a foreign nationality normally triggers automatic loss of Austrian citizenship unless written permission to retain it (Beibehaltung) was granted beforehand (§§ 27 and 28 StbG). Where an individual’s citizenship status is uncertain, the authority determines it through formal declaratory proceedings.',
+            'Voluntarily acquiring a foreign nationality normally triggers automatic loss of Austrian citizenship unless written permission to retain it (Beibehaltung) was granted beforehand (§§\u00a027 and 28\u00a0StbG). Where an individual’s citizenship status is uncertain, the authority determines it through formal declaratory proceedings.',
             'I represent clients both in retention applications prior to foreign naturalisation and in declaratory citizenship proceedings.',
           ],
           topicKey: 'retention',
@@ -541,7 +541,7 @@ export const en: Dict = {
       faq: [
         {
           q: 'How long does a citizenship application take in Vienna?',
-          a: 'Although the statutory decision period is six months (§ 73 AVG), citizenship proceedings in Vienna regularly take longer in practice, particularly if follow-up documents are requested. Submitting a thoroughly audited, complete dossier from day one is the most effective way to prevent avoidable delay.',
+          a: 'Although the statutory decision period is six months (§\u00a073\u00a0AVG), citizenship proceedings in Vienna regularly take longer in practice, particularly if follow-up documents are requested. Submitting a thoroughly audited, complete dossier from day one is the most effective way to prevent avoidable delay.',
         },
         {
           q: 'What official fees apply to naturalisation?',
@@ -549,15 +549,15 @@ export const en: Dict = {
         },
         {
           q: 'Do I have to give up my current citizenship?',
-          a: 'As a general principle, Austrian law restricts dual citizenship upon naturalisation. MA 35 first issues a conditional assurance (Zusicherung), which typically gives you two years to document your release from your previous nationality. Statutory exceptions exist where release is legally impossible or unreasonable, as well as for § 58c StbG declarations.',
+          a: 'As a general principle, Austrian law restricts dual citizenship upon naturalisation. MA\u00a035 first issues a conditional assurance (Zusicherung), which typically gives you two years to document your release from your previous nationality. Statutory exceptions exist where release is legally impossible or unreasonable, as well as for §\u00a058c StbG declarations.',
         },
         {
           q: 'When does a delay complaint (Säumnisbeschwerde) make sense?',
-          a: 'Once six months have passed since your application reached MA 35 without a decision. Whether filing immediately helps your case depends on whether all required documents are already on file.',
+          a: 'Once six months have passed since your application reached MA\u00a035 without a decision. Whether filing immediately helps your case depends on whether all required documents are already on file.',
         },
       ],
       cta: {
-        title: 'Planning to apply for citizenship or waiting on MA 35?',
+        title: 'Planning to apply for citizenship or waiting on MA\u00a035?',
         text: 'I review your documents and give you a clear assessment of where you stand and how to proceed.',
       },
     },
@@ -586,7 +586,7 @@ export const en: Dict = {
       { when: '2026', what: 'Shareholder and managing director, Akyürek Rechtsanwalts GmbH, Vienna' },
       { when: 'since 2013', what: 'Independent lawyer (Rechtsanwalt) in Vienna' },
       { when: '2012', what: 'Austrian bar examination, passed with distinction' },
-      { when: '2010 to 2013', what: 'Associate (Rechtsanwaltsanwärter) at commercial law firms in Vienna' },
+      { when: '2010 to 2013', what: 'Trainee lawyer (Rechtsanwaltsanwärter) at commercial law firms in Vienna' },
       { when: '2009 to 2012', what: 'Member of the Human Rights Advisory Board (Menschenrechtsbeirat)' },
       {
         when: 'from 2009',
@@ -596,7 +596,7 @@ export const en: Dict = {
       { when: '2006 to 2008', what: 'Clerk at Austria’s Constitutional Court (Verfassungsgerichtshof); civil service examination 2008' },
       { when: '2001 to 2009', what: 'University assistant in public law, University of Salzburg (with interruption)' },
       { when: '2003', what: 'Doctorate in law (Dr. iur.), University of Salzburg' },
-      { when: '2000', what: 'Master of Laws (Mag. iur.), University of Salzburg' },
+      { when: '2000', what: 'Law degree (Mag. iur.), University of Salzburg' },
     ],
     publicationsTitle: 'Selected publications',
     publications: [
@@ -615,7 +615,7 @@ export const en: Dict = {
     principles: [
       {
         title: 'Clear orientation',
-        text: 'You know where your procedure stands, which deadlines apply and what legal fees to expect before decisions are made.',
+        text: 'You know where your case stands, which deadlines apply and what legal fees to expect before decisions are made.',
       },
       {
         title: 'Public-law rigour',
@@ -628,7 +628,7 @@ export const en: Dict = {
     ],
     languagesTitle: 'Languages',
     languagesText:
-      'I advise in German, Turkish and English.',
+      'I advise in German and Turkish at native level and in fluent professional English.',
     languagesTbc: 'consultation languages',
     membershipTitle: 'Bar admission and regulation',
     membershipText:
@@ -666,7 +666,7 @@ export const en: Dict = {
       { key: 'rwr', label: 'Red-White-Red Card and skilled workers' },
       { key: 'business', label: 'Businesses, setting up in Austria and posting staff' },
       { key: 'citizenship', label: 'Austrian citizenship and naturalisation' },
-      { key: 'delay', label: 'Long wait / delay complaint (MA 35)' },
+      { key: 'delay', label: 'Long wait / delay complaint (MA\u00a035)' },
       { key: 'appeal', label: 'Appeal against a negative decision' },
       { key: 'retention', label: 'Retention or confirmation of Austrian citizenship' },
       { key: 'other', label: 'Other public-law enquiry' },
@@ -712,7 +712,7 @@ export const en: Dict = {
   imprint: {
     h1: 'Legal notice',
     intro:
-      'Statutory disclosures pursuant to § 5 of the Austrian E-Commerce Act (ECG), § 14 of the Austrian Business Code (UGB) and § 25 of the Austrian Media Act (MedienG).',
+      'Statutory disclosures pursuant to §\u00a05 of the Austrian E-Commerce Act (ECG), §\u00a014 of the Austrian Business Code (UGB) and §\u00a025 of the Austrian Media Act (MedienG).',
     rows: {
       owner: 'Media owner and service provider',
       address: 'Office address',
@@ -732,8 +732,8 @@ export const en: Dict = {
       rules: 'Applicable professional regulations',
       rulesValue:
         'Austrian Lawyers’ Act (RAO), Disciplinary Statute for Lawyers and Associates (DSt), Lawyers’ Tariff Act (RATG), Professional Guidelines for the Practice of Law (RL-BA 2015) and the European Lawyers Act (EIRAG). Authentic German texts are published free of charge in the <a href="https://www.ris.bka.gv.at" rel="noopener" hreflang="de">Federal Legal Information System (RIS)</a> and by the <a href="https://www.oerak.at" rel="noopener">Austrian Bar (ÖRAK)</a>.',
-      insurance: 'Professional liability insurance (§ 21a RAO)',
-      direction: 'Editorial purpose (§ 25 Abs 4 MedienG)',
+      insurance: 'Professional liability insurance (§\u00a021a RAO)',
+      direction: 'Editorial purpose (§\u00a025\u00a0Abs\u00a04\u00a0MedienG)',
       directionValue:
         'Information about Akyürek Rechtsanwalts GmbH, its areas of legal practice and general topics of Austrian public law.',
     },
@@ -748,7 +748,7 @@ export const en: Dict = {
     creditsFonts:
       'Typefaces: Source Serif 4 and Source Sans 3 (SIL Open Font License 1.1), self-hosted locally without external font requests.',
     creditsStock:
-      'Architectural and interior motifs on the home page and practice pages are illustrative editorial depictions of Viennese architecture; building entrance photograph at Köstlergasse 1 (WebP crop):',
+      'The architectural and interior images on the home page and practice pages are illustrative and do not show the firm’s offices. Photograph of the building entrance at Köstlergasse 1 (cropped):',
   },
 
   privacy: {
@@ -766,7 +766,7 @@ export const en: Dict = {
       {
         title: '2. Core principles and professional secrecy',
         paragraphs: [
-          'We process personal data strictly in accordance with the EU GDPR and the Austrian Data Protection Act (DSG). In addition, all client communications are protected by statutory legal professional secrecy under § 9 of the Austrian Lawyers’ Act (RAO).',
+          'We process personal data strictly in accordance with the EU GDPR and the Austrian Data Protection Act (DSG). In addition, all client communications are protected by statutory legal professional secrecy under §\u00a09 of the Austrian Lawyers’ Act (RAO).',
         ],
       },
       {
@@ -779,14 +779,14 @@ export const en: Dict = {
         title: '4. Web hosting and server log files',
         paragraphs: [
           'In live operation this website is hosted on Cloudflare Pages by Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. To deliver pages reliably and defend against network attacks, Cloudflare processes essential connection metadata (IP address, timestamp, requested URL and browser headers).',
-          'Processing rests on our legitimate interest in secure, resilient operation under Art 6(1)(f) GDPR. Cloudflare holds active certification under the EU-US Data Privacy Framework (European Commission adequacy decision pursuant to Art 45 GDPR).',
+          'Processing rests on our legitimate interest in secure, resilient operation under Art\u00a06(1)(f) GDPR. Cloudflare holds active certification under the EU-US Data Privacy Framework (European Commission adequacy decision pursuant to Art\u00a045\u00a0GDPR).',
         ],
       },
       {
         title: '5. Enquiries by phone, email or contact form',
         paragraphs: [
-          'When you contact us by phone, email or the enquiry form, we process the information you provide (name, contact details, selected topic and message) solely to handle and answer your request. The legal basis is taking steps prior to entering into a contract under Art 6(1)(b) GDPR and, where special-category data is shared, establishing, exercising or defending legal claims under Art 9(2)(f) GDPR.',
-          'Form submissions are handled by a serverless function on Cloudflare and forwarded to our firm inbox via the email delivery processor Resend (Resend, Inc., USA) under Art 28 GDPR. Form entries are not stored in any website database.',
+          'When you contact us by phone, email or the enquiry form, we process the information you provide (name, contact details, selected topic and message) solely to handle and answer your request. The legal basis is taking steps prior to entering into a contract under Art\u00a06(1)(b) GDPR and, where special-category data is shared, establishing, exercising or defending legal claims under Art\u00a09(2)(f) GDPR.',
+          'Form submissions are handled by a serverless function on Cloudflare and forwarded to our firm inbox via the email delivery processor Resend (Resend, Inc., USA) under Art\u00a028\u00a0GDPR. Form entries are not stored in any website database.',
           'Where no engagement follows, enquiry records are deleted once your query has been concluded, unless statutory retention duties apply.',
         ],
         tbc: 'data processing agreement and international transfer mechanism for Resend (USA)',
@@ -794,7 +794,7 @@ export const en: Dict = {
       {
         title: '6. Client engagements',
         paragraphs: [
-          'During a formal legal engagement we process personal data necessary to provide advice, representation and billing (Art 6(1)(b) and (c) GDPR, Art 9(2)(f) GDPR). Case files are retained in compliance with professional and tax-law retention rules (§ 12 RAO, § 132 BAO).',
+          'During a formal legal engagement we process personal data necessary to provide advice, representation and billing (Art\u00a06(1)(b) and (c) GDPR, Art\u00a09(2)(f) GDPR). Case files are retained in compliance with professional and tax-law retention rules (§\u00a012\u00a0RAO, §\u00a0132\u00a0BAO).',
         ],
       },
       {
@@ -802,13 +802,13 @@ export const en: Dict = {
         title: '7. Two-click street map (OpenStreetMap)',
         paragraphs: [
           'Our home and contact pages offer an optional OpenStreetMap view protected by a two-click mechanism. Only when you click “Load map” does your browser connect to servers operated by the OpenStreetMap Foundation, St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, United Kingdom, transmitting technical data including your IP address.',
-          'Processing is based on your consent under Art 6(1)(a) GDPR, which you can end at any time by reloading the page. Transfers to the United Kingdom are covered by a European Commission adequacy decision under Art 45 GDPR. Details: <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">OpenStreetMap Foundation privacy policy</a>.',
+          'Processing is based on your consent under Art\u00a06(1)(a) GDPR, which you can end at any time by reloading the page. Transfers to the United Kingdom are covered by a European Commission adequacy decision under Art\u00a045\u00a0GDPR. Details: <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">OpenStreetMap Foundation privacy policy</a>.',
         ],
       },
       {
         title: '8. Your data protection rights',
         paragraphs: [
-          'Subject to statutory conditions, you hold the right of access (Art 15 GDPR), rectification (Art 16), erasure (Art 17), restriction of processing (Art 18), data portability (Art 20) and objection (Art 21), as well as the right to withdraw consent for the future at any time (Art 7(3) GDPR). Please note that statutory legal professional secrecy may restrict certain disclosure obligations.',
+          'Subject to statutory conditions, you hold the right of access (Art\u00a015\u00a0GDPR), rectification (Art\u00a016), erasure (Art\u00a017), restriction of processing (Art\u00a018), data portability (Art\u00a020) and objection (Art\u00a021), as well as the right to withdraw consent for the future at any time (Art\u00a07(3) GDPR). Please note that statutory legal professional secrecy may restrict certain disclosure obligations.',
           'You also have the right to lodge a complaint with the Austrian Data Protection Authority (Österreichische Datenschutzbehörde), Barichgasse 40 to 42, 1030 Vienna, <a href="https://www.dsb.gv.at" rel="noopener">www.dsb.gv.at</a>.',
         ],
       },

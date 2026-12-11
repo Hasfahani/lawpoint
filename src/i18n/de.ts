@@ -60,7 +60,7 @@ export const de: Dict = {
     home: {
       title: 'Aufenthalt & Einbürgerung Wien | Dr. Metin Akyürek',
       description:
-        'Rechtsanwalt in 1060 Wien für Aufenthaltstitel, Rot-Weiß-Rot-Karte, Familienzusammenführung und Staatsbürgerschaft. Vertretung vor MA 35 und Gericht.',
+        'Rechtsanwalt in 1060 Wien für Aufenthaltstitel, Rot-Weiß-Rot-Karte, Familienzusammenführung und Staatsbürgerschaft. Vertretung vor MA\u00a035 und Gericht.',
     },
     about: {
       title: 'Dr. Metin Akyürek | Rechtsanwalt in 1060 Wien',
@@ -75,7 +75,7 @@ export const de: Dict = {
     imprint: {
       title: 'Impressum | Akyürek Rechtsanwalts GmbH',
       description:
-        'Impressum und Offenlegung der Akyürek Rechtsanwalts GmbH, Köstlergasse 1/23, 1060 Wien, gemäß § 5 ECG, § 14 UGB und § 25 MedienG.',
+        'Impressum und Offenlegung der Akyürek Rechtsanwalts GmbH, Köstlergasse 1/23, 1060 Wien, gemäß §\u00a05\u00a0ECG, §\u00a014\u00a0UGB und §\u00a025\u00a0MedienG.',
     },
     privacy: {
       title: 'Datenschutzerklärung | Akyürek Rechtsanwalts GmbH',
@@ -100,7 +100,7 @@ export const de: Dict = {
     hero: {
       eyebrow: 'Rechtsanwaltskanzlei in Wien · 1060 Mariahilf',
       h1: 'Aufenthalt und Staatsbürgerschaft in Österreich',
-      lead: 'Ich prüfe Ihren Antrag, gehe Verzögerungen bei der MA 35 nach und vertrete Sie vor Gericht, wenn Sie einen Bescheid anfechten möchten.',
+      lead: 'Ich prüfe Ihren Antrag, gehe Verzögerungen bei der MA\u00a035 nach und vertrete Sie vor Gericht, wenn Sie einen Bescheid anfechten möchten.',
       caption: {
         name: 'Dr. Metin Akyürek',
         line: 'Rechtsanwalt seit 2013 · zuvor Schriftführer am Verfassungsgerichtshof',
@@ -109,7 +109,7 @@ export const de: Dict = {
       routes: [
         { label: 'Aufenthaltstitel beantragen oder verlängern', practice: 'fremdenrecht', anchor: 'aufenthaltstitel' },
         { label: 'Österreichische Staatsbürgerschaft beantragen', practice: 'staatsbuergerschaft', anchor: 'voraussetzungen' },
-        { label: 'Ich warte auf eine Entscheidung der MA 35', practice: 'fremdenrecht', anchor: 'wartezeit' },
+        { label: 'Ich warte auf eine Entscheidung der MA\u00a035', practice: 'fremdenrecht', anchor: 'wartezeit' },
         { label: 'Ich habe einen Bescheid erhalten', practice: 'fremdenrecht', anchor: 'beschwerde' },
       ],
       reassurance: {
@@ -173,7 +173,7 @@ export const de: Dict = {
         },
         {
           title: 'Einbürgerung und lange Wartezeiten',
-          text: 'Voraussetzungen der Staatsbürgerschaft, Begleitung vor der MA 35 und Säumnisbeschwerde bei Untätigkeit.',
+          text: 'Voraussetzungen der Staatsbürgerschaft, Begleitung vor der MA\u00a035 und Säumnisbeschwerde bei Untätigkeit.',
           practice: 'staatsbuergerschaft',
           anchor: 'saeumnis',
           topicKey: 'citizenship',
@@ -288,18 +288,18 @@ export const de: Dict = {
     faq: [
       {
         q: 'Wie lange habe ich Zeit, gegen einen Bescheid Beschwerde zu erheben?',
-        a: 'In den meisten Verfahren nach dem Niederlassungs- und Aufenthaltsgesetz (NAG) sowie dem Staatsbürgerschaftsgesetz (StbG) beträgt die Beschwerdefrist vier Wochen ab Zustellung des Bescheids (§ 7 Abs 4 VwGVG). In bestimmten Verfahren vor dem BFA ist sie kürzer. Maßgeblich ist die Rechtsmittelbelehrung am Ende des Bescheids. Melden Sie sich bitte möglichst rasch nach Erhalt.',
+        a: 'In den meisten Verfahren nach dem Niederlassungs- und Aufenthaltsgesetz (NAG) sowie dem Staatsbürgerschaftsgesetz (StbG) beträgt die Beschwerdefrist vier Wochen ab Zustellung des Bescheids (§\u00a07\u00a0Abs\u00a04\u00a0VwGVG). In bestimmten Verfahren vor dem BFA ist sie kürzer. Maßgeblich ist die Rechtsmittelbelehrung am Ende des Bescheids. Melden Sie sich bitte möglichst rasch nach Erhalt.',
       },
       {
-        q: 'Was kann ich tun, wenn die MA 35 über meinen Antrag nicht entscheidet?',
-        a: 'Die Behörde hat grundsätzlich innerhalb von sechs Monaten zu entscheiden (§ 73 AVG). Ist diese Frist abgelaufen, kann Säumnisbeschwerde an das Verwaltungsgericht Wien erhoben werden (§ 8 VwGVG). Da die Beschwerde nur Erfolg hat, wenn die Verzögerung überwiegend auf die Behörde zurückgeht, prüfe ich zuvor den Aktenstand.',
+        q: 'Was kann ich tun, wenn die MA\u00a035 über meinen Antrag nicht entscheidet?',
+        a: 'Die Behörde hat grundsätzlich innerhalb von sechs Monaten zu entscheiden (§\u00a073\u00a0AVG). Ist diese Frist abgelaufen, kann Säumnisbeschwerde an das Verwaltungsgericht Wien erhoben werden (§\u00a08\u00a0VwGVG). Da die Beschwerde nur Erfolg hat, wenn die Verzögerung überwiegend auf die Behörde zurückgeht, prüfe ich zuvor den Aktenstand.',
       },
       {
         q: 'Wann muss ich meinen Aufenthaltstitel verlängern?',
-        a: 'Der Verlängerungsantrag muss vor Ablauf der Gültigkeit eingebracht werden, frühestens jedoch drei Monate davor (§ 24 Abs 1 NAG). Mit einem rechtzeitigen Antrag halten Sie sich bis zur Entscheidung weiterhin rechtmäßig in Österreich auf. Ein verspäteter Antrag gilt grundsätzlich als Erstantrag.',
+        a: 'Der Verlängerungsantrag muss vor Ablauf der Gültigkeit eingebracht werden, frühestens jedoch drei Monate davor (§\u00a024\u00a0Abs\u00a01\u00a0NAG). Mit einem rechtzeitigen Antrag halten Sie sich bis zur Entscheidung weiterhin rechtmäßig in Österreich auf. Ein verspäteter Antrag gilt grundsätzlich als Erstantrag.',
       },
       {
-        q: 'Brauche ich für einen Antrag bei der MA 35 zwingend einen Rechtsanwalt?',
+        q: 'Brauche ich für einen Antrag bei der MA\u00a035 zwingend einen Rechtsanwalt?',
         a: 'Nein, eine anwaltliche Vertretung ist gesetzlich nicht vorgeschrieben. Empfehlenswert ist sie vor allem dann, wenn ein Antrag abgelehnt wurde, eine Frist läuft, das Verfahren seit Monaten stillsteht oder schwierige Fragen zu Einkommen, Aufenthaltslücken oder Verwaltungsstrafen bestehen.',
       },
       {
@@ -327,7 +327,7 @@ export const de: Dict = {
       meta: {
         title: 'Anwalt Fremden- & Aufenthaltsrecht Wien | Dr. Akyürek',
         description:
-          'Aufenthaltstitel, Rot-Weiß-Rot-Karte, Familienzusammenführung und Daueraufenthalt EU: Beratung und Vertretung vor MA 35, BFA und Verwaltungsgericht.',
+          'Aufenthaltstitel, Rot-Weiß-Rot-Karte, Familienzusammenführung und Daueraufenthalt EU: Beratung und Vertretung vor MA\u00a035, BFA und Verwaltungsgericht.',
       },
       eyebrow: 'Tätigkeitsschwerpunkt',
       h1: 'Fremden- und Aufenthaltsrecht',
@@ -335,17 +335,17 @@ export const de: Dict = {
       imageAlt: 'Heller Besprechungstisch mit einer Dokumentenmappe in einem Wiener Altbauzimmer (Symbolbild)',
       keyFactsTitle: 'Wichtige gesetzliche Fristen im Überblick',
       keyFacts: [
-        { term: 'Verlängerungsantrag (§ 24 Abs 1 NAG)', detail: 'Vor Ablauf der Karte einbringen, frühestens drei Monate vor Gültigkeitsende.' },
-        { term: 'Entscheidungsfrist (§ 73 AVG)', detail: 'Grundsätzlich sechs Monate; danach kommt eine Säumnisbeschwerde in Betracht.' },
-        { term: 'Bescheidbeschwerde (§ 7 Abs 4 VwGVG)', detail: 'Regelmäßig vier Wochen ab Zustellung; vor dem BFA teils kürzere Fristen.' },
-        { term: 'Daueraufenthalt EU (§ 45 NAG)', detail: 'Nach fünf Jahren ununterbrochener Niederlassung und erfülltem Modul 2 (Deutsch B1).' },
+        { term: 'Verlängerungsantrag (§\u00a024\u00a0Abs\u00a01\u00a0NAG)', detail: 'Vor Ablauf der Karte einbringen, frühestens drei Monate vor Gültigkeitsende.' },
+        { term: 'Entscheidungsfrist (§\u00a073\u00a0AVG)', detail: 'Grundsätzlich sechs Monate; danach kommt eine Säumnisbeschwerde in Betracht.' },
+        { term: 'Bescheidbeschwerde (§\u00a07\u00a0Abs\u00a04\u00a0VwGVG)', detail: 'Regelmäßig vier Wochen ab Zustellung; vor dem BFA teils kürzere Fristen.' },
+        { term: 'Daueraufenthalt EU (§\u00a045\u00a0NAG)', detail: 'Nach fünf Jahren ununterbrochener Niederlassung und erfülltem Modul 2 (Deutsch B1).' },
       ],
       sections: [
         {
           id: 'aufenthaltstitel',
           title: 'Aufenthaltstitel beantragen und verlängern',
           paragraphs: [
-            'Welcher Aufenthaltstitel in Betracht kommt, richtet sich nach Ihrem Aufenthaltszweck: Erwerbstätigkeit, Familie, Ausbildung oder dauerhafte Niederlassung. In Wien führt die Magistratsabteilung 35 (MA 35) die Verfahren nach dem Niederlassungs- und Aufenthaltsgesetz (NAG).',
+            'Welcher Aufenthaltstitel in Betracht kommt, richtet sich nach Ihrem Aufenthaltszweck: Erwerbstätigkeit, Familie, Ausbildung oder dauerhafte Niederlassung. In Wien führt die Magistratsabteilung 35 (MA\u00a035) die Verfahren nach dem Niederlassungs- und Aufenthaltsgesetz (NAG).',
             'Erstanträge sind grundsätzlich vor der Einreise bei der zuständigen österreichischen Botschaft oder dem Konsulat im Ausland zu stellen. Eine Inlandsantragstellung ist nur in gesetzlich geregelten Fällen zulässig. Verlängerungsanträge müssen zwingend vor Ablauf des bestehenden Titels eingebracht werden.',
           ],
           list: {
@@ -407,7 +407,7 @@ export const de: Dict = {
         },
         {
           id: 'wartezeit',
-          title: 'Wenn die MA 35 noch nicht entschieden hat',
+          title: 'Wenn die MA\u00a035 noch nicht entschieden hat',
           paragraphs: [
             'Dauert ein Verfahren ungewöhnlich lange, sichte ich Ihr Antragsdatum, die Geschäftszahl und den bisherigen Schriftverkehr mit der Behörde. Ich kläre, ob noch Verbesserungsaufträge offen sind, wann die gesetzliche Entscheidungsfrist abläuft und ob eine Säumnisbeschwerde Ihr Verfahren beschleunigt.',
             'Betrifft die Verzögerung Ihre Einbürgerung? Lesen Sie dazu den Abschnitt <a href="../staatsbuergerschaft/#saeumnis">Wartezeit und Säumnisbeschwerde im Staatsbürgerschaftsverfahren</a>.',
@@ -419,9 +419,9 @@ export const de: Dict = {
           id: 'beschwerde',
           title: 'Bescheid erhalten: Beschwerde und Rechtsmittel',
           paragraphs: [
-            'Über Beschwerden gegen Bescheide der MA 35 entscheidet das Verwaltungsgericht Wien, über Beschwerden gegen Bescheide des Bundesamts für Fremdenwesen und Asyl (BFA) das Bundesverwaltungsgericht. Gegen deren Erkenntnisse stehen Revision an den Verwaltungsgerichtshof und Beschwerde an den Verfassungsgerichtshof offen.',
+            'Über Beschwerden gegen Bescheide der MA\u00a035 entscheidet das Verwaltungsgericht Wien, über Beschwerden gegen Bescheide des Bundesamts für Fremdenwesen und Asyl (BFA) das Bundesverwaltungsgericht. Gegen deren Erkenntnisse stehen Revision an den Verwaltungsgerichtshof und Beschwerde an den Verfassungsgerichtshof offen.',
             'Die Beschwerdefrist beträgt meist vier Wochen, in einzelnen BFA-Verfahren deutlich weniger. Bewahren Sie unbedingt das Kuvert oder den gelben Abholschein auf: Wurde das Schriftstück beim Postamt hinterlegt, beginnt die Frist regelmäßig schon mit dem ersten Tag der Abholfrist zu laufen.',
-            'Droht eine Rückkehrentscheidung, kommt der Grundrechtsabwägung nach Art 8 EMRK besonderes Gewicht zu. Ihr bestehendes Privat- und Familienleben sowie Ihre berufliche Integration in Österreich müssen sorgfältig dargelegt werden.',
+            'Droht eine Rückkehrentscheidung, kommt der Grundrechtsabwägung nach Art\u00a08 EMRK besonderes Gewicht zu. Ihr bestehendes Privat- und Familienleben sowie Ihre berufliche Integration in Österreich müssen sorgfältig dargelegt werden.',
           ],
           topicKey: 'appeal',
           enquireLabel: 'Bescheid jetzt prüfen lassen',
@@ -434,7 +434,7 @@ export const de: Dict = {
         },
         {
           q: 'Welches Einkommen muss ich für die Familienzusammenführung nachweisen?',
-          a: 'Nachzuweisen sind feste und regelmäßige eigene Einkünfte, die eine Inanspruchnahme von Sozialhilfe ausschließen (§ 11 Abs 5 NAG). Richtschnur sind die jährlich angepassten Ausgleichszulagenrichtsätze nach § 293 ASVG, zuzüglich regelmäßiger Belastungen wie Miete, Kreditraten oder Unterhaltspflichten abzüglich des Werts der freien Station (§ 292 Abs 3 ASVG).',
+          a: 'Nachzuweisen sind feste und regelmäßige eigene Einkünfte, die eine Inanspruchnahme von Sozialhilfe ausschließen (§\u00a011\u00a0Abs\u00a05\u00a0NAG). Richtschnur sind die jährlich angepassten Ausgleichszulagenrichtsätze nach §\u00a0293\u00a0ASVG, zuzüglich regelmäßiger Belastungen wie Miete, Kreditraten oder Unterhaltspflichten abzüglich des Werts der freien Station (§\u00a0292\u00a0Abs\u00a03\u00a0ASVG).',
         },
         {
           q: 'Was bedeutet der Aufenthaltstitel Daueraufenthalt EU?',
@@ -442,7 +442,7 @@ export const de: Dict = {
         },
         {
           q: 'Was passiert, wenn ich die Verlängerungsfrist versäume?',
-          a: 'Wird der Verlängerungsantrag erst nach Ablauf des Aufenthaltstitels gestellt, gilt er grundsätzlich als Erstantrag (§ 24 Abs 1 NAG), sofern kein unabwendbares oder unvorhergesehenes Ereignis vorlag. Handeln Sie in einem solchen Fall sofort, da sehr kurze Wiedereinsetzungsfristen laufen können.',
+          a: 'Wird der Verlängerungsantrag erst nach Ablauf des Aufenthaltstitels gestellt, gilt er grundsätzlich als Erstantrag (§\u00a024\u00a0Abs\u00a01\u00a0NAG), sofern kein unabwendbares oder unvorhergesehenes Ereignis vorlag. Handeln Sie in einem solchen Fall sofort, da sehr kurze Wiedereinsetzungsfristen laufen können.',
         },
       ],
       cta: {
@@ -457,18 +457,18 @@ export const de: Dict = {
       meta: {
         title: 'Anwalt für Staatsbürgerschaft in Wien | Dr. Metin Akyürek',
         description:
-          'Einbürgerung in Wien: Voraussetzungen, Verfahren bei der MA 35, Säumnisbeschwerde bei langer Wartezeit und Beschwerde an das Verwaltungsgericht Wien.',
+          'Einbürgerung in Wien: Voraussetzungen, Verfahren bei der MA\u00a035, Säumnisbeschwerde bei langer Wartezeit und Beschwerde an das Verwaltungsgericht Wien.',
       },
       eyebrow: 'Tätigkeitsschwerpunkt',
       h1: 'Staats\u00adbürger\u00adschaft und Ein\u00adbürgerung in Wien',
-      lead: 'Ich prüfe vorab, ob Sie sämtliche gesetzlichen Voraussetzungen für die österreichische Staatsbürgerschaft erfüllen, begleite Ihr Verfahren vor der MA 35 und vertrete Sie bei langer Verfahrensdauer oder einem ablehnenden Bescheid.',
+      lead: 'Ich prüfe vorab, ob Sie sämtliche gesetzlichen Voraussetzungen für die österreichische Staatsbürgerschaft erfüllen, begleite Ihr Verfahren vor der MA\u00a035 und vertrete Sie bei langer Verfahrensdauer oder einem ablehnenden Bescheid.',
       imageAlt: 'Ruhige Wiener Straße mit historischen Gründerzeitfassaden, Lindenbäumen und Straßenbahnschienen im Morgenlicht (Symbolbild)',
       keyFactsTitle: 'Eckpunkte im Staatsbürgerschaftsverfahren',
       keyFacts: [
-        { term: 'Aufenthaltsdauer (§§ 10, 11a StbG)', detail: 'Regelmäßig zehn Jahre (davon fünf niedergelassen); in Sonderfällen sechs Jahre.' },
-        { term: 'Lebensunterhalt (§ 10 Abs 1 Z 7 StbG)', detail: 'Durchschnittsnachweis über 36 Monate innerhalb der letzten sechs Jahre vor Antrag.' },
-        { term: 'Entscheidungsfrist (§ 73 AVG)', detail: 'Sechs Monate ab vollständigem Antrag; danach Säumnisbeschwerde prüfbar.' },
-        { term: 'Beibehaltung (§ 28 StbG)', detail: 'Vor Annahme einer fremden Staatsangehörigkeit zwingend vorab zu beantragen.' },
+        { term: 'Aufenthaltsdauer (§§\u00a010, 11a StbG)', detail: 'Regelmäßig zehn Jahre (davon fünf niedergelassen); in Sonderfällen sechs Jahre.' },
+        { term: 'Lebensunterhalt (§\u00a010\u00a0Abs\u00a01\u00a0Z\u00a07\u00a0StbG)', detail: 'Durchschnittsnachweis über 36 Monate innerhalb der letzten sechs Jahre vor Antrag.' },
+        { term: 'Entscheidungsfrist (§\u00a073\u00a0AVG)', detail: 'Sechs Monate ab vollständigem Antrag; danach Säumnisbeschwerde prüfbar.' },
+        { term: 'Beibehaltung (§\u00a028\u00a0StbG)', detail: 'Vor Annahme einer fremden Staatsangehörigkeit zwingend vorab zu beantragen.' },
       ],
       sections: [
         {
@@ -486,15 +486,15 @@ export const de: Dict = {
               'grundsätzlich das Ausscheiden aus der bisherigen Staatsangehörigkeit nach erfolgter Zusicherung',
             ],
           },
-          note: 'Für Verfolgte des NS-Regimes und deren direkte Nachkommen besteht ein eigenes, gebührenfreies Anzeigeverfahren (§ 58c StbG) ohne Aufgabe der bisherigen Staatsangehörigkeit.',
+          note: 'Für Verfolgte des NS-Regimes und deren direkte Nachkommen besteht ein eigenes, gebührenfreies Anzeigeverfahren (§\u00a058c StbG) ohne Aufgabe der bisherigen Staatsangehörigkeit.',
           topicKey: 'citizenship',
           enquireLabel: 'Voraussetzungen der Einbürgerung prüfen lassen',
         },
         {
           id: 'ablauf',
-          title: 'Das Verfahren bei der MA 35',
+          title: 'Das Verfahren bei der MA\u00a035',
           paragraphs: [
-            'In Wien führt die MA 35 die Einbürgerungsverfahren. Nach Antragstellung kontrolliert die Behörde lückenlos Ihre Aufenthaltszeiten, Einkommensnachweise und Strafregisterauskünfte. Unvollständige Unterlagen oder unklare Einkommensberechnungen verzögern Verfahren oft um viele Monate.',
+            'In Wien führt die MA\u00a035 die Einbürgerungsverfahren. Nach Antragstellung kontrolliert die Behörde lückenlos Ihre Aufenthaltszeiten, Einkommensnachweise und Strafregisterauskünfte. Unvollständige Unterlagen oder unklare Einkommensberechnungen verzögern Verfahren oft um viele Monate.',
           ],
           list: {
             intro: 'Dabei begleite ich Sie Schritt für Schritt:',
@@ -512,7 +512,7 @@ export const de: Dict = {
           id: 'saeumnis',
           title: 'Lange Verfahrensdauer: Säumnisbeschwerde',
           paragraphs: [
-            'Über einen Staatsbürgerschaftsantrag hat die Behörde grundsätzlich binnen sechs Monaten zu entscheiden (§ 73 AVG). Bleibt die Entscheidung aus, kann Säumnisbeschwerde an das Verwaltungsgericht Wien erhoben werden (§ 8 VwGVG). Sie wird bei der MA 35 eingebracht; holt die Behörde den Bescheid nicht innerhalb von drei Monaten nach, geht die Zuständigkeit auf das Gericht über.',
+            'Über einen Staatsbürgerschaftsantrag hat die Behörde grundsätzlich binnen sechs Monaten zu entscheiden (§\u00a073\u00a0AVG). Bleibt die Entscheidung aus, kann Säumnisbeschwerde an das Verwaltungsgericht Wien erhoben werden (§\u00a08\u00a0VwGVG). Sie wird bei der MA\u00a035 eingebracht; holt die Behörde den Bescheid nicht innerhalb von drei Monaten nach, geht die Zuständigkeit auf das Gericht über.',
             'Voraussetzung einer erfolgreichen Säumnisbeschwerde ist, dass die Verzögerung überwiegend im Verantwortungsbereich der Behörde liegt. Ich nehme daher nach Möglichkeit vorab Akteneinsicht und prüfe, ob sämtliche Unterlagen vollständig vorliegen.',
           ],
           topicKey: 'delay',
@@ -522,7 +522,7 @@ export const de: Dict = {
           id: 'beschwerde',
           title: 'Ablehnender Bescheid: Beschwerde an das Verwaltungsgericht',
           paragraphs: [
-            'Weist die MA 35 Ihren Einbürgerungsantrag ab, steht innerhalb von vier Wochen ab Zustellung die Beschwerde an das Verwaltungsgericht Wien offen. Im Anschluss kommen Revision an den Verwaltungsgerichtshof sowie bei Grundrechtsfragen Beschwerde an den Verfassungsgerichtshof in Betracht.',
+            'Weist die MA\u00a035 Ihren Einbürgerungsantrag ab, steht innerhalb von vier Wochen ab Zustellung die Beschwerde an das Verwaltungsgericht Wien offen. Im Anschluss kommen Revision an den Verwaltungsgerichtshof sowie bei Grundrechtsfragen Beschwerde an den Verfassungsgerichtshof in Betracht.',
           ],
           topicKey: 'appeal',
           enquireLabel: 'Ablehnenden Bescheid prüfen lassen',
@@ -531,7 +531,7 @@ export const de: Dict = {
           id: 'feststellung',
           title: 'Beibehaltung und Feststellung der Staatsbürgerschaft',
           paragraphs: [
-            'Wer freiwillig eine fremde Staatsangehörigkeit annimmt, verliert kraft Gesetzes die österreichische Staatsbürgerschaft, sofern die Beibehaltung nicht schon vor dem Erwerb schriftlich bewilligt wurde (§§ 27 und 28 StbG). Ist unklar, ob die österreichische Staatsbürgerschaft besteht, klärt dies ein behördliches Feststellungsverfahren.',
+            'Wer freiwillig eine fremde Staatsangehörigkeit annimmt, verliert kraft Gesetzes die österreichische Staatsbürgerschaft, sofern die Beibehaltung nicht schon vor dem Erwerb schriftlich bewilligt wurde (§§\u00a027 und 28\u00a0StbG). Ist unklar, ob die österreichische Staatsbürgerschaft besteht, klärt dies ein behördliches Feststellungsverfahren.',
             'Ich berate und vertrete Sie bei Anträgen auf Bewilligung der Beibehaltung sowie in Feststellungsverfahren.',
           ],
           topicKey: 'retention',
@@ -541,7 +541,7 @@ export const de: Dict = {
       faq: [
         {
           q: 'Wie lange dauert ein Staatsbürgerschaftsverfahren in Wien?',
-          a: 'Gesetzlich beträgt die Entscheidungsfrist sechs Monate (§ 73 AVG). Tatsächlich dauern Verfahren in Wien häufig länger, insbesondere wenn Dokumente nachgefordert werden. Eine sorgfältig geprüfte und vollständige Einreichung reduziert Rückfragen erheblich.',
+          a: 'Gesetzlich beträgt die Entscheidungsfrist sechs Monate (§\u00a073\u00a0AVG). Tatsächlich dauern Verfahren in Wien häufig länger, insbesondere wenn Dokumente nachgefordert werden. Eine sorgfältig geprüfte und vollständige Einreichung reduziert Rückfragen erheblich.',
         },
         {
           q: 'Mit welchen Gebühren muss ich bei der Einbürgerung rechnen?',
@@ -549,15 +549,15 @@ export const de: Dict = {
         },
         {
           q: 'Muss ich meine bisherige Staatsbürgerschaft aufgeben?',
-          a: 'Das österreichische Staatsbürgerschaftsrecht sieht grundsätzlich die Vermeidung von Doppelstaatsbürgerschaften vor. Nach der Zusicherung haben Sie in der Regel zwei Jahre Zeit, aus der bisherigen Staatsangehörigkeit auszuscheiden. Gesetzliche Ausnahmen gelten unter anderem bei Unmöglichkeit oder Unzumutbarkeit sowie bei Anzeigen nach § 58c StbG.',
+          a: 'Das österreichische Staatsbürgerschaftsrecht sieht grundsätzlich die Vermeidung von Doppelstaatsbürgerschaften vor. Nach der Zusicherung haben Sie in der Regel zwei Jahre Zeit, aus der bisherigen Staatsangehörigkeit auszuscheiden. Gesetzliche Ausnahmen gelten unter anderem bei Unmöglichkeit oder Unzumutbarkeit sowie bei Anzeigen nach §\u00a058c StbG.',
         },
         {
           q: 'Ab wann kann ich eine Säumnisbeschwerde einbringen?',
-          a: 'Frühestens sechs Monate nach Einlangen Ihres Antrags bei der MA 35. Ob dieser Schritt im konkreten Zeitpunkt zweckmäßig ist, kläre ich anhand Ihres bisherigen Verfahrensverlaufs.',
+          a: 'Frühestens sechs Monate nach Einlangen Ihres Antrags bei der MA\u00a035. Ob dieser Schritt im konkreten Zeitpunkt zweckmäßig ist, kläre ich anhand Ihres bisherigen Verfahrensverlaufs.',
         },
       ],
       cta: {
-        title: 'Sie planen Ihre Einbürgerung oder warten bereits auf die MA 35?',
+        title: 'Sie planen Ihre Einbürgerung oder warten bereits auf die MA\u00a035?',
         text: 'Ich prüfe Ihre Unterlagen und gebe Ihnen eine verlässliche Einschätzung Ihrer nächsten Schritte.',
       },
     },
@@ -628,7 +628,7 @@ export const de: Dict = {
     ],
     languagesTitle: 'Sprachen',
     languagesText:
-      'Ich berate auf Deutsch, Türkisch und Englisch.',
+      'Ich berate auf Deutsch und Türkisch auf muttersprachlichem Niveau sowie verhandlungssicher auf Englisch.',
     languagesTbc: 'Beratungssprachen',
     membershipTitle: 'Kammerzugehörigkeit',
     membershipText:
@@ -666,7 +666,7 @@ export const de: Dict = {
       { key: 'rwr', label: 'Rot-Weiß-Rot-Karte und Fachkräfte' },
       { key: 'business', label: 'Unternehmen, Betriebsansiedelung und Entsendung' },
       { key: 'citizenship', label: 'Österreichische Staatsbürgerschaft und Einbürgerung' },
-      { key: 'delay', label: 'Lange Wartezeit / Säumnisbeschwerde (MA 35)' },
+      { key: 'delay', label: 'Lange Wartezeit / Säumnisbeschwerde (MA\u00a035)' },
       { key: 'appeal', label: 'Beschwerde gegen einen ablehnenden Bescheid' },
       { key: 'retention', label: 'Beibehaltung oder Feststellung der Staatsbürgerschaft' },
       { key: 'other', label: 'Sonstiges öffentlich-rechtliches Anliegen' },
@@ -713,7 +713,7 @@ export const de: Dict = {
   imprint: {
     h1: 'Impressum',
     intro:
-      'Informationspflichten gemäß § 5 E-Commerce-Gesetz (ECG) und § 14 Unternehmensgesetzbuch (UGB) sowie Offenlegung gemäß § 25 Mediengesetz (MedienG).',
+      'Informationspflichten gemäß §\u00a05 E-Commerce-Gesetz (ECG) und §\u00a014 Unternehmensgesetzbuch (UGB) sowie Offenlegung gemäß §\u00a025 Mediengesetz (MedienG).',
     rows: {
       owner: 'Medieninhaber und Diensteanbieter',
       address: 'Kanzleianschrift',
@@ -733,8 +733,8 @@ export const de: Dict = {
       rules: 'Anwendbare berufsrechtliche Vorschriften',
       rulesValue:
         'Rechtsanwaltsordnung (RAO), Disziplinarstatut für Rechtsanwälte und Rechtsanwaltsanwärter (DSt), Rechtsanwaltstarifgesetz (RATG), Richtlinien für die Ausübung des Rechtsanwaltsberufes (RL-BA 2015) sowie Europäisches Rechtsanwaltsgesetz (EIRAG). Sämtliche Texte sind kostenfrei im <a href="https://www.ris.bka.gv.at" rel="noopener">Rechtsinformationssystem des Bundes (RIS)</a> sowie über den <a href="https://www.oerak.at" rel="noopener">Österreichischen Rechtsanwaltskammertag</a> abrufbar.',
-      insurance: 'Berufshaftpflichtversicherung (§ 21a RAO)',
-      direction: 'Grundlegende Richtung (§ 25 Abs 4 MedienG)',
+      insurance: 'Berufshaftpflichtversicherung (§\u00a021a RAO)',
+      direction: 'Grundlegende Richtung (§\u00a025\u00a0Abs\u00a04\u00a0MedienG)',
       directionValue:
         'Information über die Akyürek Rechtsanwalts GmbH, ihre Tätigkeitsschwerpunkte sowie allgemeine Fragen des österreichischen öffentlichen Rechts.',
     },
@@ -749,7 +749,7 @@ export const de: Dict = {
     creditsFonts:
       'Schriftarten: Source Serif 4 und Source Sans 3 (SIL Open Font License 1.1), lokal ohne Drittanbieter-Verbindung eingebunden.',
     creditsStock:
-      'Architektur- und Raummotive auf der Startseite und den Schwerpunktseiten sind redaktionelle Symbolbilder Wiener Architektur; Fotografie Hauseingang Köstlergasse 1 (WebP-Ausschnitt):',
+      'Die Architektur- und Raummotive auf der Startseite und den Schwerpunktseiten sind Symbolbilder und zeigen nicht die Kanzleiräume. Fotografie des Hauseingangs Köstlergasse 1 (Ausschnitt):',
   },
 
   privacy: {
@@ -767,7 +767,7 @@ export const de: Dict = {
       {
         title: '2. Grundsätze und anwaltliche Verschwiegenheit',
         paragraphs: [
-          'Wir verarbeiten personenbezogene Daten streng nach den Vorgaben der DSGVO und des österreichischen Datenschutzgesetzes (DSG). Darüber hinaus unterliegen wir der gesetzlichen anwaltlichen Verschwiegenheitspflicht gemäß § 9 Rechtsanwaltsordnung (RAO).',
+          'Wir verarbeiten personenbezogene Daten streng nach den Vorgaben der DSGVO und des österreichischen Datenschutzgesetzes (DSG). Darüber hinaus unterliegen wir der gesetzlichen anwaltlichen Verschwiegenheitspflicht gemäß §\u00a09 Rechtsanwaltsordnung (RAO).',
         ],
       },
       {
@@ -780,14 +780,14 @@ export const de: Dict = {
         title: '4. Bereitstellung der Website und Server-Protokolle',
         paragraphs: [
           'Im Echtbetrieb wird diese Website über Cloudflare Pages der Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA, bereitgestellt. Zur Auslieferung und zur Abwehr von Angriffen verarbeitet Cloudflare technisch erforderliche Verbindungsdaten (IP-Adresse, Zeitpunkt, aufgerufene Adresse und Browser-Kennung).',
-          'Rechtsgrundlage ist unser überwiegendes berechtigtes Interesse an einem sicheren und zuverlässigen Betrieb gemäß Art 6 Abs 1 lit f DSGVO. Cloudflare verfügt über eine aktive Zertifizierung nach dem EU-US Data Privacy Framework (Angemessenheitsbeschluss gemäß Art 45 DSGVO).',
+          'Rechtsgrundlage ist unser überwiegendes berechtigtes Interesse an einem sicheren und zuverlässigen Betrieb gemäß Art\u00a06\u00a0Abs\u00a01 lit\u00a0f DSGVO. Cloudflare verfügt über eine aktive Zertifizierung nach dem EU-US Data Privacy Framework (Angemessenheitsbeschluss gemäß Art\u00a045\u00a0DSGVO).',
         ],
       },
       {
         title: '5. Kontaktaufnahme per Telefon, E-Mail oder Formular',
         paragraphs: [
-          'Treten Sie per Telefon, E-Mail oder Kontaktformular an uns heran, verarbeiten wir Ihre mitgeteilten Daten (Name, Kontaktdaten, Anliegen und Nachricht) zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist die Durchführung vorvertraglicher Maßnahmen nach Art 6 Abs 1 lit b DSGVO sowie bei sensiblen Angaben Art 9 Abs 2 lit f DSGVO (Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen).',
-          'Formularanfragen werden über eine Serverfunktion bei Cloudflare entgegengenommen und über den E-Mail-Zustelldienst Resend (Resend, Inc., USA) als Auftragsverarbeiter gemäß Art 28 DSGVO direkt an das Kanzleipostfach weitergeleitet. Eine Datenbank-Speicherung auf der Website findet nicht statt.',
+          'Treten Sie per Telefon, E-Mail oder Kontaktformular an uns heran, verarbeiten wir Ihre mitgeteilten Daten (Name, Kontaktdaten, Anliegen und Nachricht) zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist die Durchführung vorvertraglicher Maßnahmen nach Art\u00a06\u00a0Abs\u00a01 lit\u00a0b DSGVO sowie bei sensiblen Angaben Art\u00a09\u00a0Abs\u00a02 lit\u00a0f DSGVO (Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen).',
+          'Formularanfragen werden über eine Serverfunktion bei Cloudflare entgegengenommen und über den E-Mail-Zustelldienst Resend (Resend, Inc., USA) als Auftragsverarbeiter gemäß Art\u00a028\u00a0DSGVO direkt an das Kanzleipostfach weitergeleitet. Eine Datenbank-Speicherung auf der Website findet nicht statt.',
           'Kommt kein Mandat zustande, löschen wir die Anfrage nach Abschluss der Bearbeitung, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.',
         ],
         tbc: 'Auftragsverarbeitungsvertrag und Drittlandtransfer-Grundlage für Resend (USA)',
@@ -795,7 +795,7 @@ export const de: Dict = {
       {
         title: '6. Datenverarbeitung im Mandatsverhältnis',
         paragraphs: [
-          'Im Rahmen eines erteilten Mandats verarbeiten wir jene personenbezogenen Daten, die für eine ordnungsgemäße Beratung, Vertretung und Abrechnung erforderlich sind (Art 6 Abs 1 lit b und c DSGVO sowie Art 9 Abs 2 lit f DSGVO). Handakten bewahren wir entsprechend den berufs- und abgabenrechtlichen Fristen auf (§ 12 RAO, § 132 BAO).',
+          'Im Rahmen eines erteilten Mandats verarbeiten wir jene personenbezogenen Daten, die für eine ordnungsgemäße Beratung, Vertretung und Abrechnung erforderlich sind (Art\u00a06\u00a0Abs\u00a01 lit\u00a0b und c DSGVO sowie Art\u00a09\u00a0Abs\u00a02 lit\u00a0f DSGVO). Handakten bewahren wir entsprechend den berufs- und abgabenrechtlichen Fristen auf (§\u00a012\u00a0RAO, §\u00a0132\u00a0BAO).',
         ],
       },
       {
@@ -803,13 +803,13 @@ export const de: Dict = {
         title: '7. Interaktive Karte (OpenStreetMap)',
         paragraphs: [
           'Auf der Startseite und der Kontaktseite bieten wir eine Zwei-Klick-Karte von OpenStreetMap an. Erst wenn Sie aktiv auf „Karte laden“ klicken, baut Ihr Browser eine Verbindung zu Servern der OpenStreetMap Foundation, St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Vereinigtes Königreich, auf und überträgt dabei unter anderem Ihre IP-Adresse.',
-          'Rechtsgrundlage ist Ihre ausdrückliche Einwilligung gemäß Art 6 Abs 1 lit a DSGVO. Durch Neuladen der Seite wird die Karte wieder deaktiviert. Für das Vereinigte Königreich liegt ein Angemessenheitsbeschluss der Europäischen Kommission nach Art 45 DSGVO vor. Weitere Informationen: <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">Datenschutzhinweise der OpenStreetMap Foundation</a>.',
+          'Rechtsgrundlage ist Ihre ausdrückliche Einwilligung gemäß Art\u00a06\u00a0Abs\u00a01 lit\u00a0a DSGVO. Durch Neuladen der Seite wird die Karte wieder deaktiviert. Für das Vereinigte Königreich liegt ein Angemessenheitsbeschluss der Europäischen Kommission nach Art\u00a045\u00a0DSGVO vor. Weitere Informationen: <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">Datenschutzhinweise der OpenStreetMap Foundation</a>.',
         ],
       },
       {
         title: '8. Ihre Betroffenenrechte',
         paragraphs: [
-          'Ihnen stehen nach Maßgabe der gesetzlichen Bestimmungen die Rechte auf Auskunft (Art 15 DSGVO), Berichtigung (Art 16), Löschung (Art 17), Einschränkung der Verarbeitung (Art 18), Datenübertragbarkeit (Art 20) sowie Widerspruch (Art 21) zu. Erteilte Einwilligungen können Sie jederzeit für die Zukunft widerrufen (Art 7 Abs 3 DSGVO). Bitte beachten Sie, dass die anwaltliche Verschwiegenheitspflicht einzelne Betroffenenrechte gesetzlich einschränken kann.',
+          'Ihnen stehen nach Maßgabe der gesetzlichen Bestimmungen die Rechte auf Auskunft (Art\u00a015\u00a0DSGVO), Berichtigung (Art\u00a016), Löschung (Art\u00a017), Einschränkung der Verarbeitung (Art\u00a018), Datenübertragbarkeit (Art\u00a020) sowie Widerspruch (Art\u00a021) zu. Erteilte Einwilligungen können Sie jederzeit für die Zukunft widerrufen (Art\u00a07\u00a0Abs\u00a03\u00a0DSGVO). Bitte beachten Sie, dass die anwaltliche Verschwiegenheitspflicht einzelne Betroffenenrechte gesetzlich einschränken kann.',
           'Darüber hinaus besteht ein Beschwerderecht bei der Österreichischen Datenschutzbehörde, Barichgasse 40 bis 42, 1030 Wien, <a href="https://www.dsb.gv.at" rel="noopener">www.dsb.gv.at</a>.',
         ],
       },
