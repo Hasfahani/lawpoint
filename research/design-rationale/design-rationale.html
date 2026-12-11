@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design rationale: Akyürek Rechtsanwalts GmbH website</title>
+<style>
+  @font-face { font-family: 'Source Serif 4'; src: url('../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2') format('woff2'); font-weight: 200 900; }
+  @font-face { font-family: 'Source Sans 3'; src: url('../../node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2') format('woff2'); font-weight: 200 900; }
+  @font-face { font-family: 'Source Sans 3'; font-style: italic; src: url('../../node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-italic.woff2') format('woff2'); font-weight: 200 900; }
+  @page { size: A4; margin: 22mm 20mm 20mm; }
+  :root { --navy: #1c2a4a; --deep: #111a2e; --brass: #7a5820; --line: #dedad2; --muted: #4a5263; --stone: #f1efea; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #171e2c; font: 10.5pt/1.55 'Source Sans 3', Arial, sans-serif; }
+  h1, h2, h3 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; color: var(--navy); letter-spacing: -0.01em; margin: 0; }
+  h1 { font-size: 27pt; line-height: 1.08; letter-spacing: -0.02em; }
+  h2 { font-size: 17pt; line-height: 1.2; margin: 26pt 0 8pt; break-after: avoid; }
+  h3 { font-family: 'Source Sans 3', Arial, sans-serif; font-size: 10.5pt; font-weight: 700; color: #171e2c; margin: 10pt 0 3pt; letter-spacing: 0; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  .label { display: flex; align-items: center; gap: 8pt; color: var(--brass); font-weight: 600; font-size: 9.5pt; margin-bottom: 10pt; }
+  .label::before { content: ''; width: 22pt; height: 1px; background: currentColor; }
+  .byline { margin-top: 12pt; font-weight: 700; }
+  .meta { color: var(--muted); margin: 3pt 0 0; }
+  figure { margin: 14pt 0 6pt; break-inside: avoid; }
+  figure img { display: block; width: 100%; border: 1px solid var(--line); }
+  figure.phone img { width: 46%; margin: 0 auto; }
+  figcaption { margin-top: 5pt; color: var(--muted); font-style: italic; font-size: 9.5pt; text-align: center; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.5pt; line-height: 1.4; }
+  th, td { text-align: left; vertical-align: top; padding: 5pt 7pt; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--navy); }
+  tr { break-inside: avoid; }
+  td:first-child { font-weight: 600; color: var(--navy); }
+  blockquote { margin: 8pt 0; padding: 2pt 0 2pt 12pt; border-left: 1px solid var(--brass); font-family: 'Source Serif 4', Georgia, serif; font-size: 12pt; color: var(--navy); break-inside: avoid; }
+  .src { font-size: 9.5pt; color: var(--muted); }
+  section { break-inside: auto; }
+  .refs li { margin-bottom: 4pt; font-size: 9.5pt; }
+  .swatch { display: inline-block; width: 9pt; height: 9pt; vertical-align: -1pt; margin-right: 4pt; border: 1px solid var(--line); }
+  .pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<span class="label">Design rationale</span>
+<h1>Akyürek Rechtsanwalts GmbH website, repositioned for private clients and companies</h1>
+<p class="byline">Design rationale by Habib Asfahani</p>
+<p class="meta">Prepared for Dr. Metin Akyürek, Akyürek Rechtsanwalts GmbH, Köstlergasse 1/23, 1060 Vienna</p>
+<p class="meta">11 December 2026 · replaces the version of the same date written for the earlier positioning</p>
+
+<figure>
+  <img src="fig-desktop.jpg" alt="First screen of the homepage on a desktop">
+  <figcaption>Figure 1. Desktop: the first screen of the homepage</figcaption>
+</figure>
+
+<figure class="phone">
+  <img src="fig-phone.jpg" alt="First screen of the homepage on a phone">
+  <figcaption>Figure 2. Phone: face, name and the consultation button share the first screen</figcaption>
+</figure>
+
+<h2>Summary</h2>
+<p>The site now speaks to people who choose a lawyer, not to people searching for emergency help: internationally mobile private clients who live on their own means, their families, executives and specialists, and the companies that bring them to Austria. These clients compare a law firm with the other professional services they already use, such as private banks, tax advisers and wealth managers. They read restraint, precision and discretion as signs of quality, and they notice quickly when a site seems to be addressed to someone else.</p>
+<p>The earlier version was built for visitors under pressure: a refused application, a running deadline, a long wait at MA&nbsp;35. That served those visitors well, but it made the firm look like a high-volume help service. The repositioning keeps everything that builds trust (the portrait, checkable facts, the real building, honest fee terms) and changes the tone, the structure and the visual language so that the site matches the clients the firm wants.</p>
+<p>Each section below covers one decision in three parts: what we did, why it works from a psychological point of view, and the source behind it. Where a choice rests on design reasoning rather than research, it says so. The closing pages report measured speed and accessibility and list every source.</p>
+
+<h2>What changed</h2>
+<table>
+  <tr><th>Before</th><th>Now</th></tr>
+  <tr><td>Headline about permits and citizenship in general</td><td>Headline names the audience: private clients and companies</td></tr>
+  <tr><td>“Which of these applies to you?” tiles, led by a refused application and “4 weeks”</td><td>“Whom I advise”: private clients and families, executives and specialists, companies</td></tr>
+  <tr><td>Deadline band directly below the situations</td><td>Removed from the homepage; deadlines stay on the practice pages</td></tr>
+  <tr><td>Checklist “What to bring … Missing a document? Come anyway.”</td><td>“How a mandate runs” with a written assessment, beside a Discretion panel</td></tr>
+  <tr><td>First-meeting fee card and statutory tariff</td><td>“Fees and terms of engagement”: fixed fee, hourly rate, ongoing support for companies</td></tr>
+  <tr><td>Phone as a second large button, sticky call bar on phones</td><td>One button; the phone is a quiet text link; call bar removed</td></tr>
+  <tr><td>Cream background, bold serif, icons and tinted tiles</td><td>Near-white paper, display serif at a light weight, hairlines instead of boxes</td></tr>
+  <tr><td>No content for wealthy private clients</td><td>New: residence without employment (§&nbsp;44 NAG), citizenship in the special interest of the Republic (§&nbsp;10 Abs&nbsp;6 StbG), retention for Austrians abroad, EU Blue Card and ICT</td></tr>
+</table>
+
+<h2 class="pb">Design principles at a glance</h2>
+<table>
+  <tr><th style="width:30%">Principle</th><th style="width:40%">What we did</th><th>Evidence</th></tr>
+  <tr><td>A. A face builds trust fastest</td><td>Frameless portrait on matching grey, eye contact, head aligned with the headline</td><td>Willis &amp; Todorov (2006); Palcu, Sudkamp &amp; Florack (2017)</td></tr>
+  <tr><td>B. Restraint signals quality</td><td>One headline, one button, phone as a text link, generous space, no icons or badges</td><td>Pracejus, Olsen &amp; O’Guinn (2006); Berger &amp; Ward (2010); Hick (1952)</td></tr>
+  <tr><td>C. The site must look like its clients</td><td>Distress cues removed; language of planning, not of emergency</td><td>Sirgy (1982); Lindgaard et al. (2006, 2011)</td></tr>
+  <tr><td>D. Quality you cannot see needs signals you can check</td><td>Four checkable facts; the courts band built on the Constitutional Court years</td><td>Darby &amp; Karni (1973); Fogg (2002)</td></tr>
+  <tr><td>E. Three client groups, each addressed directly</td><td>Private clients, executives, companies; companies get what they need to brief internally</td><td>Gartner (2019); design reasoning</td></tr>
+  <tr><td>F. Discretion made visible</td><td>Discretion panel, secrecy under §&nbsp;9 RAO, map only after a click</td><td>Design reasoning; GDPR practice</td></tr>
+  <tr><td>G. A predictable mandate</td><td>Four steps, a written assessment, coordination with other advisers</td><td>Design reasoning</td></tr>
+  <tr><td>H. Terms, not prices</td><td>Fees agreed in writing; three models; government fees separate</td><td>Fogg (2002); design reasoning</td></tr>
+  <tr><td>I. Honest answers to the questions this audience asks</td><td>FAQ says plainly that Austria has no citizenship by investment</td><td>Fogg (2002); RL-BA 2015 §&nbsp;47</td></tr>
+  <tr><td>J. Colour and type set the register</td><td>Near-white, deep navy, brass hairlines; display serif at a light weight</td><td>Labrecque &amp; Milne (2012); Doyle &amp; Bottomley (2004); Reber, Schwarz &amp; Winkielman (2004)</td></tr>
+  <tr><td>K. A real place</td><td>Otto Wagner building on Linke Wienzeile, named in the office section</td><td>Fogg (2002)</td></tr>
+  <tr><td>L. Phone and two languages</td><td>Face and button on the first screen; every page in German and English</td><td>WCAG 2.2; design reasoning</td></tr>
+  <tr><td>Speed is part of the first impression</td><td>Lighthouse 100 on desktop; main content in 0.4 s on desktop, 1.6 s on a slow phone</td><td>Lindgaard et al. (2006)</td></tr>
+</table>
+
+<section>
+<h2>A. The portrait</h2>
+<h3>What we did</h3>
+<p>The portrait stays at the top right with no frame. The top section takes on the grey of the studio backdrop and the photo’s edges fade into it, so Dr. Akyürek stands on the page rather than inside a picture. His head lines up with the top of the headline. He smiles, looks at the camera, and his shoulders turn toward the headline and the button.</p>
+<h3>Why (the psychology)</h3>
+<p>People judge whether a face looks trustworthy after about a tenth of a second, and more viewing time mostly makes them more confident in that judgment rather than changing it. For a client choosing a lawyer for a family move or a company, the person is the service, so his face carries more weight than any statement. Viewers also follow the direction in which a pictured person is facing: in an eye-tracking study of banner advertisements, a model’s gaze steered attention toward the content it pointed to. His posture leads the eye to the headline and the button.</p>
+<blockquote>The person is the service; the page shows him first.</blockquote>
+<p class="src"><strong>Source.</strong> Willis &amp; Todorov (2006). Palcu, Sudkamp &amp; Florack (2017).</p>
+</section>
+
+<section>
+<h2>B. Restraint as a quality signal</h2>
+<h3>What we did</h3>
+<p>The first screen holds one headline, one short paragraph, one button (“Arrange a consultation”) and the phone number as a plain line of text below it. The earlier icons, the second large button, the reassurance row and the fee link are gone. Sections below are divided by hairlines and space instead of tinted boxes, and there is more room between them.</p>
+<h3>Why (the psychology)</h3>
+<p>White space is not neutral. In a series of experiments, Pracejus, Olsen and O’Guinn found that the same advertisement with more empty space was read as more prestigious, of higher quality and more trustworthy; viewers infer that a sender who can afford to leave space has no need to crowd the page. Berger and Ward showed that buyers with high cultural capital prefer subtle signals over loud ones: they recognise quality through restrained cues that others might miss, and read conspicuous signals as aimed at a different audience. Badges, icons and large phone buttons are exactly such loud signals.</p>
+<p>Hick’s law adds a practical reason: every extra option slows a decision. One primary action, with the phone available but quiet, keeps the choice simple.</p>
+<blockquote>The page leaves room, the way an established firm can afford to.</blockquote>
+<p class="src"><strong>Source.</strong> Pracejus, Olsen &amp; O’Guinn (2006). Berger &amp; Ward (2010). Hick (1952).</p>
+</section>
+
+<section>
+<h2>C. A site that looks like its clients</h2>
+<h3>What we did</h3>
+<p>The homepage no longer opens its practice section with a refused application, a four-week countdown figure and a deadline band. The checklist that ended with “Missing a document? Come anyway” is gone, and so is the first-meeting fee card. The copy speaks of plans, moves, teams and timelines. Appeals and delay complaints are still covered in full, but on the practice pages and in a band that presents court work as expertise (section D).</p>
+<h3>Why (the psychology)</h3>
+<p>Self-congruity research shows that people prefer brands whose image matches the way they see themselves. A wealthy private client or an HR director reading a page built around emergencies concludes, within seconds, that the firm serves someone else. Because the first visual impression forms in about 50 milliseconds and later judgments of trustworthiness follow it, the tone has to be right before anyone reads a sentence.</p>
+<blockquote>Clients decide whether a site is meant for them before they read it.</blockquote>
+<p class="src"><strong>Source.</strong> Sirgy (1982). Lindgaard et al. (2006, 2011).</p>
+</section>
+
+<section>
+<h2>D. Checkable facts and the courts</h2>
+<h3>What we did</h3>
+<p>A strip of four facts sits under the hero: lawyer in Vienna since 2013; clerk at the Constitutional Court 2006–2008; doctorate and assistantship in public law in Salzburg; advice in German, English and Turkish. Further down, a dark band titled “Representation up to Austria’s highest courts” lists the four courts he appears before and explains that he knows a supreme court’s standards from the inside.</p>
+<h3>Why (the psychology)</h3>
+<p>Legal advice is what economists call a credence good: clients cannot fully judge its quality even after they have paid for it. Darby and Karni showed that buyers of such services rely on signals of competence instead. For this audience the strongest signal is not a promise but a fact that can be checked, and the Constitutional Court years are a fact few competitors can show. The Stanford Guidelines for Web Credibility point the same way: show the expertise behind a service and make it verifiable. Invented reviews, figures or badges would undermine this and would breach the professional rules, which require advertising to be true and factual.</p>
+<blockquote>Facts anyone can check, and one that few other firms have.</blockquote>
+<p class="src"><strong>Source.</strong> Darby &amp; Karni (1973). Fogg (2002).</p>
+</section>
+
+<figure>
+  <img src="fig-courts.jpg" alt="Dark band listing the four courts">
+  <figcaption>Figure 3. The courts band: court work presented as expertise, not as an emergency</figcaption>
+</figure>
+
+<section>
+<h2>E. Three client groups</h2>
+<h3>What we did</h3>
+<p>A section titled “Whom I advise” sets out three columns: private clients and families, executives and specialists, and companies. Each has one sentence on who it is for, four concrete matters (for example residence without employment under §&nbsp;44 NAG, the EU Blue Card, intra-corporate transfers, postings) and a link to the matching part of the practice page. The practice pages were reordered so that these sections come first.</p>
+<h3>Why (the psychology)</h3>
+<p>Visitors look for themselves before they look for a service. Naming the groups lets each reader find their column at a glance, and the concrete matters show that the firm knows their situation without long text. For companies there is a further reason: Gartner reports that business buyers spend only about 17% of their buying time meeting potential suppliers; most of the decision happens in internal discussion. An HR director or managing director needs material they can forward and brief from, which is what the company column and the company section provide. Grouping by client type rather than by statute is a design choice, not the result of a specific study.</p>
+<blockquote>Each reader finds their own column first.</blockquote>
+<p class="src"><strong>Source.</strong> Gartner (2019). Design reasoning.</p>
+</section>
+
+<figure>
+  <img src="fig-clients.jpg" alt="Three ruled columns for the client groups">
+  <figcaption>Figure 4. “Whom I advise”: three columns divided by hairlines, no tiles or icons</figcaption>
+</figure>
+
+<section>
+<h2>F. Discretion made visible</h2>
+<h3>What we did</h3>
+<p>Next to the steps of a mandate sits a dark panel titled “Discretion”: legal professional secrecy under §&nbsp;9 RAO, information only to people the client authorises, secure document exchange on request, advice in three languages, and a note that employee data is used only for the procedure it was provided for. The street map still loads only after a click, and the form asks visitors not to send documents before the first meeting.</p>
+<h3>Why (the psychology)</h3>
+<p>Private clients share details about their wealth and family; companies share data about employees. For both, how a firm handles information is part of the service itself. Stating the rules plainly, before anything is sent, turns an invisible obligation into a visible signal. This rests on design reasoning and on GDPR practice rather than on a specific study.</p>
+<blockquote>Care with information is shown before any is shared.</blockquote>
+<p class="src"><strong>Source.</strong> Design reasoning. §&nbsp;9 RAO; loading the map only after consent follows common GDPR practice.</p>
+</section>
+
+<section>
+<h2>G. How a mandate runs</h2>
+<h3>What we did</h3>
+<p>Four steps replace the old process: a confidential first meeting at the office or by video call; a written assessment of the routes, timelines and cost; preparation and filing in coordination with the employer, tax adviser or relocation provider; and follow-up through renewals, long-term residence and citizenship.</p>
+<h3>Why (the psychology)</h3>
+<p>Clients at this level expect to be managed, not guided. A written assessment and coordination with their other advisers is what they know from other professional services, and a sequence of steps makes the mandate predictable. The final step shows a long-term relationship rather than a single filing. This section is design reasoning.</p>
+<p class="src"><strong>Source.</strong> Design reasoning.</p>
+</section>
+
+<figure>
+  <img src="fig-process.jpg" alt="Mandate steps beside the Discretion panel">
+  <figcaption>Figure 5. “How a mandate runs” beside the Discretion panel</figcaption>
+</figure>
+
+<section>
+<h2>H. Terms, not prices</h2>
+<h3>What we did</h3>
+<p>The fee section is now “Fees and terms of engagement”. It says that fees are agreed in writing before any work begins and sets out three models: a fixed fee for defined mandates, an hourly rate, and ongoing support for companies with recurring applications. Government fees are billed separately and named in advance.</p>
+<h3>Why (the psychology)</h3>
+<p>Openness still matters: the Stanford credibility guidelines treat honest, verifiable information as central. What changes is the emphasis. A first-meeting fee card and a link reading “What does a consultation cost?” in the first screen frame the service as a cost decision, which suits a price-sensitive audience. This audience wants clear terms and no surprises. The difference is design reasoning, not a cited study.</p>
+<p class="src"><strong>Source.</strong> Fogg (2002). Design reasoning.</p>
+</section>
+
+<section>
+<h2>I. Honest answers to the questions this audience asks</h2>
+<h3>What we did</h3>
+<p>The FAQ now answers the questions wealthy clients and companies actually ask: whether they can live in Austria without working, whether citizenship can be obtained through investment, how a company brings in an executive, whether the family can come at the same time, and whether Austrians can keep their citizenship when they take another. The investment question is answered with a plain no, followed by the narrow route under §&nbsp;10 Abs&nbsp;6 StbG.</p>
+<h3>Why (the psychology)</h3>
+<p>Clients with means are used to being told what they want to hear. An adviser who answers a hard question directly stands out and is believed on everything else. The credibility guidelines note that even small errors damage trust; an inflated promise would do far more harm, and the professional rules forbid it.</p>
+<blockquote>A plain no on investment citizenship earns belief for everything else.</blockquote>
+<p class="src"><strong>Source.</strong> Fogg (2002). RL-BA 2015, §&nbsp;47.</p>
+</section>
+
+<section>
+<h2>J. Colour and type</h2>
+<h3>What we did</h3>
+<table style="width:70%">
+  <tr><th>Role</th><th>Colour</th></tr>
+  <tr><td>Paper</td><td><span class="swatch" style="background:#fcfbf9"></span>#fcfbf9 (was cream #faf8f4)</td></tr>
+  <tr><td>Navy, buttons and headings</td><td><span class="swatch" style="background:#1c2a4a"></span>#1c2a4a</td></tr>
+  <tr><td>Deep navy, dark bands</td><td><span class="swatch" style="background:#111a2e"></span>#111a2e (new)</td></tr>
+  <tr><td>Brass, hairlines and labels only</td><td><span class="swatch" style="background:#7a5820"></span>#7a5820 and <span class="swatch" style="background:#c9a45c"></span>#c9a45c</td></tr>
+</table>
+<p>Headings use the display cut of Source Serif 4 at a light weight (400 instead of 600), set larger and tighter. Body text is Source Sans 3, slightly smaller than before with more line spacing. Labels are short sentence-case lines with a brass hairline in front, instead of spaced capitals.</p>
+<h3>Why (the psychology)</h3>
+<p>Blue is consistently associated with competence. Doyle and Bottomley found that the appropriateness of a typeface to a brand affects which brand people choose; a high-contrast serif at a light weight reads as editorial and established, much like a private bank or a quality newspaper, whereas a heavy serif reads as louder. Processing-fluency research explains why a quieter page also feels better: pages that are easy to take in are judged more pleasing and more credible. Brass is kept to thin lines, where it recalls the gilded ornament of the Otto Wagner building without becoming decoration.</p>
+<p class="src"><strong>Source.</strong> Labrecque &amp; Milne (2012). Doyle &amp; Bottomley (2004). Reber, Schwarz &amp; Winkielman (2004).</p>
+</section>
+
+<section>
+<h2>K. A real place</h2>
+<h3>What we did</h3>
+<p>The hero label reads “Law firm in Vienna · Otto Wagner building”, and the office section is titled “In the Otto Wagner building on Linke Wienzeile”. Photos of the building’s corner and its gilded Koloman Moser medallion sit beside the dated career list, whose publication entries carry full citations and links to the publisher.</p>
+<h3>Why (the psychology)</h3>
+<p>The credibility guidelines recommend showing that a real organisation stands behind a site, starting with its physical address. A recognised Jugendstil building near the Naschmarkt does more: it is an address international clients can place, and it belongs to this firm alone, unlike the stock images of gavels and skylines common on law firm sites.</p>
+<p class="src"><strong>Source.</strong> Fogg (2002).</p>
+</section>
+
+<section>
+<h2>L. Phone and two languages</h2>
+<h3>What we did</h3>
+<p>On phones the portrait runs edge to edge in a slightly wider crop, so that on a typical phone screen (390 × 844 CSS pixels) the face, his name and the consultation button share the first screen. The sticky call bar was removed. Controls are at least 44–50 px high and every control meets the WCAG 2.2 minimum target size. Every page exists in German and English, and the English text keeps the official German term in brackets, for example “delay complaint (Säumnisbeschwerde)”.</p>
+<h3>Why (the psychology)</h3>
+<p>A sticky call bar is a pattern of high-volume consumer services; it pushes for an immediate call, which conflicts with the restraint described in section B. Clients of this kind tend to write first or ask an assistant to arrange a meeting. The German terms help international clients match the site to the letters and forms they receive. Both choices are design reasoning.</p>
+<p class="src"><strong>Source.</strong> WCAG 2.2 (target size). Design reasoning.</p>
+</section>
+
+<section>
+<h2>Measured quality: speed and accessibility</h2>
+<p>Measured with Google Lighthouse 13.8 on the clean presentation build of the English homepage, on desktop and on a simulated slow phone connection, after the changes.</p>
+<table>
+  <tr><th>Measure</th><th>Desktop</th><th>Slow phone connection (simulated)</th></tr>
+  <tr><td>Lighthouse performance</td><td>100</td><td>98–99 in settled runs</td></tr>
+  <tr><td>Lighthouse accessibility</td><td>100</td><td>100</td></tr>
+  <tr><td>Lighthouse best practices</td><td>100</td><td>100</td></tr>
+  <tr><td>Main content visible (Largest Contentful Paint)</td><td>0.4 seconds</td><td>1.6 seconds (before: 1.8–2.3)</td></tr>
+  <tr><td>Layout jumps while loading</td><td>none</td><td>none</td></tr>
+  <tr><td>Page weight</td><td>about 310 KB</td><td>about 285 KB</td></tr>
+</table>
+<p>The new heading font is larger than the old one, but the main content still appears faster than before. Lighthouse results vary between runs; on a busy test machine the phone score dropped into the 80s in single runs because of measured blocking time, which the site’s very small scripts do not explain.</p>
+<blockquote>A fast, still page is the first proof of care a visitor sees.</blockquote>
+</section>
+
+<h2>References</h2>
+<ul class="refs">
+  <li>Berger, J. &amp; Ward, M. (2010). Subtle signals of inconspicuous consumption. <em>Journal of Consumer Research</em>, 37(4), 555–569.</li>
+  <li>Darby, M. R. &amp; Karni, E. (1973). Free competition and the optimal amount of fraud. <em>Journal of Law and Economics</em>, 16(1), 67–88.</li>
+  <li>Doyle, J. R. &amp; Bottomley, P. A. (2004). Font appropriateness and brand choice. <em>Journal of Business Research</em>, 57(8), 873–880.</li>
+  <li>Fogg, B. J. (2002). <em>Stanford Guidelines for Web Credibility</em>. Stanford Persuasive Technology Lab. credibility.stanford.edu/guidelines</li>
+  <li>Gartner (2019). <em>The B2B Buying Journey</em>. gartner.com</li>
+  <li>Hick, W. E. (1952). On the rate of gain of information. <em>Quarterly Journal of Experimental Psychology</em>, 4(1), 11–26.</li>
+  <li>Labrecque, L. I. &amp; Milne, G. R. (2012). Exciting red and competent blue: the importance of color in marketing. <em>Journal of the Academy of Marketing Science</em>, 40(5), 711–727.</li>
+  <li>Lindgaard, G., Fernandes, G., Dudek, C. &amp; Brown, J. (2006). Attention web designers: You have 50 milliseconds to make a good first impression! <em>Behaviour &amp; Information Technology</em>, 25(2), 115–126.</li>
+  <li>Lindgaard, G., Dudek, C., Sen, D., Sumegi, L. &amp; Noonan, P. (2011). An exploration of relations between visual appeal, trustworthiness and perceived usability of homepages. <em>ACM Transactions on Computer-Human Interaction</em>, 18(1).</li>
+  <li>Palcu, J., Sudkamp, J. &amp; Florack, A. (2017). Judgments at gaze value: Gaze cuing in banner advertisements, its effect on attention allocation and product judgments. <em>Frontiers in Psychology</em>, 8.</li>
+  <li>Pracejus, J. W., Olsen, G. D. &amp; O’Guinn, T. C. (2006). How nothing became something: White space, rhetoric, history, and meaning. <em>Journal of Consumer Research</em>, 33(1), 82–90.</li>
+  <li>Reber, R., Schwarz, N. &amp; Winkielman, P. (2004). Processing fluency and aesthetic pleasure: Is beauty in the perceiver’s processing experience? <em>Personality and Social Psychology Review</em>, 8(4), 364–382.</li>
+  <li>Sirgy, M. J. (1982). Self-concept in consumer behavior: A critical review. <em>Journal of Consumer Research</em>, 9(3), 287–300.</li>
+  <li>Willis, J. &amp; Todorov, A. (2006). First impressions: Making up your mind after a 100-ms exposure to a face. <em>Psychological Science</em>, 17(7), 592–598.</li>
+  <li>Österreichischer Rechtsanwaltskammertag (2015, as amended 2023). <em>Richtlinien für die Ausübung des Rechtsanwaltsberufes (RL-BA 2015)</em>, §&nbsp;47.</li>
+</ul>
+
+</body>
+</html>
