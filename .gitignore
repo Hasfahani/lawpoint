@@ -18,3 +18,4 @@ Thumbs.db
 # local Claude settings
 .claude/
 dist-prod/
+dist-presentation/

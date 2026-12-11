@@ -95,7 +95,7 @@ const consentHtml = f.consentText.replace('{privacy}', pathFor(locale, 'privacy'
   </div>
 
   <p class="form__note">{f.noMandate}</p>
-  {DEMO_MODE && <noscript><style>{'#contact-form button[type=submit]{display:none}'}</style><p>{d.contact.preview}</p></noscript>}
+  {DEMO_MODE && <noscript><style is:inline set:html="#contact-form button[type=submit]{display:none}" /><p>{d.contact.preview}</p></noscript>}
   <button class="btn btn--primary" type="submit" disabled={DEMO_MODE}>{f.submit}</button>
 </form>
 
