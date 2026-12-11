@@ -482,19 +482,19 @@ Same colours, fonts and tokens; two new tint tokens for the deadline band only.
 | Brass rules before eyebrows, on columns and panel edges; fewer white boxes | Consistent wayfinding cue; rhythm instead of a repeating card pattern |
 
 
-### Repositioning for private clients and companies (11.12.2026)
-Decided by the site owner on 11.12.2026: the target clients are wealthy private individuals, their families and companies, not visitors in distress. Full reasoning with sources: `research/design-rationale/Design rationale.pdf` (source: `design-rationale.html`). This section overrides the homepage order and the tokens above where they differ.
+### Repositioning: a quieter, more established design (11.12.2026)
+Decided by the site owner on 11.12.2026: the firm wants clients who choose carefully (well-off individuals and families, executives, companies), not visitors in distress. The premium signal comes from the DESIGN only. The wording never names the audience or mentions wealth (no "private clients", "exclusive", "premium"), and it covers his whole public-law practice, not residence permits alone. Full reasoning with sources: `research/design-rationale/Design rationale.pdf` (source: `design-rationale.html`). This section overrides the homepage order and the tokens above where they differ.
 
 | Change | Principle |
 |---|---|
-| H1 names the audience ("… for private clients and companies"); one button, phone as a text link; reassurance row, fee link and mobile call bar removed | Restraint signals quality (Pracejus, Olsen & O'Guinn 2006; Berger & Ward 2010); one action (Hick 1952) |
+| H1 covers the whole practice ("Öffentliches Recht, Aufenthalt und Staatsbürgerschaft"), no audience named; one button, phone as a text link; reassurance row, fee link and mobile call bar removed | Restraint signals quality (Pracejus, Olsen & O'Guinn 2006; Berger & Ward 2010); one action (Hick 1952) |
 | Situation tiles, featured refusal tile, deadline band and "come anyway" checklist removed from the homepage | Self-congruity (Sirgy 1982): the site must look like the clients it wants |
-| "Whom I advise": private clients and families · executives and specialists · companies | Readers look for themselves first; companies decide mostly internally (Gartner 2019) |
+| "Tätigkeitsschwerpunkte" in four columns: Aufenthalt und Niederlassung · Unternehmen und Fachkräfte · Staatsbürgerschaft · Verwaltungs- und Europarecht | Readers find their matter first and see a public-law practice, not a permit service; companies decide mostly internally (Gartner 2019) |
 | Dark "courts" band: Verwaltungsgericht, BVwG, VwGH, VfGH, framed by the VfGH clerkship | Legal advice is a credence good; checkable signals carry the weight (Darby & Karni 1973; Fogg 2002) |
 | "How a mandate runs" with written assessment + "Discretion" panel | Predictability and visible confidentiality (design reasoning) |
 | "Fees and terms of engagement": fixed fee, hourly rate, ongoing support; written agreement | Terms, not prices (design reasoning; Fogg 2002) |
-| New content: § 44 NAG, § 10 Abs 6 StbG (no citizenship by investment), EU Blue Card, ICT, retention for Austrians abroad | Answer the questions this audience asks; honest "no" on investment citizenship |
+| New content: § 44 NAG, § 10 Abs 6 StbG (no citizenship by investment), EU Blue Card, ICT, retention for Austrians abroad | Answer the questions clients actually ask; honest "no" on investment citizenship |
 
-Homepage order now: Hero · Facts · Clients (paper) · Courts (deep navy) · About + career (paper) · Mandate + Discretion (stone) · Fees (paper) · FAQ (stone) · Office (paper) · Footer.
+Homepage order now: Hero · Facts · Areas of practice (paper) · Courts (deep navy) · About + career (paper) · Mandate + Discretion (stone) · Fees (paper) · FAQ (stone) · Office (paper) · Footer.
 
 Token changes: `--c-paper` #FCFBF9 (was #FAF8F4), `--c-stone` #F1EFEA, `--c-line` #DEDAD2, `--c-ink` #171E2C, new `--c-deep` #111A2E for dark bands; radius 2 px; buttons 1 px border, min. 50 px; headings use the Source Serif 4 file with the optical-size axis (display cut, 122 KB) at weight 400–420; body 17–18 px, line height 1.65; eyebrows in sentence case with a 2 rem brass hairline instead of spaced capitals; section padding up to 9 rem. Measured after the change (presentation build, EN home): desktop 100/100/100, LCP 0.4 s; slow phone LCP 1.6 s, performance 98–99 in settled runs.
