@@ -109,14 +109,16 @@ export const en: Dict = {
       portraitAlt: 'Dr. Metin Akyürek, Austrian lawyer in Vienna, wearing a navy jacket against a light background',
     },
 
-    facts: {
-      label: 'At a glance',
-      items: [
-        { value: 'Since 2013', label: 'lawyer in Vienna' },
-        { value: 'VfGH', label: 'clerk at the Austrian Constitutional Court 2006–2008' },
-        { value: 'Dr. iur.', label: 'doctorate and assistantship in public law, University of Salzburg' },
-        { value: 'DE · EN · TR', label: 'advice in German, English and Turkish' },
+    intro: {
+      eyebrow: 'The firm',
+      text: 'The firm is led by Dr. Metin Akyürek, a lawyer in Vienna since 2013 and formerly a clerk at Austria’s Constitutional Court. Those years shape our work: we approach every question from the statute and the constitution.',
+      facts: [
+        { value: '2006–2008', label: 'Clerk at the Constitutional Court' },
+        { value: 'since 2013', label: 'Lawyer in Vienna' },
+        { value: 'Dr. iur.', label: 'Doctorate in public law, University of Salzburg' },
+        { value: 'DE · EN · TR', label: 'Advice in German, English and Turkish' },
       ],
+      link: 'More about the firm',
     },
 
     clients: {
@@ -127,12 +129,6 @@ export const en: Dict = {
         {
           title: 'Residence and settlement',
           text: 'Residence permits for individuals and families, from the first application to permanent residence.',
-          items: [
-            'Residence without employment (§\u00a044\u00a0NAG)',
-            'Family reunification',
-            'Renewals and change of purpose',
-            'EU long-term residence',
-          ],
           practice: 'fremdenrecht',
           anchor: 'privat',
           linkLabel: 'Residence and settlement',
@@ -140,12 +136,6 @@ export const en: Dict = {
         {
           title: 'Companies and key staff',
           text: 'Establishing a business in Austria, and permits for managing directors, executives and specialists.',
-          items: [
-            'Red-White-Red\u00a0Card and EU Blue Card',
-            'Intra-corporate transfer (ICT)',
-            'Branch office and subsidiary',
-            'Posting staff to Austria',
-          ],
           practice: 'fremdenrecht',
           anchor: 'unternehmen',
           linkLabel: 'Companies and key staff',
@@ -153,24 +143,12 @@ export const en: Dict = {
         {
           title: 'Citizenship',
           text: 'Naturalisation, special routes, and keeping Austrian citizenship.',
-          items: [
-            'Naturalisation at MA\u00a035',
-            'Citizenship in the special interest of the Republic',
-            'Retention for Austrians abroad',
-            'Declaratory proceedings',
-          ],
           practice: 'staatsbuergerschaft',
           linkLabel: 'Citizenship',
         },
         {
           title: 'Administrative and EU law',
           text: 'Proceedings before authorities and administrative courts, beyond immigration as well.',
-          items: [
-            'Administrative procedure and appeals',
-            'Public commercial law',
-            'EU law and fundamental freedoms',
-            'Supreme Administrative and Constitutional Court',
-          ],
           linkLabel: 'The firm and its focus',
         },
       ],
@@ -181,155 +159,18 @@ export const en: Dict = {
       title: 'Representation up to Austria’s highest courts',
       text: 'If an authority delays a case or refuses an application, we represent you before the administrative court and, where needed, before the Supreme Administrative Court and the Constitutional Court. Dr. Akyürek knows the standards a supreme court applies from his years as a clerk at the Constitutional Court.',
       courts: [
-        { name: 'Vienna Administrative Court', text: 'appeals against MA\u00a035 decisions and delay complaints' },
-        { name: 'Federal Administrative Court', text: 'appeals against decisions of the BFA' },
-        { name: 'Supreme Administrative Court', text: 'appeals on points of law (Revision) against administrative court rulings' },
-        { name: 'Constitutional Court', text: 'complaints that constitutionally guaranteed rights were violated' },
+        { name: 'Vienna Administrative Court' },
+        { name: 'Federal Administrative Court' },
+        { name: 'Supreme Administrative Court' },
+        { name: 'Constitutional Court' },
       ],
       link: 'Read about appeals and delay complaints',
-    },
-
-    credentials: {
-      title: 'Led by Dr. Metin Akyürek',
-      items: [
-        {
-          year: '2003',
-          label: 'University of Salzburg',
-          text: 'Doctorate in law (Dr. iur.) in 2003; university assistant in public law, with research and teaching',
-        },
-        {
-          year: '2006–2008',
-          label: 'Constitutional Court',
-          text: 'Clerk (Schriftführer) at Austria’s Constitutional Court in Vienna from 2006 to 2008',
-        },
-        {
-          year: '2007',
-          label: 'Academic publication',
-          text: '<a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener" hreflang="de">Article on the legal status of third-country family members</a> (in German), Zeitschrift für öffentliches Recht 62 (2007)',
-        },
-        {
-          year: 'since 2013',
-          label: 'Lawyer',
-          text: 'Austrian bar examination passed with distinction in 2012, independent practice in Vienna since 2013',
-        },
-        {
-          year: '2026',
-          label: 'Akyürek Rechtsanwalts GmbH',
-          text: 'Partner and managing director of the firm in the Otto Wagner building, Vienna',
-        },
-      ],
-      sourceNote: 'View full CV and publications',
-    },
-
-    process: {
-      eyebrow: 'Working together',
-      title: 'How a mandate runs',
-      intro: 'You deal with one lawyer, from the first meeting to the authority’s decision.',
-      steps: [
-        {
-          title: 'Confidential first meeting',
-          text: 'At the office or by video call. We discuss your goal, your timeline and the position of your family or company.',
-        },
-        {
-          title: 'Strategy and fees',
-          text: 'You receive a written assessment of the routes open to you, how long each takes and what the mandate will cost.',
-        },
-        {
-          title: 'Preparation and filing',
-          text: 'We assemble the file and coordinate with your employer, tax adviser or relocation provider before the application is filed.',
-        },
-        {
-          title: 'Through to the decision and beyond',
-          text: 'We follow the case with the authority and keep track of renewals, long-term residence and citizenship for you.',
-        },
-      ],
-      discretionTitle: 'Discretion',
-      discretion: [
-        'Legal professional secrecy under §\u00a09\u00a0RAO for everything you tell us',
-        'Information about your mandate only to people you authorise',
-        'Secure document exchange on request',
-        'Advice in German, English and Turkish',
-      ],
-      discretionNote: 'The same applies to companies: employee data is used only for the procedure it was provided for.',
-    },
-
-    costs: {
-      eyebrow: 'Fees',
-      title: 'Fees and terms of engagement',
-      intro: 'Fees are agreed in writing before any work begins.',
-      models: [
-        {
-          title: 'Fixed fee',
-          text: 'For clearly defined mandates, such as an application including preparation of all documents.',
-        },
-        {
-          title: 'Hourly rate',
-          text: 'For advice and proceedings whose scope cannot be estimated reliably in advance, at an agreed hourly rate.',
-        },
-        {
-          title: 'Ongoing support',
-          text: 'For companies with recurring applications, on terms agreed in advance.',
-        },
-      ],
-      fees: 'Government fees and charges are billed separately. We tell you what to expect in advance.',
-      tbcNote: 'fee models',
-    },
-
-    aboutCard: {
-      facadeAlt: 'Gilded medallion of a woman’s head by Koloman Moser between golden palm fronds on the facade of the Otto Wagner building at Linke Wienzeile 38',
-      cornerAlt: 'The Otto Wagner building on the corner of Linke Wienzeile and Köstlergasse, home of the firm',
-    },
-
-    about: {
-      eyebrow: 'The firm',
-      paragraphs: [
-        'Akyürek Rechtsanwalts GmbH has its office in the Otto Wagner building on Linke Wienzeile. It is led by Dr. Metin Akyürek, a lawyer in Vienna since 2013. His years at the University of Salzburg and at Austria’s Constitutional Court shape our work: we approach every question from the statute and the constitution.',
-      ],
-      link: 'More about the firm',
-      portraitAlt: 'Portrait of Dr. Metin Akyürek',
-    },
-
-    faq: [
-      {
-        q: 'Can I live in Austria without working here?',
-        a: 'Yes. Non-EU nationals who live on their own means can apply for a settlement permit without employment (Niederlassungsbewilligung „ausgenommen Erwerbstätigkeit“, §\u00a044\u00a0NAG). You need regular income of your own of at least twice the reference rate under §\u00a0293\u00a0ASVG, suitable accommodation and full health insurance. The permit is subject to an annual quota and does not allow employment in Austria. The first application is normally filed at the Austrian embassy or consulate before you enter.',
-      },
-      {
-        q: 'Can I obtain Austrian citizenship through investment?',
-        a: 'No. Austrian law has no route to citizenship through a set investment. §\u00a010\u00a0Abs\u00a06\u00a0StbG allows citizenship to be granted where the Federal Government confirms that it is in the special interest of the Republic because of extraordinary achievements already made and still expected. This confirmation is given only in individual cases, and there is no legal right to it.',
-      },
-      {
-        q: 'How does a company bring an executive from outside the EU to Austria?',
-        a: 'Depending on the profile, through the Red-White-Red\u00a0Card, the EU Blue Card or, for a transfer within a corporate group, the ICT permit. The labour-market conditions are usually assessed by the Public Employment Service (AMS). We agree the category, salary and documents with the company in advance so that the application is complete when it is filed.',
-      },
-      {
-        q: 'Can my family come with me?',
-        a: 'In many cases, yes. The requirements depend on the permit of the main applicant. Family members of a Red-White-Red\u00a0Card holder, for example, receive the Red-White-Red\u00a0Card plus. We plan your family’s applications together with your own.',
-      },
-      {
-        q: 'Can I keep Austrian citizenship if I acquire another?',
-        a: 'Only if retention was approved before you acquire the foreign nationality (§§\u00a027 and 28\u00a0StbG). Otherwise Austrian citizenship is lost by law when the other nationality is acquired, so the application should be prepared early.',
-      },
-      {
-        q: 'How long does a procedure take?',
-        a: 'By law the authority generally has six months to decide (§\u00a073\u00a0AVG). In practice the time depends on the permit, the authority and how complete the file is. If the authority does not decide in time, a delay complaint (Säumnisbeschwerde) to the administrative court may be possible.',
-      },
-      {
-        q: 'How are fees agreed?',
-        a: 'In writing and before we start work: as a fixed fee for clearly defined mandates, by time spent or, for companies, as ongoing support. Government fees are charged separately.',
-      },
-    ],
-
-    faqAside: {
-      title: 'Prefer to discuss it directly?',
-      text: 'Send us a short note on what it concerns, or call the office. You will receive a personal reply.',
     },
 
     location: {
       eyebrow: 'The office',
       title: 'In the Otto Wagner building on Linke Wienzeile',
       intro: 'The office is in Otto Wagner’s building on the corner of Köstlergasse and Linke Wienzeile in Vienna’s 6th district, by the Naschmarkt and a few minutes’ walk from Kettenbrückengasse underground station (U4). Meetings are by appointment.',
-      privacyNote: 'The street map loads only if you click to open it.',
     },
   },
 
@@ -345,7 +186,6 @@ export const en: Dict = {
       eyebrow: 'Area of practice',
       h1: 'Residence and relocation to Austria',
       lead: 'For individuals and families moving to Austria, for executives and specialists, and for the companies that employ them: we work out the right permit, prepare the file and represent you if a decision has to be challenged.',
-      imageAlt: 'Corner tower of the Otto Wagner building at Linke Wienzeile 38 with gilded facade ornament against a blue sky',
       keyFactsTitle: 'Key points at a glance',
       keyFacts: [
         { term: 'Without employment (§\u00a044\u00a0NAG)', detail: 'Own income of twice the ASVG reference rate; subject to an annual quota.' },
@@ -496,7 +336,6 @@ export const en: Dict = {
       eyebrow: 'Area of practice',
       h1: 'Austrian citizenship and naturalisation',
       lead: 'We check in advance whether, and by which route, Austrian citizenship is open to you, guide you through the MA\u00a035 procedure, and advise Austrians who want to acquire a second nationality.',
-      imageAlt: 'Vienna City Hall with its central tower against a blue sky',
       keyFactsTitle: 'Key rules in Austrian citizenship law',
       keyFacts: [
         { term: 'Residence period (§§\u00a010, 11a StbG)', detail: 'Standard route: ten years (five settled); six years in certain cases.' },
@@ -681,6 +520,58 @@ export const en: Dict = {
       title: 'Let’s discuss your plans',
       text: 'In our first meeting we clarify your goal, the legal route to it and the timeline.',
     },
+    process: {
+      eyebrow: 'Working together',
+      title: 'How a mandate runs',
+      intro: 'You deal with one lawyer, from the first meeting to the authority’s decision.',
+      steps: [
+        {
+          title: 'Confidential first meeting',
+          text: 'At the office or by video call. We discuss your goal, your timeline and the position of your family or company.',
+        },
+        {
+          title: 'Strategy and fees',
+          text: 'You receive a written assessment of the routes open to you, how long each takes and what the mandate will cost.',
+        },
+        {
+          title: 'Preparation and filing',
+          text: 'We assemble the file and coordinate with your employer, tax adviser or relocation provider before the application is filed.',
+        },
+        {
+          title: 'Through to the decision and beyond',
+          text: 'We follow the case with the authority and keep track of renewals, long-term residence and citizenship for you.',
+        },
+      ],
+      discretionTitle: 'Discretion',
+      discretion: [
+        'Legal professional secrecy under §\u00a09\u00a0RAO for everything you tell us',
+        'Information about your mandate only to people you authorise',
+        'Secure document exchange on request',
+        'Advice in German, English and Turkish',
+      ],
+      discretionNote: 'The same applies to companies: employee data is used only for the procedure it was provided for.',
+    },
+    costs: {
+      eyebrow: 'Fees',
+      title: 'Fees and terms of engagement',
+      intro: 'Fees are agreed in writing before any work begins.',
+      models: [
+        {
+          title: 'Fixed fee',
+          text: 'For clearly defined mandates, such as an application including preparation of all documents.',
+        },
+        {
+          title: 'Hourly rate',
+          text: 'For advice and proceedings whose scope cannot be estimated reliably in advance, at an agreed hourly rate.',
+        },
+        {
+          title: 'Ongoing support',
+          text: 'For companies with recurring applications, on terms agreed in advance.',
+        },
+      ],
+      fees: 'Government fees and charges are billed separately. We tell you what to expect in advance.',
+      tbcNote: 'fee models',
+    },
   },
 
   contact: {
@@ -694,6 +585,36 @@ export const en: Dict = {
     detailsTitle: 'Office details',
     formTitle: 'Send an enquiry',
     mapTitle: 'Directions',
+    faq: [
+      {
+        q: 'Can I live in Austria without working here?',
+        a: 'Yes. Non-EU nationals who live on their own means can apply for a settlement permit without employment (Niederlassungsbewilligung „ausgenommen Erwerbstätigkeit“, §\u00a044\u00a0NAG). You need regular income of your own of at least twice the reference rate under §\u00a0293\u00a0ASVG, suitable accommodation and full health insurance. The permit is subject to an annual quota and does not allow employment in Austria. The first application is normally filed at the Austrian embassy or consulate before you enter.',
+      },
+      {
+        q: 'Can I obtain Austrian citizenship through investment?',
+        a: 'No. Austrian law has no route to citizenship through a set investment. §\u00a010\u00a0Abs\u00a06\u00a0StbG allows citizenship to be granted where the Federal Government confirms that it is in the special interest of the Republic because of extraordinary achievements already made and still expected. This confirmation is given only in individual cases, and there is no legal right to it.',
+      },
+      {
+        q: 'How does a company bring an executive from outside the EU to Austria?',
+        a: 'Depending on the profile, through the Red-White-Red\u00a0Card, the EU Blue Card or, for a transfer within a corporate group, the ICT permit. The labour-market conditions are usually assessed by the Public Employment Service (AMS). We agree the category, salary and documents with the company in advance so that the application is complete when it is filed.',
+      },
+      {
+        q: 'Can my family come with me?',
+        a: 'In many cases, yes. The requirements depend on the permit of the main applicant. Family members of a Red-White-Red\u00a0Card holder, for example, receive the Red-White-Red\u00a0Card plus. We plan your family’s applications together with your own.',
+      },
+      {
+        q: 'Can I keep Austrian citizenship if I acquire another?',
+        a: 'Only if retention was approved before you acquire the foreign nationality (§§\u00a027 and 28\u00a0StbG). Otherwise Austrian citizenship is lost by law when the other nationality is acquired, so the application should be prepared early.',
+      },
+      {
+        q: 'How long does a procedure take?',
+        a: 'By law the authority generally has six months to decide (§\u00a073\u00a0AVG). In practice the time depends on the permit, the authority and how complete the file is. If the authority does not decide in time, a delay complaint (Säumnisbeschwerde) to the administrative court may be possible.',
+      },
+      {
+        q: 'How are fees agreed?',
+        a: 'In writing and before we start work: as a fixed fee for clearly defined mandates, by time spent or, for companies, as ongoing support. Government fees are charged separately.',
+      },
+    ],
   },
 
   form: {
@@ -791,7 +712,7 @@ export const en: Dict = {
     creditsTitle: 'Image and typography credits',
     creditsPortrait: 'Portrait of Dr. Metin Akyürek',
     creditsFonts:
-      'Typefaces: Source Serif 4 and Source Sans 3 (SIL Open Font License 1.1), self-hosted locally without external font requests.',
+      'Typefaces: Bodoni Moda and Source Sans 3 (SIL Open Font License 1.1), self-hosted locally without external font requests.',
     creditsStock:
       'Architectural photographs from Wikimedia Commons under free licences, cropped and compressed for this website:',
   },

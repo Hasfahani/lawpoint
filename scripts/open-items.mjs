@@ -100,7 +100,7 @@ lines.push('');
 // 3. Statements in the texts
 lines.push('## 3. Statements in the texts', '');
 n = 0;
-lines.push(`${++n}. **Costs:** ${de.home.costs.tbcNote} (homepage “Kosten”, FAQ “Was kostet eine Beratung?”).`);
+lines.push(`${++n}. **Costs:** ${de.about.costs.tbcNote} (Kanzlei page “Honorar und Mandatsbedingungen”).`);
 lines.push(
   `${++n}. **Ways of working (homepage “Wie ein Mandat verläuft”, “Diskretion”):** meetings by video call, ongoing support for companies (Laufende Betreuung), coordination with tax advisers and relocation providers, secure document exchange on request.`,
   `${++n}. **New legal statements (repositioning 11.12.2026):** § 44 NAG (own income twice the § 293 ASVG rate, quota, no employment); § 10 Abs 6 StbG (special interest of the Republic, no citizenship by investment); ICT permit and EU Blue Card; family of Red-White-Red Card and Blue Card holders receive the Red-White-Red Card plus.`,

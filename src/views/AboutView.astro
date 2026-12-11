@@ -1,6 +1,7 @@
 ---
 import CtaBand from '../components/CtaBand.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
 import Section from '../components/Section.astro';
 import Tbc from '../components/Tbc.astro';
 import { firm, lawyer } from '../data/firm';
@@ -147,6 +148,35 @@ const schema = buildSchema({
     </div>
   </Section>
 
+  <!-- How a mandate runs, beside the discretion panel -->
+  <Section defer id="ablauf" tone="stone" eyebrow={a.process.eyebrow} title={a.process.title} intro={a.process.intro}>
+    <div class="process">
+      <ProcessSteps steps={a.process.steps} />
+      <aside class="discretion on-navy" aria-labelledby="diskretion-titel">
+        <h3 id="diskretion-titel">{a.process.discretionTitle}</h3>
+        <ul class="discretion__list" role="list">
+          {a.process.discretion.map((b) => <li>{b}</li>)}
+        </ul>
+        <p class="discretion__note">{a.process.discretionNote}</p>
+      </aside>
+    </div>
+  </Section>
+
+  <!-- Fees: terms of engagement, set as ruled columns -->
+  <Section defer id="honorar" tone="paper" eyebrow={a.costs.eyebrow} title={a.costs.title} intro={a.costs.intro}>
+    <ul class="fees" role="list">
+      {
+        a.costs.models.map((m) => (
+          <li class="fee">
+            <h3>{m.title}</h3>
+            <p>{m.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="fees__note">{a.costs.fees} <Tbc locale={locale} note={a.costs.tbcNote} /></p>
+  </Section>
+
   <CtaBand locale={locale} title={a.cta.title} text={a.cta.text} />
 </BaseLayout>
 
@@ -176,6 +206,7 @@ const schema = buildSchema({
     object-position: 50% 20%;
     border-radius: var(--radius);
     background: var(--c-stone);
+    filter: grayscale(1) contrast(1.04);
   }
 
   .ahead__lead {
@@ -256,10 +287,8 @@ const schema = buildSchema({
   }
 
   .pubs li {
-    padding: var(--s-5);
-    background: var(--c-white);
-    border: 1px solid var(--c-line);
-    border-radius: var(--radius);
+    padding-block: var(--s-5);
+    border-block-start: 1px solid var(--c-line);
   }
 
   .pubs a {
@@ -270,5 +299,85 @@ const schema = buildSchema({
 
   .facts {
     max-width: 34rem;
+  }
+  /* Mandate steps beside the discretion panel */
+  .process {
+    display: grid;
+    gap: var(--s-7);
+  }
+
+  @media (min-width: 64rem) {
+    .process {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: var(--s-8);
+      align-items: start;
+    }
+
+    .process :global(.steps) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s-7) var(--s-6);
+    }
+  }
+
+  .discretion {
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    background: var(--c-deep);
+    color: var(--c-on-navy-muted);
+  }
+
+  .discretion h3 {
+    color: var(--c-white);
+    font-size: 1.7rem;
+  }
+
+  .discretion__list {
+    margin: var(--s-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .discretion__list li {
+    padding-block: 0.75rem;
+    border-block-start: 1px solid rgb(255 255 255 / 0.16);
+    line-height: 1.45;
+  }
+
+  .discretion__note {
+    margin-block-start: var(--s-4);
+    padding-block-start: var(--s-4);
+    border-block-start: 1px solid rgb(255 255 255 / 0.16);
+    font-size: 0.97rem;
+  }
+
+  /* Fees: three ruled columns */
+  .fees {
+    display: grid;
+    gap: var(--s-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .fees {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+    }
+  }
+
+  .fee {
+    padding-block-start: var(--s-5);
+    border-block-start: 1px solid var(--c-navy);
+  }
+
+  .fee p {
+    margin-block-start: var(--s-3);
+    color: var(--c-muted);
+  }
+
+  .fees__note {
+    max-width: var(--measure);
+    margin-block-start: var(--s-7);
+    color: var(--c-muted);
   }
 </style>

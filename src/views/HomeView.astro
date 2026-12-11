@@ -1,23 +1,14 @@
 ---
 /**
- * Homepage – positioned for private clients, families and companies (research/notes.md, "Repositioning 2026-12-11"):
- * Hero · Facts · Clients · Courts (dark band) · About + career · Mandate process + discretion · Fees · FAQ · Office
+ * Homepage (redesign 12.12.2026, research/notes.md "Redesign"): five parts, each saying one thing.
+ * Hero · The firm · Areas of practice (index) · Courts (dark band) · Office
  *
- * One primary action throughout ("arrange a consultation"); the phone is offered as a quiet text link.
+ * The mandate steps, discretion and fees live on the firm page; the FAQ on the contact page.
  */
-import { Image } from 'astro:assets';
 import ContactBlock from '../components/ContactBlock.astro';
 import CtaButton from '../components/CtaButton.astro';
-import FactStrip from '../components/FactStrip.astro';
-import Faq from '../components/Faq.astro';
 import Hero from '../components/Hero.astro';
-import MapConsent from '../components/MapConsent.astro';
-import PhotoCredit from '../components/PhotoCredit.astro';
-import { firm } from '../data/firm';
-import { photos } from '../data/photos';
-import ProcessSteps from '../components/ProcessSteps.astro';
 import Section from '../components/Section.astro';
-import Tbc from '../components/Tbc.astro';
 import TeamSection from '../components/TeamSection.astro';
 import { t, type Locale } from '../i18n';
 import { absoluteUrl, pathFor } from '../i18n/routes';
@@ -42,9 +33,10 @@ const schema = buildSchema({
   title: d.pages.home.title,
   description: d.pages.home.description,
   breadcrumbs: [{ name: d.ui.home, path: pathFor(locale, 'home') }],
-  faq: h.faq,
   imageUrl: absoluteUrl(hero.src),
 });
+
+const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
 <BaseLayout
@@ -61,538 +53,325 @@ const schema = buildSchema({
   <!-- 1 Hero -->
   <Hero locale={locale} image={hero} mobileImage={heroMobile} />
 
-  <!-- 1b Checkable facts -->
-  <FactStrip locale={locale} />
+  <!-- 2 The firm: one statement, four checkable facts -->
+  <section class="firm" aria-labelledby="kanzlei-titel">
+    <div class="container firm__grid">
+      <h2 id="kanzlei-titel" class="eyebrow firm__label">{h.intro.eyebrow}</h2>
+      <div class="firm__body">
+        <p class="firm__statement">{h.intro.text}</p>
+        <dl class="firm__facts">
+          {
+            h.intro.facts.map((f) => (
+              <div>
+                <dt>{f.value}</dt>
+                <dd>{f.label}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="more"><a href={pathFor(locale, 'about')}>{h.intro.link}<span aria-hidden="true"> →</span></a></p>
+      </div>
+    </div>
+  </section>
 
-  <!-- 2 Areas of practice: four columns divided by hairlines, no tiles or icons -->
-  <Section id="schwerpunkte" tone="paper" eyebrow={h.clients.eyebrow} title={h.clients.title} intro={h.clients.intro}>
-    <ul class="clients" role="list">
+  <!-- 3 Areas of practice: a numbered index, one line each -->
+  <Section id="schwerpunkte" tone="paper" eyebrow={h.clients.eyebrow} title={h.clients.title} intro={h.clients.intro} class="practice-sec">
+    <ol class="index" role="list">
       {
-        h.clients.groups.map((g) => (
-          <li class="client">
-            <h3 class="client__title">{g.title}</h3>
-            <p class="client__text">{g.text}</p>
-            <ul class="client__items" role="list">
-              {g.items.map((item) => <li>{item}</li>)}
-            </ul>
-            <p class="client__links">
-              <a href={g.practice ? pathFor(locale, `practice/${g.practice}`, g.anchor) : pathFor(locale, 'about')}>{g.linkLabel} <span aria-hidden="true">→</span></a>
-            </p>
+        h.clients.groups.map((g, i) => (
+          <li>
+            <a class="index__row" href={g.practice ? pathFor(locale, `practice/${g.practice}`, g.anchor) : pathFor(locale, 'about')}>
+              <span class="index__num" aria-hidden="true">{num(i)}</span>
+              <span class="index__title">{g.title}</span>
+              <span class="index__text">{g.text}</span>
+              <span class="index__arrow" aria-hidden="true">→</span>
+            </a>
           </li>
         ))
       }
-    </ul>
+    </ol>
   </Section>
 
-  <!-- 3 Courts: the Constitutional Court background as the firm's distinguishing strength -->
+  <!-- 4 Courts: the Constitutional Court background as the firm's distinguishing strength -->
   <Section id="verfahren" tone="navy">
     <div class="courts">
       <div class="courts__lead">
         <span class="eyebrow">{h.courts.eyebrow}</span>
         <h2 id="verfahren-titel">{h.courts.title}</h2>
         <p class="courts__text">{h.courts.text}</p>
-        <p class="courts__link"><a href={pathFor(locale, 'practice/fremdenrecht', 'beschwerde')}>{h.courts.link} <span aria-hidden="true">→</span></a></p>
+        <p class="more"><a href={pathFor(locale, 'practice/fremdenrecht', 'beschwerde')}>{h.courts.link}<span aria-hidden="true"> →</span></a></p>
       </div>
       <ol class="courts__list" role="list">
-        {
-          h.courts.courts.map((c) => (
-            <li>
-              <span class="courts__name">{c.name}</span>
-              <span class="courts__what">{c.text}</span>
-            </li>
-          ))
-        }
+        {h.courts.courts.map((c) => <li>{c.name}</li>)}
       </ol>
     </div>
-  </Section>
-
-  <!-- 4 About and career: the firm's Otto Wagner building beside the dated career steps -->
-  <Section id="ueber-mich" tone="paper">
-    <div class="about">
-      <div class="about__media">
-        <figure class="about__fig about__fig--corner">
-          <Image
-            class="about__img"
-            src={photos.corner.src}
-            alt={h.aboutCard.cornerAlt}
-            widths={[360, 540, 720, 960, 1200]}
-            sizes="(min-width: 72rem) 20rem, (min-width: 48rem) 28vw, 55vw"
-            format="webp"
-            quality={78}
-            loading="lazy"
-            decoding="async"
-          />
-          <PhotoCredit photo={photos.corner} label={d.ui.photo} class="about__credit" />
-        </figure>
-        <figure class="about__fig about__fig--medallion">
-          <Image
-            class="about__img"
-            src={photos.medallion.src}
-            alt={h.aboutCard.facadeAlt}
-            widths={[240, 360, 540, 720]}
-            sizes="(min-width: 72rem) 13rem, (min-width: 48rem) 19vw, 37vw"
-            format="webp"
-            quality={78}
-            loading="lazy"
-            decoding="async"
-          />
-          <PhotoCredit photo={photos.medallion} label={d.ui.photo} class="about__credit" />
-        </figure>
-      </div>
-      <div class="about__text">
-        <span class="eyebrow">{h.about.eyebrow}</span>
-        <h2 id="ueber-mich-titel">{h.credentials.title}</h2>
-        <div class="prose">
-          {h.about.paragraphs.map((p) => <p set:html={p} />)}
-        </div>
-        <ol class="creds" role="list">
-          {
-            h.credentials.items.map((c) => (
-              <li>
-                <span class="creds__year">{c.year}</span>
-                <span class="creds__body">
-                  <strong>{c.label}</strong>
-                  <span set:html={c.text} />
-                </span>
-              </li>
-            ))
-          }
-        </ol>
-        <p class="about__link"><a href={pathFor(locale, 'about')}>{h.credentials.sourceNote} <span aria-hidden="true">→</span></a></p>
-      </div>
-    </div>
-  </Section>
-
-  <!-- 5 How a mandate runs, beside the discretion panel -->
-  <Section defer id="ablauf" tone="stone" eyebrow={h.process.eyebrow} title={h.process.title} intro={h.process.intro}>
-    <div class="process">
-      <ProcessSteps steps={h.process.steps} />
-      <aside class="discretion on-navy" aria-labelledby="diskretion-titel">
-        <h3 id="diskretion-titel">{h.process.discretionTitle}</h3>
-        <ul class="discretion__list" role="list">
-          {h.process.discretion.map((b) => <li>{b}</li>)}
-        </ul>
-        <p class="discretion__note">{h.process.discretionNote}</p>
-      </aside>
-    </div>
-  </Section>
-
-  <!-- 6 Fees: terms of engagement, set as ruled columns -->
-  <Section defer id="kosten" tone="paper" eyebrow={h.costs.eyebrow} title={h.costs.title} intro={h.costs.intro}>
-    <ul class="fees" role="list">
-      {
-        h.costs.models.map((m) => (
-          <li class="fee">
-            <h3>{m.title}</h3>
-            <p>{m.text}</p>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="fees__note">{h.costs.fees} <Tbc locale={locale} note={h.costs.tbcNote} /></p>
   </Section>
 
   <!-- (optional) Team – switched off via FEATURES.team -->
   <TeamSection />
 
-  <!-- 7 FAQ -->
-  <Section defer split asideLast id="fragen" tone="stone" eyebrow={d.ui.faqEyebrow} title={d.ui.faqTitle}>
-    <Fragment slot="aside">
-      <div class="faq-aside">
-        <p class="faq-aside__title">{h.faqAside.title}</p>
-        <p class="faq-aside__text">{h.faqAside.text}</p>
-        <div class="faq-aside__actions">
+  <!-- 5 Office -->
+  <Section id="kontakt" tone="paper">
+    <div class="office">
+      <div class="office__head">
+        <span class="eyebrow">{h.location.eyebrow}</span>
+        <h2 id="kontakt-titel">{h.location.title}</h2>
+        <p class="office__intro">{h.location.intro}</p>
+        <div class="office__cta">
           <CtaButton href={pathFor(locale, 'contact', 'anfrage')} icon="arrow">{d.ui.appointment}</CtaButton>
-          <a class="faq-aside__call" href={firm.phone.value.href}><span class="visually-hidden">{d.ui.call}: </span>{firm.phone.value.display}</a>
         </div>
       </div>
-    </Fragment>
-    <Faq items={h.faq} note={d.ui.faqNote} />
-  </Section>
-
-  <!-- 8 Office -->
-  <Section id="kontakt" tone="paper" eyebrow={h.location.eyebrow} title={h.location.title} intro={h.location.intro}>
-    <div class="location">
-      <div class="location__info">
+      <div class="office__details">
         <ContactBlock locale={locale} />
-        <div class="btn-row location__cta">
-          <CtaButton href={pathFor(locale, 'contact', 'anfrage')} icon="arrow">{d.ui.appointment}</CtaButton>
-        </div>
-        <p class="location__privacy small">{h.location.privacyNote}</p>
       </div>
-      <MapConsent locale={locale} />
     </div>
   </Section>
 </BaseLayout>
 
 <style>
-  /* Areas of practice: ruled columns (one on phones, 2 × 2 on tablets, four on desktop) */
-  .clients {
-    display: grid;
-    gap: var(--s-7);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  /* Shared quiet text link with arrow */
+  .more {
+    margin-block-start: var(--s-6);
+    font-weight: 600;
   }
 
-  @media (min-width: 44rem) {
-    .clients {
+  .more a {
+    color: var(--c-navy);
+    text-decoration-color: var(--c-brass-light);
+  }
+
+  :global(.on-navy) .more a {
+    color: var(--c-white);
+    text-decoration-color: rgb(255 255 255 / 0.45);
+  }
+
+  /* 2 The firm */
+  .firm {
+    padding-block: var(--section-y);
+    background: var(--c-paper);
+  }
+
+  .firm__grid {
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  @media (min-width: 56rem) {
+    .firm__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+
+    .firm__label {
+      padding-block-start: 0.9rem;
+    }
+  }
+
+  .firm__statement {
+    max-width: 30em;
+    color: var(--c-navy);
+    font-family: var(--ff-serif);
+    font-size: clamp(1.55rem, 1.15rem + 1.5vw, 2.4rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+    hyphens: manual;
+  }
+
+  .firm__facts {
+    display: grid;
+    gap: 0;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    border-block-start: 1px solid var(--c-line);
+  }
+
+  @media (min-width: 40rem) {
+    .firm__facts {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--s-7) clamp(2rem, 5vw, 3.5rem);
+      column-gap: clamp(1.5rem, 4vw, 3.5rem);
     }
   }
 
   @media (min-width: 64rem) {
-    .clients {
+    .firm__facts {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0;
-    }
-
-    .client {
-      padding-inline: clamp(1.25rem, 2.2vw, 2rem);
-      border-inline-start: 1px solid var(--c-line);
-    }
-
-    .client:first-child {
-      padding-inline-start: 0;
-      border-inline-start: 0;
-    }
-
-    .client:last-child {
-      padding-inline-end: 0;
     }
   }
 
-  .client {
-    display: flex;
-    flex-direction: column;
-    padding-block-start: var(--s-5);
+  .firm__facts > div {
+    padding-block: 1.1rem;
+    border-block-end: 1px solid var(--c-line);
+  }
+
+  .firm__facts dt {
+    color: var(--c-navy);
+    font-family: var(--ff-serif);
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .firm__facts dd {
+    margin: 0.25rem 0 0;
+    color: var(--c-muted);
+    font-size: 0.94rem;
+    line-height: 1.45;
+  }
+
+  /* 3 Areas of practice: numbered index rows */
+  .practice-sec {
     border-block-start: 1px solid var(--c-line);
   }
 
-  .client__title {
-    font-size: clamp(1.4rem, 1.25rem + 0.45vw, 1.65rem);
-    font-weight: 400;
-  }
-
-  .client__text {
-    margin-block-start: var(--s-3);
-    color: var(--c-muted);
-  }
-
-  .client__items {
-    margin: var(--s-5) 0 0;
+  .index {
+    margin: 0;
     padding: 0;
     list-style: none;
     border-block-end: 1px solid var(--c-line);
   }
 
-  .client__items li {
-    padding-block: 0.7rem;
+  .index li {
     border-block-start: 1px solid var(--c-line);
-    color: var(--c-ink);
-    font-size: 1rem;
-    line-height: 1.45;
   }
 
-  .client__links {
-    margin-block-start: auto;
-    padding-block-start: var(--s-5);
+  .index__row {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      'num title arrow'
+      'num text  arrow';
+    gap: 0.4rem var(--s-4);
+    align-items: baseline;
+    padding-block: clamp(1.4rem, 3vw, 2.1rem);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .index__num {
+    grid-area: num;
+    color: var(--c-brass);
+    font-size: 0.85rem;
     font-weight: 600;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
   }
 
-  .client__links a {
+  .index__title {
+    grid-area: title;
     color: var(--c-navy);
-    text-decoration-color: var(--c-brass-light);
+    font-family: var(--ff-serif);
+    font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
   }
 
-  /* Courts: statement left, the four courts as a ruled list right */
+  .index__text {
+    grid-area: text;
+    max-width: 34rem;
+    color: var(--c-muted);
+  }
+
+  .index__arrow {
+    grid-area: arrow;
+    align-self: center;
+    color: var(--c-navy);
+    font-size: 1.4rem;
+    transition: transform 200ms ease;
+  }
+
+  .index__row:hover .index__title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+
+  .index__row:hover .index__arrow {
+    transform: translateX(0.35rem);
+  }
+
+  @media (min-width: 56rem) {
+    .index__row {
+      grid-template-columns: 4rem minmax(0, 6fr) minmax(0, 5fr) 3rem;
+      grid-template-areas: 'num title text arrow';
+      gap: var(--s-6);
+    }
+
+    .index__arrow {
+      justify-self: end;
+    }
+  }
+
+  /* 4 Courts: statement left, the four courts as large names right */
   .courts {
     display: grid;
-    gap: var(--s-7);
+    gap: var(--s-8);
   }
 
   @media (min-width: 64rem) {
     .courts {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-      gap: clamp(3rem, 7vw, 7rem);
-      align-items: end;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(3rem, 8vw, 8rem);
+      align-items: center;
     }
   }
 
-  .courts__text {
-    max-width: 36rem;
-    margin-block-start: var(--s-5);
-    font-size: var(--fs-lead);
-    line-height: 1.55;
+  .courts__lead h2 {
+    color: var(--c-white);
   }
 
-  .courts__link {
-    margin-block-start: var(--s-5);
-    font-weight: 600;
+  .courts__text {
+    max-width: 34rem;
+    margin-block-start: var(--s-6);
+    color: var(--c-on-navy-muted);
+    line-height: 1.7;
   }
 
   .courts__list {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-block-end: 1px solid rgb(201 164 92 / 0.35);
   }
 
   .courts__list li {
-    display: grid;
-    gap: 0.2rem;
     padding-block: 1.1rem;
-    border-block-start: 1px solid rgb(201 164 92 / 0.35);
-  }
-
-  .courts__name {
-    color: var(--c-on-navy);
+    border-block-start: 1px solid rgb(255 255 255 / 0.16);
+    color: var(--c-white);
     font-family: var(--ff-serif);
-    font-size: 1.35rem;
-    line-height: 1.25;
+    font-size: clamp(1.45rem, 1.2rem + 1vw, 2.1rem);
+    line-height: 1.2;
   }
 
-  .courts__what {
-    color: var(--c-on-navy-muted);
-    font-size: 1rem;
+  .courts__list li:last-child {
+    border-block-end: 1px solid rgb(255 255 255 / 0.16);
   }
 
-  /* Process: steps on the left, the discretion panel on the right */
-  .process {
+  /* 5 Office */
+  .office {
     display: grid;
-    gap: var(--s-7);
+    gap: var(--s-8);
   }
 
-  @media (min-width: 64rem) {
-    .process {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-      gap: var(--s-8);
-      align-items: start;
-    }
-
-    .process :global(.steps) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--s-7) var(--s-6);
+  @media (min-width: 56rem) {
+    .office {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: clamp(3rem, 8vw, 8rem);
+      align-items: end;
     }
   }
 
-  .discretion {
-    padding: clamp(1.75rem, 3vw, 2.5rem);
-    background: var(--c-deep);
-    color: var(--c-on-navy-muted);
-  }
-
-  .discretion h3 {
-    color: var(--c-on-navy);
-    font-size: 1.6rem;
-    font-weight: 400;
-  }
-
-  .discretion__list {
-    margin: var(--s-4) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .discretion__list li {
-    padding-block: 0.75rem;
-    border-block-start: 1px solid rgb(201 164 92 / 0.35);
-    font-size: 1.0625rem;
-    line-height: 1.45;
-  }
-
-  .discretion__note {
-    margin-block-start: var(--s-4);
-    padding-block-start: var(--s-4);
-    border-block-start: 1px solid rgb(201 164 92 / 0.35);
-    font-size: 0.97rem;
-  }
-
-  /* Fees: three ruled columns */
-  .fees {
-    display: grid;
-    gap: var(--s-5);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  @media (min-width: 48rem) {
-    .fees {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(1.5rem, 4vw, 3.5rem);
-    }
-  }
-
-  .fee {
-    padding-block-start: var(--s-5);
-    border-block-start: 1px solid var(--c-navy);
-  }
-
-  .fee h3 {
-    font-size: 1.5rem;
-    font-weight: 400;
-  }
-
-  .fee p {
-    margin-block-start: var(--s-3);
-    color: var(--c-muted);
-  }
-
-  .fees__note {
-    max-width: var(--measure);
-    margin-block-start: var(--s-7);
-    color: var(--c-muted);
-  }
-
-  /* FAQ side panel */
-  .faq-aside {
-    padding-block-start: var(--s-5);
-    border-block-start: 1px solid var(--c-line);
-  }
-
-  .faq-aside__title {
-    color: var(--c-navy);
-    font-family: var(--ff-serif);
-    font-size: 1.5rem;
-    line-height: 1.25;
-  }
-
-  .faq-aside__text {
-    margin-block-start: var(--s-2);
-    color: var(--c-muted);
-  }
-
-  .faq-aside__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-3) var(--s-5);
-    margin-block-start: var(--s-5);
-  }
-
-  .faq-aside__call {
-    display: inline-block;
-    padding-block: 0.6rem;
-    color: var(--c-navy);
-    font-weight: 600;
-    text-decoration-color: var(--c-brass-light);
-    white-space: nowrap;
-  }
-
-  /* About: two photos of the firm's Otto Wagner building next to the career steps */
-  .about {
-    display: grid;
-    gap: var(--s-7);
-    align-items: center;
-  }
-
-  @media (min-width: 48rem) {
-    .about {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: clamp(2.5rem, 6vw, 5.5rem);
-    }
-  }
-
-  .about__media {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: var(--s-4);
-    align-items: end;
-  }
-
-  .about__fig {
-    position: relative;
-    margin: 0;
-  }
-
-  .about__img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    border-radius: var(--radius);
-    background: var(--c-stone);
-  }
-
-  .about__fig--medallion .about__img {
-    object-position: 50% 40%;
-  }
-
-  .about__text h2 {
-    margin-block-end: var(--s-4);
-  }
-
-  /* Career steps as a ruled list: year | what and where */
-  .creds {
-    margin: var(--s-6) 0 0;
-    padding: 0;
-    list-style: none;
-    border-block-end: 1px solid var(--c-line);
-  }
-
-  .creds li {
-    display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    gap: var(--s-4);
-    padding-block: var(--s-4);
-    border-block-start: 1px solid var(--c-line);
-  }
-
-  .creds__year {
-    color: var(--c-brass);
-    font-family: var(--ff-serif);
-    font-size: 1.2rem;
-    line-height: 1.4;
-    font-variant-numeric: lining-nums;
-  }
-
-  .creds__body {
-    display: grid;
-    gap: 0.15rem;
-    color: var(--c-muted);
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-
-  .creds__body strong {
-    color: var(--c-navy);
-    font-weight: 600;
-  }
-
-  @media (max-width: 29.999rem) {
-    .creds li {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.1rem;
-    }
-  }
-
-  .about__link {
-    margin-block-start: var(--s-5);
-    font-weight: 600;
-  }
-
-  /* Office */
-  .location {
-    display: grid;
-    gap: var(--s-7);
-  }
-
-  @media (min-width: 64rem) {
-    .location {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      align-items: start;
-    }
-  }
-
-  .location__cta {
+  .office__intro {
+    max-width: 36rem;
     margin-block-start: var(--s-6);
+    color: var(--c-muted);
   }
 
-  .location__privacy {
-    margin-block-start: var(--s-4);
-    color: var(--c-muted);
+  .office__cta {
+    margin-block-start: var(--s-7);
+  }
+
+  .office__details {
+    padding-block-start: var(--s-5);
+    border-block-start: 1px solid var(--c-line);
   }
 </style>

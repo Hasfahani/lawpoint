@@ -501,3 +501,18 @@ Token changes: `--c-paper` #FCFBF9 (was #FAF8F4), `--c-stone` #F1EFEA, `--c-line
 
 ### Firm voice (12.12.2026)
 Decided by the site owner: the site speaks for Akyürek Rechtsanwalts GmbH, not for Dr. Akyürek in the first person. Copy uses "wir" / "we"; Dr. Akyürek appears in the third person as founder and managing director (hero caption, "Geführt von Dr. Metin Akyürek", About page). Nav "Über mich" → "Kanzlei" / "The firm"; home and About meta titles carry the firm name; the home timeline ends with the GmbH (2026). Kept in the visitor's voice: FAQ questions and the consent line. The About page URL (/dr-metin-akyuerek/) is unchanged so existing links keep working.
+
+### Redesign (12.12.2026)
+The site owner still found the design cheap after the repositioning. Diagnosis: a template look (the same gold label + serif heading + ruled columns in every section), navy/gold/beige as the default law-firm palette, amateur Wikimedia photos with credit lines, a homepage that said everything at once, and anonymous type.
+
+| Change | Why |
+|---|---|
+| Headings in Bodoni Moda (opsz variable, 46 KB instead of 122 KB), body stays Source Sans 3 | A high-contrast display serif at large sizes reads as established and editorial; recognisable, not a default |
+| Palette: near-black ink `#17191d` on warm white `#fbfaf8`, dark bands `#151514`, one bronze accent `#7d6235`; token names `--c-navy` / `--c-deep` kept, values changed | Navy + gold is the stock law-firm look; ink + white + one accent is quieter and more expensive |
+| Labels: small tracked capitals in muted ink, no gold hairline | Removes the repeated template pattern |
+| Homepage cut to five parts: Hero · The firm (one statement + four facts) · Areas of practice as a numbered index · Courts (dark) · Office | A premium homepage says few things well; detail one click deeper |
+| Mandate steps, Discretion and fees moved to the Kanzlei page; FAQ moved to the contact page | Content kept, homepage freed |
+| Portrait in black and white, framed 4:5 on desktop (also on the Kanzlei page and the practice-page card) | Editorial; removes the studio's blue-grey cast; no backdrop colour across the hero |
+| Wikimedia photos of the Otto Wagner building and the Rathaus removed (home and practice pages); only the entrance photo remains in the map preview | Stock snapshots with credit lines were the clearest cheap signal. Open item: commission own photography of the office |
+
+Measured (presentation build, EN home): desktop 100/100/100, LCP 0.4 s, 172 KB; slow phone LCP 1.4 s, performance 92. SEO is 69 only because preview builds are noindex.

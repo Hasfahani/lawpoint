@@ -5,11 +5,9 @@ import portraitOriginal from '../../assets/raw/akyuerek-portrait.jpg';
 export const portrait = portraitOriginal;
 
 /**
- * Desktop hero (from 56rem): the whole square original, never cropped, so both shoulders stay in frame.
- * It stands at the bottom of the hero and is as tall as the hero (roughly 50 to 60rem), on a background
- * that matches the grey of the studio backdrop, so no edge of the photo is visible.
+ * Desktop hero (from 56rem): a 4:5 crop of the square original, framed in the right-hand column.
  */
-export const HERO_SIZES = '(min-width: 90rem) 60rem, 56rem';
+export const HERO_SIZES = '(min-width: 76rem) 27rem, 36vw';
 
 /** Media query for the phone/tablet hero (square portrait above the heading). Keep in sync with Hero.astro. */
 export const HERO_MOBILE_MEDIA = '(max-width: 55.999rem)';
@@ -32,14 +30,14 @@ export function heroPortraitMobile() {
 export function heroPortrait() {
   return getImage({
     src: portraitOriginal,
-    width: 1200,
+    width: 960,
     height: 1200,
-    widths: [720, 960, 1200, 1600, 1920],
+    widths: [480, 640, 800, 960, 1200],
     sizes: HERO_SIZES,
     fit: 'cover',
     position: 'center',
     format: 'webp',
-    quality: 78,
+    quality: 80,
   });
 }
 

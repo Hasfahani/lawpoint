@@ -51,7 +51,6 @@ export interface PracticeContent {
   eyebrow: string;
   h1: string;
   lead: string;
-  imageAlt: string;
   keyFactsTitle: string;
   keyFacts: Array<{ term: string; detail: string }>;
   sections: ContentSection[];
@@ -119,7 +118,7 @@ export interface Dict {
     hero: {
       /** Small line above the H1 (firm and place). */
       eyebrow: string;
-      /** Headline: who the firm is for. German compounds carry manual soft hyphens. */
+      /** Headline: the firm's practice. German compounds carry manual soft hyphens. */
       h1: string;
       lead: string;
       /** Name and one-line career note beside / on the portrait. */
@@ -128,14 +127,12 @@ export interface Dict {
       callLabel: string;
       portraitAlt: string;
     };
-    aboutCard: {
-      facadeAlt: string;
-      cornerAlt: string;
-    };
-    /** Four checkable facts in a band under the hero (no invented figures). */
-    facts: {
-      label: string;
-      items: Array<{ value: string; label: string }>;
+    /** The firm and the person who leads it, with four checkable facts (no invented figures). */
+    intro: {
+      eyebrow: string;
+      text: string;
+      facts: Array<{ value: string; label: string }>;
+      link: string;
     };
     /** Areas of practice on the homepage. Without `practice` the column links to the About page. */
     clients: {
@@ -145,7 +142,6 @@ export interface Dict {
       groups: Array<{
         title: string;
         text: string;
-        items: string[];
         practice?: PracticeKey;
         anchor?: string;
         linkLabel: string;
@@ -156,47 +152,13 @@ export interface Dict {
       eyebrow: string;
       title: string;
       text: string;
-      courts: Array<{ name: string; text: string }>;
+      courts: Array<{ name: string }>;
       link: string;
     };
-    credentials: {
-      title: string;
-      /** HTML in `text`; `year` is the key date shown beside the label */
-      items: Array<{ year: string; label: string; text: string }>;
-      sourceNote: string;
-    };
-    process: {
-      eyebrow: string;
-      title: string;
-      intro: string;
-      steps: Array<{ title: string; text: string }>;
-      discretionTitle: string;
-      discretion: string[];
-      discretionNote: string;
-    };
-    costs: {
-      eyebrow: string;
-      title: string;
-      intro: string;
-      models: Array<{ title: string; text: string }>;
-      fees: string;
-      tbcNote: string;
-    };
-    about: {
-      eyebrow: string;
-      /** HTML */
-      paragraphs: string[];
-      link: string;
-      portraitAlt: string;
-    };
-    faq: FaqItem[];
-    /** Side panel next to the homepage FAQ */
-    faqAside: { title: string; text: string };
     location: {
       eyebrow: string;
       title: string;
       intro: string;
-      privacyNote: string;
     };
   };
 
@@ -223,6 +185,25 @@ export interface Dict {
     membershipTitle: string;
     membershipText: string;
     cta: { title: string; text: string };
+    /** How a mandate runs, with the discretion panel */
+    process: {
+      eyebrow: string;
+      title: string;
+      intro: string;
+      steps: Array<{ title: string; text: string }>;
+      discretionTitle: string;
+      discretion: string[];
+      discretionNote: string;
+    };
+    /** Fees and terms of engagement */
+    costs: {
+      eyebrow: string;
+      title: string;
+      intro: string;
+      models: Array<{ title: string; text: string }>;
+      fees: string;
+      tbcNote: string;
+    };
   };
 
   contact: {
@@ -235,6 +216,7 @@ export interface Dict {
     meeting: string;
     preview: string;
     mapTitle: string;
+    faq: FaqItem[];
   };
 
   form: {
