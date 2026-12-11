@@ -60,7 +60,7 @@ export const en: Dict = {
     home: {
       title: 'Immigration & Citizenship Lawyer Vienna | Akyürek GmbH',
       description:
-        'Lawyer in 1060 Vienna for residence permits, Red-White-Red Card, family reunification and Austrian citizenship. Representation before MA\u00a035 and courts.',
+        'Lawyer in 1060 Vienna for residence permits, Red-White-Red\u00a0Card, family reunification and Austrian citizenship. Representation before MA\u00a035 and courts.',
     },
     about: {
       title: 'Dr. Metin Akyürek | Public & Immigration Lawyer in Vienna',
@@ -163,7 +163,7 @@ export const en: Dict = {
           icon: 'family',
         },
         {
-          title: 'Red-White-Red Card and employers',
+          title: 'Red-White-Red\u00a0Card and employers',
           text: 'Work and residence permits for skilled professionals, employer changes, company setup in Austria and staff postings.',
           practice: 'fremdenrecht',
           anchor: 'rot-weiss-rot-karte',
@@ -304,7 +304,7 @@ export const en: Dict = {
       },
       {
         q: 'How can an Austrian employer hire a skilled professional from outside the EU?',
-        a: 'In most cases through the Red-White-Red Card. Eligibility is assessed by the Public Employment Service (AMS) using qualification, experience, language and salary criteria across categories such as shortage occupations, key workers and Austrian university graduates. I assist both employers and applicants throughout the admission process.',
+        a: 'In most cases through the Red-White-Red\u00a0Card. Eligibility is assessed by the Public Employment Service (AMS) using qualification, experience, language and salary criteria across categories such as shortage occupations, key workers and Austrian university graduates. I assist both employers and applicants throughout the admission process.',
       },
       {
         q: 'How will I know what legal representation costs?',
@@ -327,7 +327,7 @@ export const en: Dict = {
       meta: {
         title: 'Immigration & Residence Lawyer Vienna | Dr. Metin Akyürek',
         description:
-          'Residence permits, Red-White-Red Card, family reunification and EU long-term residence: advice and representation before MA\u00a035, BFA and Austrian courts.',
+          'Residence permits, Red-White-Red\u00a0Card, family reunification and EU long-term residence: advice and representation before MA\u00a035, BFA and Austrian courts.',
       },
       eyebrow: 'Area of practice',
       h1: 'Immigration and residence law',
@@ -353,7 +353,7 @@ export const en: Dict = {
             items: [
               'identifying the permit category best suited to your personal or professional plans',
               'preparing complete first-time and renewal submissions',
-              'changing your residence purpose, such as transitioning from a student permit to a Red-White-Red Card',
+              'changing your residence purpose, such as transitioning from a student permit to a Red-White-Red\u00a0Card',
               'moving to permanent EU long-term residence (Daueraufenthalt EU) after five years of uninterrupted settlement',
             ],
           },
@@ -373,20 +373,20 @@ export const en: Dict = {
         },
         {
           id: 'rot-weiss-rot-karte',
-          title: 'Red-White-Red Card and skilled professionals',
+          title: 'Red-White-Red\u00a0Card and skilled professionals',
           paragraphs: [
-            'The Red-White-Red Card grants qualified professionals from non-EU countries combined residence and work authorisation. Categories cover very highly qualified individuals, skilled workers in shortage occupations, other key workers, graduates of Austrian universities and regular workers (Stammmitarbeiter). Points and statutory salary thresholds are reviewed by the Public Employment Service (AMS).',
+            'The Red-White-Red\u00a0Card grants qualified professionals from non-EU countries combined residence and work authorisation. Categories cover very highly qualified individuals, skilled workers in shortage occupations, other key workers, graduates of Austrian universities and regular workers (Stammmitarbeiter). Points and statutory salary thresholds are reviewed by the Public Employment Service (AMS).',
           ],
           list: {
             intro: 'Support for professionals and sponsoring employers:',
             items: [
               'assessing eligibility categories, points criteria and salary requirements before filing',
               'preparing and filing the application either via the employee or directly through the Austrian employer',
-              'managing employer changes, permit renewals and the upgrade to the unrestricted Red-White-Red Card plus',
+              'managing employer changes, permit renewals and the upgrade to the unrestricted Red-White-Red\u00a0Card plus',
             ],
           },
           topicKey: 'rwr',
-          enquireLabel: 'Request a Red-White-Red Card consultation',
+          enquireLabel: 'Request a Red-White-Red\u00a0Card consultation',
         },
         {
           id: 'unternehmen',
@@ -429,8 +429,8 @@ export const en: Dict = {
       ],
       faq: [
         {
-          q: 'Can I switch employers while holding a Red-White-Red Card?',
-          a: 'A standard Red-White-Red Card ties you to a specific employer for the first two years. Moving to a new company generally requires a fresh admission approval before you begin working in the new role, so have the transition reviewed before resigning.',
+          q: 'Can I switch employers while holding a Red-White-Red\u00a0Card?',
+          a: 'A standard Red-White-Red\u00a0Card ties you to a specific employer for the first two years. Moving to a new company generally requires a fresh admission approval before you begin working in the new role, so have the transition reviewed before resigning.',
         },
         {
           q: 'How much income is required for family reunification?',
@@ -663,7 +663,7 @@ export const en: Dict = {
     topics: [
       { key: 'permit', label: 'Residence permit (first application or renewal)' },
       { key: 'family', label: 'Family reunification' },
-      { key: 'rwr', label: 'Red-White-Red Card and skilled workers' },
+      { key: 'rwr', label: 'Red-White-Red\u00a0Card and skilled workers' },
       { key: 'business', label: 'Businesses, setting up in Austria and posting staff' },
       { key: 'citizenship', label: 'Austrian citizenship and naturalisation' },
       { key: 'delay', label: 'Long wait / delay complaint (MA\u00a035)' },
