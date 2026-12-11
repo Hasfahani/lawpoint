@@ -14,14 +14,14 @@ export const HERO_SIZES = '(min-width: 90rem) 60rem, 56rem';
 /** Media query for the phone/tablet hero (square portrait above the heading). Keep in sync with Hero.astro. */
 export const HERO_MOBILE_MEDIA = '(max-width: 55.999rem)';
 
-/** Phones and tablets: the square original, shown large above the heading. */
+/** Phones and tablets: the square original, edge to edge below the heading (cropped wider on tablets). */
 export function heroPortraitMobile() {
   return getImage({
     src: portraitOriginal,
     width: 960,
     height: 960,
     widths: [360, 540, 720, 960, 1200],
-    sizes: '(min-width: 40rem) 26rem, 100vw',
+    sizes: '100vw',
     fit: 'cover',
     position: 'center',
     format: 'webp',

@@ -90,9 +90,11 @@ const h = d.home.hero;
 </section>
 
 <style>
+  /* The whole hero takes the grey of the portrait's studio backdrop (the average at the photo's edges;
+     its lighter centre is the photo's own), so the photo never shows as a box on any screen */
   .hero {
-    border-block-end: 1px solid var(--c-line);
-    background: var(--c-paper);
+    border-block-end: 1px solid #d9d8d3;
+    background: #e9e9e8;
   }
 
   /* Phones and tablets: heading, large photo, then text and buttons */
@@ -169,7 +171,6 @@ const h = d.home.hero;
   /* Phones and tablets: square portrait, name set on the photo */
   @media (max-width: 55.999rem) {
     .hero__media {
-      max-width: 26rem;
       margin-block-end: 0.4rem;
     }
 
@@ -177,6 +178,10 @@ const h = d.home.hero;
       aspect-ratio: 1;
       object-fit: cover;
       object-position: 50% 30%;
+      background: none;
+      /* the top edge of the photo fades into the hero grey */
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 4%);
+      mask-image: linear-gradient(to bottom, transparent, #000 4%);
     }
 
     .hero__caption {
@@ -207,13 +212,16 @@ const h = d.home.hero;
     }
   }
 
-  /* Phones: the photo runs edge to edge */
-  @media (max-width: 39.999rem) {
+  /* Phones and tablets: the photo runs edge to edge, so it has no sides to show as a box */
+  @media (max-width: 55.999rem) {
     .hero__media {
       max-width: none;
       margin-inline: calc(-1 * var(--gutter));
     }
+  }
 
+  /* Phones: full-width buttons */
+  @media (max-width: 39.999rem) {
     .hero__actions {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -225,15 +233,15 @@ const h = d.home.hero;
     }
   }
 
-  /* Tablets: contained photo with rounded corners */
+  /* Tablets: still edge to edge, in a wider crop so the photo does not fill the screen */
   @media (min-width: 40rem) and (max-width: 55.999rem) {
-    .hero__media img,
-    .hero__caption {
-      border-radius: var(--radius);
+    .hero__media img {
+      aspect-ratio: 4 / 3;
+      object-position: 50% 0;
     }
 
     .hero__caption {
-      padding-inline: 1.25rem;
+      padding-inline: var(--gutter);
     }
   }
 
@@ -289,9 +297,6 @@ const h = d.home.hero;
   @media (min-width: 56rem) {
     .hero {
       overflow: clip;
-      /* average of the backdrop at the photo's edges; its lighter centre is the photo's own */
-      background: #e9e9e8;
-      border-block-end-color: #d9d8d3;
     }
 
     .hero__grid {
