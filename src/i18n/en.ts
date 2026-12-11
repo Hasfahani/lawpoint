@@ -52,20 +52,20 @@ export const en: Dict = {
   },
 
   nav: {
-    about: 'About',
+    about: 'The firm',
     contact: 'Contact',
   },
 
   pages: {
     home: {
-      title: 'Public Law & Immigration Lawyer Vienna | Akyürek GmbH',
+      title: 'Public Law Firm in Vienna | Akyürek Rechtsanwalts GmbH',
       description:
-        'Lawyer in Vienna for administrative law, residence, Austrian citizenship and establishing businesses. Representation up to the highest courts.',
+        'Law firm in Vienna for administrative law, residence, Austrian citizenship and establishing businesses. Representation up to the highest courts.',
     },
     about: {
-      title: 'Dr. Metin Akyürek | Public & Immigration Lawyer in Vienna',
+      title: 'The firm | Akyürek Rechtsanwalts GmbH, Vienna',
       description:
-        'Austrian lawyer since 2013, former clerk at the Constitutional Court and university assistant in Salzburg. Residence and citizenship in Vienna.',
+        'Akyürek Rechtsanwalts GmbH in Vienna, led by Dr. Metin Akyürek: Austrian lawyer since 2013, former clerk at the Constitutional Court and university assistant in Salzburg.',
     },
     contact: {
       title: 'Consultation in Vienna | Akyürek Rechtsanwalts GmbH',
@@ -100,10 +100,10 @@ export const en: Dict = {
     hero: {
       eyebrow: 'Law firm in Vienna · Otto Wagner building',
       h1: 'Public law, residence and citizenship in Austria',
-      lead: 'I advise and represent clients in administrative law, residence and citizenship matters and on establishing businesses in Austria, before the authorities and up to the highest courts.',
+      lead: 'Akyürek Rechtsanwalts GmbH advises and represents clients in administrative law, residence and citizenship matters and on establishing businesses in Austria, before the authorities and up to the highest courts.',
       caption: {
         name: 'Dr. Metin Akyürek',
-        line: 'Austrian lawyer since 2013 · former clerk at the Constitutional Court',
+        line: 'Managing director · lawyer since 2013 · former clerk at the Constitutional Court',
       },
       callLabel: 'or call the office',
       portraitAlt: 'Dr. Metin Akyürek, Austrian lawyer in Vienna, wearing a navy jacket against a light background',
@@ -122,7 +122,7 @@ export const en: Dict = {
     clients: {
       eyebrow: 'Practice',
       title: 'Areas of practice',
-      intro: 'My focus is public law: wherever authorities decide on residence, citizenship or business activity.',
+      intro: 'Our focus is public law: wherever authorities decide on residence, citizenship or business activity.',
       groups: [
         {
           title: 'Residence and settlement',
@@ -171,7 +171,7 @@ export const en: Dict = {
             'EU law and fundamental freedoms',
             'Supreme Administrative and Constitutional Court',
           ],
-          linkLabel: 'Background and areas of focus',
+          linkLabel: 'The firm and its focus',
         },
       ],
     },
@@ -179,7 +179,7 @@ export const en: Dict = {
     courts: {
       eyebrow: 'Proceedings',
       title: 'Representation up to Austria’s highest courts',
-      text: 'If an authority delays a case or refuses an application, I represent you before the administrative court and, where needed, before the Supreme Administrative Court and the Constitutional Court. I know the standards a supreme court applies from my years as a clerk at the Constitutional Court.',
+      text: 'If an authority delays a case or refuses an application, we represent you before the administrative court and, where needed, before the Supreme Administrative Court and the Constitutional Court. Dr. Akyürek knows the standards a supreme court applies from his years as a clerk at the Constitutional Court.',
       courts: [
         { name: 'Vienna Administrative Court', text: 'appeals against MA\u00a035 decisions and delay complaints' },
         { name: 'Federal Administrative Court', text: 'appeals against decisions of the BFA' },
@@ -190,7 +190,7 @@ export const en: Dict = {
     },
 
     credentials: {
-      title: 'Background',
+      title: 'Led by Dr. Metin Akyürek',
       items: [
         {
           year: '2003',
@@ -212,6 +212,11 @@ export const en: Dict = {
           label: 'Lawyer',
           text: 'Austrian bar examination passed with distinction in 2012, independent practice in Vienna since 2013',
         },
+        {
+          year: '2026',
+          label: 'Akyürek Rechtsanwalts GmbH',
+          text: 'Partner and managing director of the firm in the Otto Wagner building, Vienna',
+        },
       ],
       sourceNote: 'View full CV and publications',
     },
@@ -231,16 +236,16 @@ export const en: Dict = {
         },
         {
           title: 'Preparation and filing',
-          text: 'I assemble the file and coordinate with your employer, tax adviser or relocation provider before the application is filed.',
+          text: 'We assemble the file and coordinate with your employer, tax adviser or relocation provider before the application is filed.',
         },
         {
           title: 'Through to the decision and beyond',
-          text: 'I follow the case with the authority and keep track of renewals, long-term residence and citizenship for you.',
+          text: 'We follow the case with the authority and keep track of renewals, long-term residence and citizenship for you.',
         },
       ],
       discretionTitle: 'Discretion',
       discretion: [
-        'Legal professional secrecy under §\u00a09\u00a0RAO for everything you tell me',
+        'Legal professional secrecy under §\u00a09\u00a0RAO for everything you tell us',
         'Information about your mandate only to people you authorise',
         'Secure document exchange on request',
         'Advice in German, English and Turkish',
@@ -266,7 +271,7 @@ export const en: Dict = {
           text: 'For companies with recurring applications, on terms agreed in advance.',
         },
       ],
-      fees: 'Government fees and charges are billed separately. I tell you what to expect in advance.',
+      fees: 'Government fees and charges are billed separately. We tell you what to expect in advance.',
       tbcNote: 'fee models',
     },
 
@@ -276,11 +281,11 @@ export const en: Dict = {
     },
 
     about: {
-      eyebrow: 'About',
+      eyebrow: 'The firm',
       paragraphs: [
-        'My years at the University of Salzburg and at Austria’s Constitutional Court still shape my work: I approach every question from the statute and the constitution. I have practised as a lawyer in Vienna since 2013, today as Akyürek Rechtsanwalts GmbH in the Otto Wagner building on Linke Wienzeile.',
+        'Akyürek Rechtsanwalts GmbH has its office in the Otto Wagner building on Linke Wienzeile. It is led by Dr. Metin Akyürek, a lawyer in Vienna since 2013. His years at the University of Salzburg and at Austria’s Constitutional Court shape our work: we approach every question from the statute and the constitution.',
       ],
-      link: 'More about my background',
+      link: 'More about the firm',
       portraitAlt: 'Portrait of Dr. Metin Akyürek',
     },
 
@@ -295,11 +300,11 @@ export const en: Dict = {
       },
       {
         q: 'How does a company bring an executive from outside the EU to Austria?',
-        a: 'Depending on the profile, through the Red-White-Red\u00a0Card, the EU Blue Card or, for a transfer within a corporate group, the ICT permit. The labour-market conditions are usually assessed by the Public Employment Service (AMS). I agree the category, salary and documents with the company in advance so that the application is complete when it is filed.',
+        a: 'Depending on the profile, through the Red-White-Red\u00a0Card, the EU Blue Card or, for a transfer within a corporate group, the ICT permit. The labour-market conditions are usually assessed by the Public Employment Service (AMS). We agree the category, salary and documents with the company in advance so that the application is complete when it is filed.',
       },
       {
         q: 'Can my family come with me?',
-        a: 'In many cases, yes. The requirements depend on the permit of the main applicant. Family members of a Red-White-Red\u00a0Card holder, for example, receive the Red-White-Red\u00a0Card plus. I plan your family’s applications together with your own.',
+        a: 'In many cases, yes. The requirements depend on the permit of the main applicant. Family members of a Red-White-Red\u00a0Card holder, for example, receive the Red-White-Red\u00a0Card plus. We plan your family’s applications together with your own.',
       },
       {
         q: 'Can I keep Austrian citizenship if I acquire another?',
@@ -311,13 +316,13 @@ export const en: Dict = {
       },
       {
         q: 'How are fees agreed?',
-        a: 'In writing and before I start work: as a fixed fee for clearly defined mandates, by time spent or, for companies, as ongoing support. Government fees are charged separately.',
+        a: 'In writing and before we start work: as a fixed fee for clearly defined mandates, by time spent or, for companies, as ongoing support. Government fees are charged separately.',
       },
     ],
 
     faqAside: {
       title: 'Prefer to discuss it directly?',
-      text: 'Send me a short note on what it concerns, or call the office. You will receive a personal reply.',
+      text: 'Send us a short note on what it concerns, or call the office. You will receive a personal reply.',
     },
 
     location: {
@@ -339,7 +344,7 @@ export const en: Dict = {
       },
       eyebrow: 'Area of practice',
       h1: 'Residence and relocation to Austria',
-      lead: 'For private individuals moving to Austria, for executives and specialists, and for the companies that employ them: I work out the right permit, prepare the file and represent you if a decision has to be challenged.',
+      lead: 'For individuals and families moving to Austria, for executives and specialists, and for the companies that employ them: we work out the right permit, prepare the file and represent you if a decision has to be challenged.',
       imageAlt: 'Corner tower of the Otto Wagner building at Linke Wienzeile 38 with gilded facade ornament against a blue sky',
       keyFactsTitle: 'Key points at a glance',
       keyFacts: [
@@ -357,7 +362,7 @@ export const en: Dict = {
             'The permit is subject to an annual quota, so only a limited number of places are available each year. The first application is normally filed at the Austrian embassy or consulate before you enter Austria. The permit does not allow employment in Austria.',
           ],
           list: {
-            intro: 'In particular, I take care of:',
+            intro: 'In particular, we take care of:',
             items: [
               'checking whether your income meets the statutory requirement',
               'coordinating with your tax adviser where your residence and income change',
@@ -375,7 +380,7 @@ export const en: Dict = {
             'Which rules apply depends on the sponsor living in Austria: an Austrian citizen, an EU/EEA national who has exercised free-movement rights, or a non-EU national holding an Austrian residence permit. Family members of Red-White-Red\u00a0Card or EU Blue Card holders normally receive the Red-White-Red\u00a0Card plus.',
             'Applicants typically need to show regular, sufficient income, a legal right to customary housing and full health insurance, and in some cases basic German before entry. Certain categories are subject to annual quotas.',
           ],
-          note: 'The constitutional and EU-law status of third-country family members is also a focus of my academic work, including my <a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener" hreflang="de">article in the Zeitschrift für öffentliches Recht (ZÖR)</a>, the Austrian public-law journal (in German).',
+          note: 'The constitutional and EU-law status of third-country family members is also a focus of Dr. Akyürek’s academic work, including his <a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener" hreflang="de">article in the Zeitschrift für öffentliches Recht (ZÖR)</a>, the Austrian public-law journal (in German).',
           topicKey: 'family',
           enquireLabel: 'Request a consultation on family reunification',
         },
@@ -402,8 +407,8 @@ export const en: Dict = {
           id: 'unternehmen',
           title: 'For companies: establishment, postings and ongoing support',
           paragraphs: [
-            'I advise international companies on establishing themselves in Austria: from securing residence for founders and managing directors to setting up a branch or subsidiary and posting staff.',
-            'Companies that regularly bring employees from outside the EU to Austria can also rely on me for ongoing support, with one point of contact for management and HR.',
+            'We advise international companies on establishing themselves in Austria: from securing residence for founders and managing directors to setting up a branch or subsidiary and posting staff.',
+            'Companies that regularly bring employees from outside the EU to Austria can also rely on us for ongoing support, with one point of contact for management and HR.',
           ],
           list: {
             items: [
@@ -424,7 +429,7 @@ export const en: Dict = {
             'First-time applicants generally have to file abroad at the competent Austrian embassy or consulate before entering Austria; filing inside Austria is permitted only in specific statutory cases. Renewal applications must be submitted before your existing permit expires.',
           ],
           list: {
-            intro: 'I assist you with:',
+            intro: 'We assist you with:',
             items: [
               'fully documented renewal applications',
               'changing your residence purpose, such as moving from a student permit to a Red-White-Red\u00a0Card',
@@ -438,7 +443,7 @@ export const en: Dict = {
           id: 'wartezeit',
           title: 'Still waiting for a decision from MA\u00a035?',
           paragraphs: [
-            'When an application remains pending for months, I review the filing date, the MA\u00a035 reference number and the correspondence so far. I check whether any document requests are still open, when the statutory decision period expires and whether a delay complaint (Säumnisbeschwerde) would move the case forward.',
+            'When an application remains pending for months, we review the filing date, the MA\u00a035 reference number and the correspondence so far. We check whether any document requests are still open, when the statutory decision period expires and whether a delay complaint (Säumnisbeschwerde) would move the case forward.',
             'Waiting on a naturalisation file? See <a href="../austrian-citizenship/#saeumnis">delays and delay complaints in citizenship cases</a>.',
           ],
           topicKey: 'delay',
@@ -476,7 +481,7 @@ export const en: Dict = {
       ],
       cta: {
         title: 'Planning a move to Austria, for yourself or your team?',
-        text: 'Send a short outline of your plans. I will reply personally with a first assessment.',
+        text: 'Send a short outline of your plans. We will reply personally with a first assessment.',
       },
     },
 
@@ -490,7 +495,7 @@ export const en: Dict = {
       },
       eyebrow: 'Area of practice',
       h1: 'Austrian citizenship and naturalisation',
-      lead: 'I check in advance whether, and by which route, Austrian citizenship is open to you, guide you through the MA\u00a035 procedure, and advise Austrians who want to acquire a second nationality.',
+      lead: 'We check in advance whether, and by which route, Austrian citizenship is open to you, guide you through the MA\u00a035 procedure, and advise Austrians who want to acquire a second nationality.',
       imageAlt: 'Vienna City Hall with its central tower against a blue sky',
       keyFactsTitle: 'Key rules in Austrian citizenship law',
       keyFacts: [
@@ -524,7 +529,7 @@ export const en: Dict = {
           title: 'Citizenship in the special interest of the Republic',
           paragraphs: [
             'Besides naturalisation based on residence, the law provides a separate route: citizenship can be granted where the Federal Government confirms that it is in the special interest of the Republic because of extraordinary achievements already made and still expected (§\u00a010\u00a0Abs\u00a06\u00a0StbG). The achievements must be well above the average in their field.',
-            'Austria does not grant citizenship in return for a set investment, and there is no legal right to the confirmation. I assess openly with you whether an application has a realistic prospect, and prepare it for the competent provincial government.',
+            'Austria does not grant citizenship in return for a set investment, and there is no legal right to the confirmation. We assess openly with you whether an application has a realistic prospect, and prepare it for the competent provincial government.',
           ],
           topicKey: 'citizenship',
           enquireLabel: 'Request a confidential assessment',
@@ -534,7 +539,7 @@ export const en: Dict = {
           title: 'Retaining and confirming Austrian citizenship',
           paragraphs: [
             'Voluntarily acquiring a foreign nationality normally means automatic loss of Austrian citizenship unless permission to retain it (Beibehaltung) was granted in writing beforehand (§§\u00a027 and 28\u00a0StbG). This often concerns Austrians who live, work or run a business abroad.',
-            'Where it is unclear whether a person holds Austrian citizenship, the authority decides in formal declaratory proceedings. I represent clients in retention applications and in declaratory proceedings.',
+            'Where it is unclear whether a person holds Austrian citizenship, the authority decides in formal declaratory proceedings. We represent clients in retention applications and in declaratory proceedings.',
           ],
           topicKey: 'retention',
           enquireLabel: 'Enquire about retention or confirmation',
@@ -546,7 +551,7 @@ export const en: Dict = {
             'In Vienna, MA\u00a035 handles citizenship applications. Once an application has been lodged, the authority checks every period of residence, the income calculation and criminal-record information from several agencies. Incomplete paperwork or miscalculated income averages frequently add many months to processing.',
           ],
           list: {
-            intro: 'How I support your application:',
+            intro: 'How we support your application:',
             items: [
               'auditing your residence history, income window and administrative record before filing',
               'structuring documents and clarifying apostille, legalisation and certified-translation requirements',
@@ -562,7 +567,7 @@ export const en: Dict = {
           title: 'When naturalisation stalls: delay complaints (Säumnisbeschwerde)',
           paragraphs: [
             'Under §\u00a073\u00a0AVG, the authority must decide on a citizenship application within six months. Where no decision is issued, a delay complaint (Säumnisbeschwerde) may be lodged with the Vienna Administrative Court (§\u00a08\u00a0VwGVG). It is filed at MA\u00a035, which then has a final three months to decide before the case passes to the court.',
-            'A delay complaint succeeds only where the delay is predominantly the authority’s responsibility, not the result of missing documents. Where possible, I inspect the case file beforehand to confirm that your application is ready for decision.',
+            'A delay complaint succeeds only where the delay is predominantly the authority’s responsibility, not the result of missing documents. Where possible, we inspect the case file beforehand to confirm that your application is ready for decision.',
           ],
           topicKey: 'delay',
           enquireLabel: 'Have a delay complaint assessed',
@@ -592,25 +597,25 @@ export const en: Dict = {
         },
         {
           q: 'What official fees apply to naturalisation?',
-          a: 'Both federal fees and Vienna provincial charges apply, depending on the provision under which citizenship is granted. Certificate, apostille and certified translation costs also arise. I give you the current rates at our first meeting.',
+          a: 'Both federal fees and Vienna provincial charges apply, depending on the provision under which citizenship is granted. Certificate, apostille and certified translation costs also arise. We give you the current rates at our first meeting.',
         },
       ],
       cta: {
         title: 'Planning naturalisation, or to keep your Austrian citizenship?',
-        text: 'I review your position in confidence and tell you which route is legally open to you.',
+        text: 'We review your position in confidence and tell you which route is legally open to you.',
       },
     },
   },
 
   about: {
-    eyebrow: 'About',
+    eyebrow: 'The firm',
     h1: 'Dr. Metin Akyürek',
-    lead: 'Austrian lawyer in Vienna focusing on public law, in particular residence, settlement and citizenship.',
+    lead: 'Founder and managing director of Akyürek Rechtsanwalts GmbH, lawyer in Vienna since 2013.',
     portraitAlt: 'Dr. Metin Akyürek, lawyer in Vienna, smiling in a navy jacket',
     intro: [
-      'I have practised as an independent lawyer in Vienna since 2013 and have run my practice as Akyürek Rechtsanwalts GmbH since 2026. My work centres on Austrian public law, in particular residence rights and Austrian citizenship.',
-      'Before my admission to the bar, I served as a university assistant in the Department of Public Law at the University of Salzburg and as a clerk (Schriftführer) at Austria’s Constitutional Court in Vienna. My time at the Constitutional Court showed me first-hand how authorities and the highest courts assess public-law cases. I bring that insight to every case today.',
-      'I also advise companies on establishing themselves in Austria and on residence permits for executives and specialists.',
+      'Akyürek Rechtsanwalts GmbH is a Vienna law firm for Austrian public law, in particular residence, settlement and citizenship. Dr. Metin Akyürek has practised as an independent lawyer in Vienna since 2013 and has run his practice as a GmbH since 2026.',
+      'Before his admission to the bar, he served as a university assistant in the Department of Public Law at the University of Salzburg and as a clerk (Schriftführer) at Austria’s Constitutional Court in Vienna. His time at the Constitutional Court showed him first-hand how authorities and the highest courts assess public-law cases. That insight goes into every mandate today.',
+      'The firm also advises companies on establishing themselves in Austria and on residence permits for executives and specialists.',
     ],
     focusTitle: 'Areas of focus',
     focus: [
@@ -650,7 +655,7 @@ export const en: Dict = {
         linkLabel: 'Open legal opinion (PDF)',
       },
     ],
-    principlesTitle: 'How I work',
+    principlesTitle: 'How we work',
     principles: [
       {
         title: 'An honest assessment',
@@ -658,16 +663,16 @@ export const en: Dict = {
       },
       {
         title: 'Public-law rigour',
-        text: 'I verify service dates, documentary evidence and administrative reasoning closely, because procedural details often decide outcomes.',
+        text: 'We verify service dates, documentary evidence and administrative reasoning closely, because procedural details often decide outcomes.',
       },
       {
         title: 'Discretion',
-        text: 'What you tell me is protected by legal professional secrecy. Information goes only to people you authorise.',
+        text: 'What you tell us is protected by legal professional secrecy. Information goes only to people you authorise.',
       },
     ],
     languagesTitle: 'Languages',
     languagesText:
-      'I advise in German and Turkish at native level and in fluent professional English.',
+      'Dr. Akyürek advises in German and Turkish at native level and in fluent professional English.',
     languagesTbc: 'consultation languages',
     membershipTitle: 'Bar admission and regulation',
     membershipText:
@@ -684,7 +689,7 @@ export const en: Dict = {
     preview: 'Preview mode: you can test validation on this form. No enquiry is transmitted to the firm.',
     eyebrow: 'Contact',
     h1: 'Arrange a consultation',
-    lead: 'In our first meeting we clarify your goal, the legal routes to Austria and the timeline. Everything you tell me is covered by legal professional secrecy.',
+    lead: 'In our first meeting we clarify your goal, the legal routes to Austria and the timeline. Everything you tell us is covered by legal professional secrecy.',
     deadlineHint: 'Has a decision been served on you with a deadline running? Then please call the office directly:',
     detailsTitle: 'Office details',
     formTitle: 'Send an enquiry',

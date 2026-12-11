@@ -52,20 +52,20 @@ export const de: Dict = {
   },
 
   nav: {
-    about: 'Über mich',
+    about: 'Kanzlei',
     contact: 'Kontakt',
   },
 
   pages: {
     home: {
-      title: 'Rechtsanwalt für öffentliches Recht Wien | Dr. Metin Akyürek',
+      title: 'Kanzlei für öffentliches Recht in Wien | Akyürek Rechtsanwalts GmbH',
       description:
-        'Rechtsanwalt in Wien für Verwaltungsrecht, Aufenthalt und Niederlassung, Staatsbürgerschaft und Unternehmensansiedelung. Vertretung bis zu den Höchstgerichten.',
+        'Rechtsanwaltskanzlei in Wien für Verwaltungsrecht, Aufenthalt und Niederlassung, Staatsbürgerschaft und Unternehmensansiedelung. Vertretung bis zu den Höchstgerichten.',
     },
     about: {
-      title: 'Dr. Metin Akyürek | Rechtsanwalt in 1060 Wien',
+      title: 'Kanzlei | Akyürek Rechtsanwalts GmbH, 1060 Wien',
       description:
-        'Rechtsanwalt seit 2013, zuvor Schriftführer am Verfassungsgerichtshof und Universitätsassistent in Salzburg. Aufenthalt und Staatsbürgerschaft.',
+        'Die Akyürek Rechtsanwalts GmbH in Wien, geführt von Dr. Metin Akyürek: Rechtsanwalt seit 2013, zuvor Schriftführer am Verfassungsgerichtshof und Universitätsassistent in Salzburg.',
     },
     contact: {
       title: 'Beratungstermin in Wien | Akyürek Rechtsanwalts GmbH',
@@ -100,10 +100,10 @@ export const de: Dict = {
     hero: {
       eyebrow: 'Rechtsanwaltskanzlei in Wien · Otto-Wagner-Haus',
       h1: 'Öffentliches Recht, Aufenthalt und Staats\u00adbürger\u00adschaft',
-      lead: 'Ich berate und vertrete Sie im Verwaltungsrecht, im Aufenthalts- und Staatsbürgerschaftsrecht und bei der Ansiedelung von Unternehmen in Österreich, vor Behörden ebenso wie vor den Höchstgerichten.',
+      lead: 'Die Akyürek Rechtsanwalts GmbH berät und vertritt Sie im Verwaltungsrecht, im Aufenthalts- und Staatsbürgerschaftsrecht und bei der Ansiedelung von Unternehmen in Österreich, vor Behörden ebenso wie vor den Höchstgerichten.',
       caption: {
         name: 'Dr. Metin Akyürek',
-        line: 'Rechtsanwalt seit 2013 · zuvor Schriftführer am Verfassungsgerichtshof',
+        line: 'Geschäftsführer · Rechtsanwalt seit 2013 · zuvor Schriftführer am Verfassungsgerichtshof',
       },
       callLabel: 'oder direkt anrufen',
       portraitAlt: 'Dr. Metin Akyürek, Rechtsanwalt in Wien, im dunkelblauen Sakko vor hellem Hintergrund',
@@ -122,7 +122,7 @@ export const de: Dict = {
     clients: {
       eyebrow: 'Tätigkeit',
       title: 'Tätigkeitsschwerpunkte',
-      intro: 'Mein Schwerpunkt ist das öffentliche Recht: überall dort, wo Behörden über Aufenthalt, Staatsbürgerschaft oder unternehmerische Tätigkeit entscheiden.',
+      intro: 'Unser Schwerpunkt ist das öffentliche Recht: überall dort, wo Behörden über Aufenthalt, Staatsbürgerschaft oder unternehmerische Tätigkeit entscheiden.',
       groups: [
         {
           title: 'Aufenthalt und Niederlassung',
@@ -171,7 +171,7 @@ export const de: Dict = {
             'Europarecht und Grundfreiheiten',
             'Revision und Verfassungsgerichtshofbeschwerde',
           ],
-          linkLabel: 'Werdegang und Schwerpunkte',
+          linkLabel: 'Kanzlei und Schwerpunkte',
         },
       ],
     },
@@ -179,7 +179,7 @@ export const de: Dict = {
     courts: {
       eyebrow: 'Verfahren',
       title: 'Vertretung bis zu den Höchstgerichten',
-      text: 'Verzögert eine Behörde das Verfahren oder lehnt sie einen Antrag ab, vertrete ich Sie vor dem Verwaltungsgericht und, wo nötig, vor dem Verwaltungsgerichtshof und dem Verfassungsgerichtshof. Nach welchen Maßstäben ein Höchstgericht prüft, kenne ich aus meinen Jahren als Schriftführer am Verfassungsgerichtshof.',
+      text: 'Verzögert eine Behörde das Verfahren oder lehnt sie einen Antrag ab, vertreten wir Sie vor dem Verwaltungsgericht und, wo nötig, vor dem Verwaltungsgerichtshof und dem Verfassungsgerichtshof. Nach welchen Maßstäben ein Höchstgericht prüft, kennt Dr. Akyürek aus seinen Jahren als Schriftführer am Verfassungsgerichtshof.',
       courts: [
         { name: 'Verwaltungsgericht Wien', text: 'Beschwerden gegen Bescheide der MA\u00a035 und Säumnisbeschwerden' },
         { name: 'Bundesverwaltungsgericht', text: 'Beschwerden gegen Bescheide des BFA' },
@@ -190,7 +190,7 @@ export const de: Dict = {
     },
 
     credentials: {
-      title: 'Werdegang',
+      title: 'Geführt von Dr. Metin Akyürek',
       items: [
         {
           year: '2003',
@@ -212,6 +212,11 @@ export const de: Dict = {
           label: 'Rechtsanwalt',
           text: 'Rechtsanwaltsprüfung mit Auszeichnung 2012, selbständiger Rechtsanwalt seit 2013',
         },
+        {
+          year: '2026',
+          label: 'Akyürek Rechtsanwalts GmbH',
+          text: 'Gesellschafter und Geschäftsführer der Kanzlei im Otto-Wagner-Haus, Wien',
+        },
       ],
       sourceNote: 'Werdegang und Publikationen im Detail',
     },
@@ -231,16 +236,16 @@ export const de: Dict = {
         },
         {
           title: 'Vorbereitung und Antrag',
-          text: 'Ich stelle die Unterlagen zusammen und stimme mich mit Arbeitgeber, Steuerberatung oder Relocation-Dienstleister ab, bevor der Antrag eingebracht wird.',
+          text: 'Wir stellen die Unterlagen zusammen und stimmen uns mit Arbeitgeber, Steuerberatung oder Relocation-Dienstleister ab, bevor der Antrag eingebracht wird.',
         },
         {
           title: 'Bis zur Entscheidung und darüber hinaus',
-          text: 'Ich verfolge das Verfahren bei der Behörde und behalte Verlängerungen, Daueraufenthalt und Staatsbürgerschaft für Sie im Blick.',
+          text: 'Wir verfolgen das Verfahren bei der Behörde und behalten Verlängerungen, Daueraufenthalt und Staatsbürgerschaft für Sie im Blick.',
         },
       ],
       discretionTitle: 'Diskretion',
       discretion: [
-        'Anwaltliche Verschwiegenheit nach §\u00a09\u00a0RAO für alles, was Sie mir anvertrauen',
+        'Anwaltliche Verschwiegenheit nach §\u00a09\u00a0RAO für alles, was Sie uns anvertrauen',
         'Auskünfte über Ihr Mandat nur an Personen, die Sie dazu ermächtigen',
         'Sichere Übermittlung von Dokumenten auf Wunsch',
         'Beratung auf Deutsch, Englisch und Türkisch',
@@ -251,7 +256,7 @@ export const de: Dict = {
     costs: {
       eyebrow: 'Honorar',
       title: 'Honorar und Mandatsbedingungen',
-      intro: 'Das Honorar wird schriftlich vereinbart, bevor ich für Sie tätig werde.',
+      intro: 'Das Honorar wird schriftlich vereinbart, bevor wir für Sie tätig werden.',
       models: [
         {
           title: 'Pauschalhonorar',
@@ -266,7 +271,7 @@ export const de: Dict = {
           text: 'Für Unternehmen mit wiederkehrenden Verfahren, zu vorab vereinbarten Konditionen.',
         },
       ],
-      fees: 'Behördliche Gebühren und Abgaben werden gesondert verrechnet. Ich nenne sie Ihnen vorab.',
+      fees: 'Behördliche Gebühren und Abgaben werden gesondert verrechnet. Wir nennen sie Ihnen vorab.',
       tbcNote: 'Honorarmodelle',
     },
 
@@ -276,11 +281,11 @@ export const de: Dict = {
     },
 
     about: {
-      eyebrow: 'Über mich',
+      eyebrow: 'Kanzlei',
       paragraphs: [
-        'Meine Jahre an der Universität Salzburg und am Verfassungsgerichtshof prägen meine Arbeit bis heute: Ich prüfe jede Frage vom Gesetz und von der Verfassung her. Seit 2013 bin ich Rechtsanwalt in Wien, heute mit der Akyürek Rechtsanwalts GmbH im Otto-Wagner-Haus an der Linken Wienzeile.',
+        'Die Akyürek Rechtsanwalts GmbH hat ihren Sitz im Otto-Wagner-Haus an der Linken Wienzeile. Geführt wird sie von Dr. Metin Akyürek, Rechtsanwalt in Wien seit 2013. Seine Jahre an der Universität Salzburg und am Verfassungsgerichtshof prägen unsere Arbeit: Wir prüfen jede Frage vom Gesetz und von der Verfassung her.',
       ],
-      link: 'Mehr über meinen Werdegang',
+      link: 'Mehr über die Kanzlei',
       portraitAlt: 'Porträt von Dr. Metin Akyürek',
     },
 
@@ -295,11 +300,11 @@ export const de: Dict = {
       },
       {
         q: 'Wie holt ein Unternehmen eine Führungskraft aus einem Drittstaat nach Österreich?',
-        a: 'Je nach Profil über die Rot-Weiß-Rot-Karte, die Blaue Karte EU oder, bei einer Versetzung innerhalb eines Konzerns, über die Aufenthaltsbewilligung ICT. Die arbeitsmarktrechtlichen Voraussetzungen prüft in der Regel das Arbeitsmarktservice (AMS). Ich stimme Kategorie, Gehalt und Unterlagen vorab mit dem Unternehmen ab, damit der Antrag vollständig eingebracht wird.',
+        a: 'Je nach Profil über die Rot-Weiß-Rot-Karte, die Blaue Karte EU oder, bei einer Versetzung innerhalb eines Konzerns, über die Aufenthaltsbewilligung ICT. Die arbeitsmarktrechtlichen Voraussetzungen prüft in der Regel das Arbeitsmarktservice (AMS). Wir stimmen Kategorie, Gehalt und Unterlagen vorab mit dem Unternehmen ab, damit der Antrag vollständig eingebracht wird.',
       },
       {
         q: 'Kann meine Familie gleich mitkommen?',
-        a: 'In vielen Fällen ja. Welche Voraussetzungen gelten, hängt vom Aufenthaltstitel des Hauptantragstellers ab. Familienangehörige von Inhabern einer Rot-Weiß-Rot-Karte erhalten etwa die Rot-Weiß-Rot-Karte plus. Ich plane die Anträge Ihrer Familie gemeinsam mit Ihrem eigenen.',
+        a: 'In vielen Fällen ja. Welche Voraussetzungen gelten, hängt vom Aufenthaltstitel des Hauptantragstellers ab. Familienangehörige von Inhabern einer Rot-Weiß-Rot-Karte erhalten etwa die Rot-Weiß-Rot-Karte plus. Wir planen die Anträge Ihrer Familie gemeinsam mit Ihrem eigenen.',
       },
       {
         q: 'Kann ich die österreichische Staatsbürgerschaft behalten, wenn ich eine weitere annehme?',
@@ -311,13 +316,13 @@ export const de: Dict = {
       },
       {
         q: 'Wie wird das Honorar vereinbart?',
-        a: 'Schriftlich und bevor ich tätig werde: als Pauschale für klar umrissene Mandate, nach Zeitaufwand oder, für Unternehmen, als laufende Betreuung. Behördliche Gebühren kommen gesondert hinzu.',
+        a: 'Schriftlich und bevor wir tätig werden: als Pauschale für klar umrissene Mandate, nach Zeitaufwand oder, für Unternehmen, als laufende Betreuung. Behördliche Gebühren kommen gesondert hinzu.',
       },
     ],
 
     faqAside: {
       title: 'Lieber direkt besprechen?',
-      text: 'Schreiben Sie mir kurz, worum es geht, oder rufen Sie in der Kanzlei an. Sie erhalten eine persönliche Rückmeldung.',
+      text: 'Schreiben Sie uns kurz, worum es geht, oder rufen Sie in der Kanzlei an. Sie erhalten eine persönliche Rückmeldung.',
     },
 
     location: {
@@ -339,7 +344,7 @@ export const de: Dict = {
       },
       eyebrow: 'Tätigkeitsschwerpunkt',
       h1: 'Aufenthalt und Niederlassung in Österreich',
-      lead: 'Für Privatpersonen, die nach Österreich ziehen, für Führungskräfte und Spezialisten und für die Unternehmen, die sie beschäftigen: Ich kläre den passenden Aufenthaltstitel, bereite die Unterlagen vor und vertrete Sie, falls ein Bescheid angefochten werden muss.',
+      lead: 'Für Einzelpersonen und Familien, die nach Österreich ziehen, für Führungskräfte und Spezialisten und für die Unternehmen, die sie beschäftigen: Wir klären den passenden Aufenthaltstitel, bereiten die Unterlagen vor und vertreten Sie, falls ein Bescheid angefochten werden muss.',
       imageAlt: 'Eckturm des Otto-Wagner-Hauses Linke Wienzeile 38 mit vergoldetem Fassadenschmuck vor blauem Himmel',
       keyFactsTitle: 'Eckpunkte im Überblick',
       keyFacts: [
@@ -357,7 +362,7 @@ export const de: Dict = {
             'Der Titel ist quotenpflichtig: Pro Jahr steht nur eine begrenzte Zahl an Plätzen zur Verfügung. Der Erstantrag wird in der Regel vor der Einreise bei der österreichischen Botschaft oder dem Konsulat gestellt. Eine Erwerbstätigkeit in Österreich ist mit diesem Titel nicht erlaubt.',
           ],
           list: {
-            intro: 'Ich übernehme insbesondere:',
+            intro: 'Wir übernehmen insbesondere:',
             items: [
               'die Prüfung, ob Ihre Einkünfte den gesetzlichen Nachweis tragen',
               'die Abstimmung mit Ihrer Steuerberatung, wenn sich Wohnsitz und Einkünfte ändern',
@@ -375,7 +380,7 @@ export const de: Dict = {
             'Die Voraussetzungen für den Familiennachzug hängen davon ab, wer in Österreich lebt: österreichische Staatsbürger, freizügigkeitsberechtigte EWR- und Unionsbürger oder Drittstaatsangehörige mit eigenem Aufenthaltstitel. Familienangehörige von Inhabern einer Rot-Weiß-Rot-Karte oder Blauen Karte EU erhalten in der Regel die Rot-Weiß-Rot-Karte plus.',
             'Regelmäßig verlangt die Behörde feste und ausreichende Einkünfte, einen Rechtsanspruch auf eine ortsübliche Wohnung und vollen Krankenversicherungsschutz, in manchen Fällen auch einen Deutsch-Nachweis vor dem Zuzug. Für bestimmte Konstellationen gelten jährliche Quotenplätze.',
           ],
-          note: 'Mit der Rechtsstellung drittstaatsangehöriger Familienangehöriger habe ich mich auch wissenschaftlich befasst, unter anderem in einem <a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener">Aufsatz in der Zeitschrift für öffentliches Recht</a>.',
+          note: 'Mit der Rechtsstellung drittstaatsangehöriger Familienangehöriger hat sich Dr. Akyürek auch wissenschaftlich befasst, unter anderem in einem <a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener">Aufsatz in der Zeitschrift für öffentliches Recht</a>.',
           topicKey: 'family',
           enquireLabel: 'Beratungstermin zum Familiennachzug anfragen',
         },
@@ -402,8 +407,8 @@ export const de: Dict = {
           id: 'unternehmen',
           title: 'Für Unternehmen: Ansiedelung, Entsendung und laufende Betreuung',
           paragraphs: [
-            'Internationale Unternehmen berate ich bei der Ansiedelung in Österreich: von der aufenthaltsrechtlichen Absicherung der Gründer und Geschäftsführer über die Gründung einer Zweigniederlassung oder Tochtergesellschaft bis zur Entsendung von Personal.',
-            'Unternehmen, die regelmäßig Beschäftigte aus Drittstaaten nach Österreich holen, betreue ich auch laufend, mit einem festen Ansprechpartner für Geschäftsführung und Personalabteilung.',
+            'Internationale Unternehmen beraten wir bei der Ansiedelung in Österreich: von der aufenthaltsrechtlichen Absicherung der Gründer und Geschäftsführer über die Gründung einer Zweigniederlassung oder Tochtergesellschaft bis zur Entsendung von Personal.',
+            'Unternehmen, die regelmäßig Beschäftigte aus Drittstaaten nach Österreich holen, betreuen wir auch laufend, mit einem festen Ansprechpartner für Geschäftsführung und Personalabteilung.',
           ],
           list: {
             items: [
@@ -424,7 +429,7 @@ export const de: Dict = {
             'Erstanträge sind grundsätzlich vor der Einreise bei der zuständigen österreichischen Botschaft oder dem Konsulat zu stellen; eine Antragstellung im Inland ist nur in gesetzlich geregelten Fällen zulässig. Verlängerungsanträge müssen vor Ablauf des bestehenden Titels eingebracht werden.',
           ],
           list: {
-            intro: 'Ich unterstütze Sie insbesondere bei:',
+            intro: 'Wir unterstützen Sie insbesondere bei:',
             items: [
               'vollständig belegten Verlängerungsanträgen',
               'Zweckänderungen, etwa nach Studienabschluss auf eine Rot-Weiß-Rot-Karte',
@@ -438,7 +443,7 @@ export const de: Dict = {
           id: 'wartezeit',
           title: 'Wenn die MA\u00a035 noch nicht entschieden hat',
           paragraphs: [
-            'Dauert ein Verfahren ungewöhnlich lange, sichte ich Antragsdatum, Geschäftszahl und den bisherigen Schriftverkehr mit der Behörde. Ich kläre, ob noch Verbesserungsaufträge offen sind, wann die gesetzliche Entscheidungsfrist abläuft und ob eine Säumnisbeschwerde das Verfahren voranbringt.',
+            'Dauert ein Verfahren ungewöhnlich lange, sichten wir Antragsdatum, Geschäftszahl und den bisherigen Schriftverkehr mit der Behörde. Wir klären, ob noch Verbesserungsaufträge offen sind, wann die gesetzliche Entscheidungsfrist abläuft und ob eine Säumnisbeschwerde das Verfahren voranbringt.',
             'Betrifft die Verzögerung eine Einbürgerung? Lesen Sie dazu den Abschnitt <a href="../staatsbuergerschaft/#saeumnis">Wartezeit und Säumnisbeschwerde im Staatsbürgerschaftsverfahren</a>.',
           ],
           topicKey: 'delay',
@@ -476,7 +481,7 @@ export const de: Dict = {
       ],
       cta: {
         title: 'Planen Sie den Umzug nach Österreich, für sich oder für Ihr Team?',
-        text: 'Schildern Sie kurz Ihr Vorhaben. Ich melde mich persönlich mit einer ersten Einschätzung.',
+        text: 'Schildern Sie kurz Ihr Vorhaben. Wir melden uns persönlich mit einer ersten Einschätzung.',
       },
     },
 
@@ -490,7 +495,7 @@ export const de: Dict = {
       },
       eyebrow: 'Tätigkeitsschwerpunkt',
       h1: 'Staats\u00adbürger\u00adschaft und Ein\u00adbürgerung',
-      lead: 'Ich prüfe vorab, ob und auf welchem Weg Ihnen die österreichische Staatsbürgerschaft offensteht, begleite das Verfahren vor der MA\u00a035 und berate Österreicherinnen und Österreicher, die eine weitere Staatsangehörigkeit annehmen möchten.',
+      lead: 'Wir prüfen vorab, ob und auf welchem Weg Ihnen die österreichische Staatsbürgerschaft offensteht, begleiten das Verfahren vor der MA\u00a035 und beraten Österreicherinnen und Österreicher, die eine weitere Staatsangehörigkeit annehmen möchten.',
       imageAlt: 'Das Wiener Rathaus mit seinem Mittelturm vor blauem Himmel',
       keyFactsTitle: 'Eckpunkte im Staatsbürgerschaftsrecht',
       keyFacts: [
@@ -524,7 +529,7 @@ export const de: Dict = {
           title: 'Verleihung im besonderen Interesse der Republik',
           paragraphs: [
             'Neben der Einbürgerung nach Aufenthaltsdauer kennt das Gesetz einen Sonderweg: Die Staatsbürgerschaft kann verliehen werden, wenn die Bundesregierung bestätigt, dass dies wegen bereits erbrachter und noch zu erwartender außerordentlicher Leistungen im besonderen Interesse der Republik liegt (§\u00a010\u00a0Abs\u00a06\u00a0StbG). Die Leistungen müssen in ihrem Bereich weit über dem Durchschnitt liegen.',
-            'Eine Staatsbürgerschaft gegen eine festgelegte Investition gibt es in Österreich nicht, und auf die Bestätigung besteht kein Rechtsanspruch. Ich prüfe mit Ihnen offen, ob ein Antrag Aussicht hat, und bereite ihn für die zuständige Landesregierung vor.',
+            'Eine Staatsbürgerschaft gegen eine festgelegte Investition gibt es in Österreich nicht, und auf die Bestätigung besteht kein Rechtsanspruch. Wir prüfen mit Ihnen offen, ob ein Antrag Aussicht hat, und bereiten ihn für die zuständige Landesregierung vor.',
           ],
           topicKey: 'citizenship',
           enquireLabel: 'Vertrauliche Einschätzung anfragen',
@@ -534,7 +539,7 @@ export const de: Dict = {
           title: 'Beibehaltung und Feststellung der Staatsbürgerschaft',
           paragraphs: [
             'Wer freiwillig eine fremde Staatsangehörigkeit annimmt, verliert kraft Gesetzes die österreichische Staatsbürgerschaft, sofern die Beibehaltung nicht schon vor dem Erwerb schriftlich bewilligt wurde (§§\u00a027 und 28\u00a0StbG). Das betrifft häufig Österreicherinnen und Österreicher, die im Ausland leben, arbeiten oder dort ein Unternehmen führen.',
-            'Ist unklar, ob die österreichische Staatsbürgerschaft besteht, klärt dies ein behördliches Feststellungsverfahren. Ich berate und vertrete Sie bei Anträgen auf Beibehaltung sowie in Feststellungsverfahren.',
+            'Ist unklar, ob die österreichische Staatsbürgerschaft besteht, klärt dies ein behördliches Feststellungsverfahren. Wir beraten und vertreten Sie bei Anträgen auf Beibehaltung sowie in Feststellungsverfahren.',
           ],
           topicKey: 'retention',
           enquireLabel: 'Anfrage zu Beibehaltung oder Feststellung senden',
@@ -546,7 +551,7 @@ export const de: Dict = {
             'In Wien führt die MA\u00a035 die Einbürgerungsverfahren. Nach Antragstellung prüft die Behörde lückenlos Aufenthaltszeiten, Einkommensnachweise und Strafregisterauskünfte. Unvollständige Unterlagen oder unklare Einkommensberechnungen verzögern Verfahren oft um viele Monate.',
           ],
           list: {
-            intro: 'Dabei begleite ich Sie Schritt für Schritt:',
+            intro: 'Dabei begleiten wir Sie Schritt für Schritt:',
             items: [
               'Vorabprüfung sämtlicher Aufenthaltszeiten, Einkommensmonate und allfälliger Verwaltungsstrafen vor Antragstellung',
               'Strukturierung der Unterlagen samt Klärung erforderlicher Beglaubigungen und Übersetzungen',
@@ -562,7 +567,7 @@ export const de: Dict = {
           title: 'Lange Verfahrensdauer: Säumnisbeschwerde',
           paragraphs: [
             'Über einen Staatsbürgerschaftsantrag hat die Behörde grundsätzlich binnen sechs Monaten zu entscheiden (§\u00a073\u00a0AVG). Bleibt die Entscheidung aus, kann Säumnisbeschwerde an das Verwaltungsgericht Wien erhoben werden (§\u00a08\u00a0VwGVG). Sie wird bei der MA\u00a035 eingebracht; holt die Behörde den Bescheid nicht innerhalb von drei Monaten nach, geht die Zuständigkeit auf das Gericht über.',
-            'Voraussetzung einer erfolgreichen Säumnisbeschwerde ist, dass die Verzögerung überwiegend im Verantwortungsbereich der Behörde liegt. Ich nehme daher nach Möglichkeit vorab Akteneinsicht und prüfe, ob sämtliche Unterlagen vollständig vorliegen.',
+            'Voraussetzung einer erfolgreichen Säumnisbeschwerde ist, dass die Verzögerung überwiegend im Verantwortungsbereich der Behörde liegt. Wir nehmen daher nach Möglichkeit vorab Akteneinsicht und prüfen, ob sämtliche Unterlagen vollständig vorliegen.',
           ],
           topicKey: 'delay',
           enquireLabel: 'Säumnisbeschwerde prüfen lassen',
@@ -592,25 +597,25 @@ export const de: Dict = {
         },
         {
           q: 'Mit welchen Gebühren ist bei der Einbürgerung zu rechnen?',
-          a: 'Neben Bundesgebühren fallen Wiener Landesverwaltungsabgaben an, deren Höhe vom jeweiligen Verleihungstatbestand abhängt. Hinzu kommen Kosten für Urkunden, Apostillen und beglaubigte Übersetzungen. Ich nenne Ihnen die aktuellen Sätze im Erstgespräch.',
+          a: 'Neben Bundesgebühren fallen Wiener Landesverwaltungsabgaben an, deren Höhe vom jeweiligen Verleihungstatbestand abhängt. Hinzu kommen Kosten für Urkunden, Apostillen und beglaubigte Übersetzungen. Wir nennen Ihnen die aktuellen Sätze im Erstgespräch.',
         },
       ],
       cta: {
         title: 'Planen Sie die Einbürgerung oder die Beibehaltung Ihrer Staatsbürgerschaft?',
-        text: 'Ich prüfe Ihre Ausgangslage vertraulich und nenne Ihnen den Weg, der rechtlich offensteht.',
+        text: 'Wir prüfen Ihre Ausgangslage vertraulich und nennen Ihnen den Weg, der rechtlich offensteht.',
       },
     },
   },
 
   about: {
-    eyebrow: 'Über mich',
+    eyebrow: 'Die Kanzlei',
     h1: 'Dr. Metin Akyürek',
-    lead: 'Rechtsanwalt in Wien für öffentliches Recht, insbesondere Aufenthalt, Niederlassung und Staatsbürgerschaft.',
+    lead: 'Gründer und Geschäftsführer der Akyürek Rechtsanwalts GmbH, Rechtsanwalt in Wien seit 2013.',
     portraitAlt: 'Dr. Metin Akyürek, Rechtsanwalt in Wien, im dunkelblauen Sakko',
     intro: [
-      'Seit 2013 bin ich selbständiger Rechtsanwalt in Wien. Seit 2026 führe ich meine Kanzlei als Akyürek Rechtsanwalts GmbH. Mein Schwerpunkt liegt im österreichischen öffentlichen Recht, insbesondere bei Aufenthaltstiteln und der Staatsbürgerschaft.',
-      'Vor meiner Zulassung als Rechtsanwalt war ich Universitätsassistent am Fachbereich Öffentliches Recht der Universität Salzburg sowie Schriftführer am Verfassungsgerichtshof in Wien. Dort habe ich aus nächster Nähe erfahren, nach welchen Maßstäben Behörden und Höchstgerichte Verfahren beurteilen. Diese Erfahrung bringe ich heute in jedes Mandat ein.',
-      'Darüber hinaus berate ich Unternehmen bei der Ansiedelung in Österreich und bei Aufenthaltstiteln für Führungskräfte und Fachkräfte.',
+      'Die Akyürek Rechtsanwalts GmbH ist eine Kanzlei für österreichisches öffentliches Recht in Wien, insbesondere für Aufenthalt, Niederlassung und Staatsbürgerschaft. Dr. Metin Akyürek ist seit 2013 selbständiger Rechtsanwalt in Wien und führt seine Kanzlei seit 2026 als GmbH.',
+      'Vor seiner Zulassung als Rechtsanwalt war er Universitätsassistent am Fachbereich Öffentliches Recht der Universität Salzburg sowie Schriftführer am Verfassungsgerichtshof in Wien. Dort hat er aus nächster Nähe erfahren, nach welchen Maßstäben Behörden und Höchstgerichte Verfahren beurteilen. Diese Erfahrung fließt heute in jedes Mandat ein.',
+      'Darüber hinaus berät die Kanzlei Unternehmen bei der Ansiedelung in Österreich und bei Aufenthaltstiteln für Führungskräfte und Fachkräfte.',
     ],
     focusTitle: 'Tätigkeitsschwerpunkte',
     focus: [
@@ -650,7 +655,7 @@ export const de: Dict = {
         linkLabel: 'Rechtsgutachten als PDF öffnen',
       },
     ],
-    principlesTitle: 'Meine Arbeitsweise',
+    principlesTitle: 'Unsere Arbeitsweise',
     principles: [
       {
         title: 'Offene Einschätzung',
@@ -658,16 +663,16 @@ export const de: Dict = {
       },
       {
         title: 'Verfassungs- und verwaltungsrechtliche Sorgfalt',
-        text: 'Ich prüfe Zustelldaten, Nachweise und Bescheidbegründungen bis ins Detail, weil im Verwaltungsverfahren oft Feinheiten entscheiden.',
+        text: 'Wir prüfen Zustelldaten, Nachweise und Bescheidbegründungen bis ins Detail, weil im Verwaltungsverfahren oft Feinheiten entscheiden.',
       },
       {
         title: 'Diskretion',
-        text: 'Was Sie mir anvertrauen, schützt die anwaltliche Verschwiegenheit. Auskünfte erhalten nur Personen, die Sie dazu ermächtigen.',
+        text: 'Was Sie uns anvertrauen, schützt die anwaltliche Verschwiegenheit. Auskünfte erhalten nur Personen, die Sie dazu ermächtigen.',
       },
     ],
     languagesTitle: 'Sprachen',
     languagesText:
-      'Ich berate auf Deutsch und Türkisch, beides auf muttersprachlichem Niveau, sowie verhandlungssicher auf Englisch.',
+      'Dr. Akyürek berät auf Deutsch und Türkisch, beides auf muttersprachlichem Niveau, sowie verhandlungssicher auf Englisch.',
     languagesTbc: 'Beratungssprachen',
     membershipTitle: 'Kammerzugehörigkeit',
     membershipText:
@@ -684,7 +689,7 @@ export const de: Dict = {
     preview: 'Vorschaumodus: Sie können das Formular vollständig testen. Es werden derzeit keine Daten versendet.',
     eyebrow: 'Kontakt',
     h1: 'Beratungstermin vereinbaren',
-    lead: 'Im ersten Gespräch klären wir Ihr Ziel, die rechtlichen Wege nach Österreich und den Zeitrahmen. Alles, was Sie mir schildern, unterliegt der anwaltlichen Verschwiegenheit.',
+    lead: 'Im ersten Gespräch klären wir Ihr Ziel, die rechtlichen Wege nach Österreich und den Zeitrahmen. Alles, was Sie uns schildern, unterliegt der anwaltlichen Verschwiegenheit.',
     deadlineHint: 'Wurde Ihnen ein Bescheid mit laufender Frist zugestellt? Dann rufen Sie bitte direkt an:',
     detailsTitle: 'Kanzleidaten',
     formTitle: 'Anfrage senden',
