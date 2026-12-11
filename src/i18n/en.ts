@@ -80,7 +80,7 @@ export const en: Dict = {
     privacy: {
       title: 'Privacy Policy | Akyürek Rechtsanwalts GmbH',
       description:
-        'Privacy policy of Akyürek Rechtsanwalts GmbH: what data is processed, the map that loads only on request, and your rights under the GDPR.',
+        'Privacy policy of Akyürek Rechtsanwalts GmbH: which data we process, why the map loads only when you click it, and your rights under the GDPR.',
     },
     notFound: {
       title: 'Page not found | Akyürek Rechtsanwalts GmbH',
@@ -202,7 +202,7 @@ export const en: Dict = {
         {
           year: '2007',
           label: 'Academic publication',
-          text: '<a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener" hreflang="de">Article on the legal status of third-country family members</a> (in German), Journal of Public Law (ZÖR), 2007',
+          text: '<a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener" hreflang="de">Article on the legal status of third-country family members</a> (in German), Zeitschrift für öffentliches Recht (ZÖR), 2007',
         },
         {
           year: 'since 2013',
@@ -291,7 +291,7 @@ export const en: Dict = {
       },
       {
         q: 'What can I do if MA\u00a035 has not decided after many months?',
-        a: 'Austrian administrative authorities generally have six months to issue a decision (§\u00a073\u00a0AVG). Once six months have elapsed, you can file a formal delay complaint (Säumnisbeschwerde) to the Vienna Administrative Court (§\u00a08\u00a0VwGVG). Because the complaint succeeds only where the authority is predominantly at fault for the delay, inspecting the case file first is advisable.',
+        a: 'Austrian administrative authorities generally have six months to issue a decision (§\u00a073\u00a0AVG). Once six months have elapsed, you can lodge a formal delay complaint (Säumnisbeschwerde), which goes to the Vienna Administrative Court (§\u00a08\u00a0VwGVG). Because the complaint succeeds only where the authority is predominantly at fault for the delay, inspecting the case file first is advisable.',
       },
       {
         q: 'When should I apply to renew my residence permit?',
@@ -299,7 +299,7 @@ export const en: Dict = {
       },
       {
         q: 'Is a lawyer mandatory for an application at MA\u00a035?',
-        a: 'No, you are allowed to apply in person without legal counsel. Engaging a lawyer is particularly valuable where an application has been refused, a strict deadline is running, your file has stalled for months, or complex questions arise around income thresholds, gaps in residence or prior offences.',
+        a: 'No, you are allowed to apply in person without legal counsel. Engaging a lawyer is particularly valuable where an application has been refused, a strict deadline is running, your file has stalled for months, or complex questions arise around income thresholds, gaps in residence or administrative offences.',
       },
       {
         q: 'How can an Austrian employer hire a skilled professional from outside the EU?',
@@ -358,7 +358,7 @@ export const en: Dict = {
               'identifying the permit category best suited to your personal or professional plans',
               'preparing complete first-time and renewal submissions',
               'changing your residence purpose, such as transitioning from a student permit to a Red-White-Red\u00a0Card',
-              'moving to permanent EU long-term residence (Daueraufenthalt EU) after five years of uninterrupted settlement',
+              'moving to EU long-term residence (Daueraufenthalt EU), a permit without time limit, after five years of uninterrupted settlement',
             ],
           },
           topicKey: 'permit',
@@ -371,7 +371,7 @@ export const en: Dict = {
             'Which legal regime governs family reunification depends on the sponsor living in Austria: an Austrian citizen, an EU/EEA national who has exercised free-movement rights, or a third-country national holding an Austrian residence permit.',
             'Applicants typically need to demonstrate regular, sufficient independent income, a legal entitlement to customary housing, comprehensive health insurance and, in many cases, basic German proficiency prior to entry. Certain permit categories are also subject to annual quotas.',
           ],
-          note: 'The constitutional and EU-law status of third-country family members is also a focus of my academic work, including my <a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener" hreflang="de">article in the Austrian Journal of Public Law (ZÖR)</a> (in German).',
+          note: 'The constitutional and EU-law status of third-country family members is also a focus of my academic work, including my <a href="https://link.springer.com/article/10.1007/s00708-007-0202-5" rel="noopener" hreflang="de">article in the Zeitschrift für öffentliches Recht (ZÖR)</a>, the Austrian public-law journal (in German).',
           topicKey: 'family',
           enquireLabel: 'Request a consultation on family reunification',
         },
@@ -424,7 +424,7 @@ export const en: Dict = {
           title: 'Received a decision: appeals and court remedies',
           paragraphs: [
             'Appeals against decisions issued by MA\u00a035 are heard by the Vienna Administrative Court (Verwaltungsgericht Wien), whereas appeals against decisions of the Federal Office for Immigration and Asylum (BFA) go to the Federal Administrative Court (BVwG). Further remedies may lie before the Supreme Administrative Court (VwGH) and the Constitutional Court (VfGH).',
-            'Most administrative appeals must be filed within four weeks of service, though certain BFA decisions carry shorter deadlines. Always keep the envelope and any postal collection slip: where a registered letter is deposited at the post office, the appeal period generally starts on the very first day it became available for collection.',
+            'Most administrative appeals must be filed within four weeks of service, though certain BFA decisions carry shorter deadlines. Always keep the envelope and any postal collection slip: where a registered letter is deposited at the post office, the appeal period generally starts on the first day it is available for collection.',
             'Where a return decision is at stake, balancing private and family life in Austria under Article 8 of the European Convention on Human Rights is often decisive and requires careful factual and legal presentation.',
           ],
           topicKey: 'appeal',
@@ -438,7 +438,7 @@ export const en: Dict = {
         },
         {
           q: 'How much income is required for family reunification?',
-          a: 'You must demonstrate regular, independent income high enough to ensure no reliance on social assistance (§\u00a011\u00a0Abs\u00a05\u00a0NAG). The benchmark is the annually adjusted reference rates under §\u00a0293\u00a0ASVG, plus regular commitments such as rent, loan repayments and maintenance obligations, less a statutory housing allowance (freie Station, §\u00a0292\u00a0Abs\u00a03\u00a0ASVG).',
+          a: 'You must demonstrate regular, independent income high enough to ensure no reliance on social assistance (§\u00a011\u00a0Abs\u00a05\u00a0NAG). The benchmarks are the annually adjusted reference rates under §\u00a0293\u00a0ASVG (Ausgleichszulagenrichtsätze), raised by regular commitments such as rent, loan repayments and maintenance obligations. An amount equal to the value of free board and lodging (freie Station, §\u00a0292\u00a0Abs\u00a03\u00a0ASVG) is disregarded.',
         },
         {
           q: 'What does EU long-term residence (Daueraufenthalt EU) offer?',
@@ -479,7 +479,7 @@ export const en: Dict = {
           id: 'voraussetzungen',
           title: 'Requirements for naturalisation',
           paragraphs: [
-            'The most common route to Austrian citizenship requires ten years of lawful and uninterrupted residence in Austria, including at least five years with a settlement permit. Reduced six-year residence routes exist under the Citizenship Act (StbG), including for spouses of Austrian citizens, EEA citizens and applicants demonstrating exceptional personal or professional integration.',
+            'The most common route to Austrian citizenship requires ten years of lawful and uninterrupted residence in Austria, including at least five years with a residence permit that allows settlement (Niederlassung). Reduced six-year residence routes exist under the Citizenship Act (StbG), including for spouses of Austrian citizens, EEA citizens and applicants demonstrating exceptional personal or professional integration.',
           ],
           list: {
             intro: 'Across routes, applicants generally need to demonstrate:',
@@ -574,7 +574,7 @@ export const en: Dict = {
     portraitAlt: 'Dr. Metin Akyürek, lawyer in Vienna, smiling in a navy jacket',
     intro: [
       'I have practised as an independent lawyer in Vienna since 2013 and have run my practice as Akyürek Rechtsanwalts GmbH since 2026. My work centres on Austrian public law, in particular residence rights and Austrian citizenship.',
-      'Before entering private practice, I served as a university assistant in the Department of Public Law at the University of Salzburg and as a clerk (Schriftführer) at Austria’s Constitutional Court in Vienna. My time at the Constitutional Court showed me first-hand how authorities and the highest courts assess public-law cases. I bring that insight to every case today.',
+      'Before my admission to the bar, I served as a university assistant in the Department of Public Law at the University of Salzburg and as a clerk (Schriftführer) at Austria’s Constitutional Court in Vienna. My time at the Constitutional Court showed me first-hand how authorities and the highest courts assess public-law cases. I bring that insight to every case today.',
       'I also advise international companies, founders and employers on business establishment in Austria and work-residence permits for key personnel.',
     ],
     focusTitle: 'Areas of focus',
@@ -605,12 +605,12 @@ export const en: Dict = {
     publicationsTitle: 'Selected publications',
     publications: [
       {
-        text: 'Die Ausübung des „Freizügigkeitsrechtes“ als Maßstab für die Rechtsstellung drittstaatsangehöriger Familienmitglieder [Exercising free-movement rights as the benchmark for the legal status of third-country family members]. Zeitschrift für öffentliches Recht (ZÖR) 62 (2007), 595.',
+        text: 'Die Ausübung des „Freizügigkeitsrechtes“ als Maßstab für die Rechtsstellung drittstaatsangehöriger Familienmitglieder [Exercising free-movement rights as the benchmark for the legal status of third-country family members]. Zeitschrift für öffentliches Recht (ZÖR) 62 (2007), 595–610.',
         url: 'https://link.springer.com/article/10.1007/s00708-007-0202-5',
         linkLabel: 'View article at Springer',
       },
       {
-        text: 'Legal opinion on the equal treatment of family members of Austrian citizens and EEA nationals under the FPG, NAG and AuslBG. University of Salzburg, Department of Public Law, 2006 (co-author, in German).',
+        text: 'Legal opinion (co-author, in German): Ist die Schlechterstellung von Angehörigen von Österreichern im Vergleich zu Angehörigen von „EWR-Bürgern, die ihr Recht auf Freizügigkeit in Anspruch nehmen“, wie sie im FPG, NAG und im AuslBG anzutreffen ist, aus verfassungsrechtlicher Sicht zulässig? [Is the less favourable treatment of family members of Austrians, compared with family members of EEA citizens exercising free movement, under the FPG, NAG and AuslBG constitutionally permissible?] University of Salzburg, Department of Public Law, May 2006.',
         url: 'https://cmr.jur.ru.nl/cmr/Qs/family/Austria/Pub.Feik.Akyurek.pdf',
         linkLabel: 'Open legal opinion (PDF)',
       },
@@ -636,7 +636,7 @@ export const en: Dict = {
     languagesTbc: 'consultation languages',
     membershipTitle: 'Bar admission and regulation',
     membershipText:
-      'Member of the Vienna Bar Association (Rechtsanwaltskammer Wien), governed by the Austrian Lawyers’ Act (RAO) and the Professional Guidelines for Lawyers (RL-BA).',
+      'Member of the Vienna Bar Association (Rechtsanwaltskammer Wien), governed by the Austrian Lawyers’ Act (RAO) and the Guidelines for the Practice of the Legal Profession (RL-BA).',
     cta: {
       title: 'Let’s discuss your case',
       text: 'In the initial consultation we look at your situation and agree on the concrete next steps.',
@@ -735,7 +735,7 @@ export const en: Dict = {
       chamber: 'Competent bar association',
       rules: 'Applicable professional regulations',
       rulesValue:
-        'Austrian Lawyers’ Act (RAO), Disciplinary Statute for Lawyers and Associates (DSt), Lawyers’ Tariff Act (RATG), Professional Guidelines for the Practice of Law (RL-BA 2015) and the European Lawyers Act (EIRAG). Authentic German texts are published free of charge in the <a href="https://www.ris.bka.gv.at" rel="noopener" hreflang="de">Federal Legal Information System (RIS)</a> and by the <a href="https://www.oerak.at" rel="noopener">Austrian Bar (ÖRAK)</a>.',
+        'Austrian Lawyers’ Act (RAO), Disciplinary Statute for Lawyers and Trainee Lawyers (DSt), Lawyers’ Tariff Act (RATG), Guidelines for the Practice of the Legal Profession (RL-BA 2015) and the European Lawyers’ Act (EIRAG). Authentic German texts are published free of charge in the <a href="https://www.ris.bka.gv.at" rel="noopener" hreflang="de">Federal Legal Information System (RIS)</a> and by the <a href="https://www.oerak.at" rel="noopener">Austrian Bar (ÖRAK)</a>.',
       insurance: 'Professional liability insurance (§\u00a021a RAO)',
       direction: 'Editorial purpose (§\u00a025\u00a0Abs\u00a04\u00a0MedienG)',
       directionValue:
@@ -743,7 +743,7 @@ export const en: Dict = {
     },
     disclaimerTitle: 'Disclaimer regarding website content',
     disclaimer:
-      'All content on this website is provided for general informational purposes only and does not constitute legal advice for an individual case. While compiled with great care, no warranty is assumed for completeness or ongoing currency. A lawyer-client relationship arises solely through express acceptance of engagement.',
+      'All content on this website is provided for general informational purposes only and does not constitute legal advice for an individual case. Although the content has been compiled with great care, we give no warranty that it is complete or up to date. A lawyer-client relationship arises solely through express acceptance of engagement.',
     linksTitle: 'External links',
     links:
       'Responsibility for linked third-party websites rests exclusively with their respective operators. No unlawful content was apparent when the links were created.',
@@ -813,8 +813,8 @@ export const en: Dict = {
       {
         title: '8. Your data protection rights',
         paragraphs: [
-          'Subject to statutory conditions, you hold the right of access (Art\u00a015\u00a0GDPR), rectification (Art\u00a016), erasure (Art\u00a017), restriction of processing (Art\u00a018), data portability (Art\u00a020) and objection (Art\u00a021), as well as the right to withdraw consent for the future at any time (Art\u00a07(3) GDPR). Please note that statutory legal professional secrecy may restrict certain disclosure obligations.',
-          'You also have the right to lodge a complaint with the Austrian Data Protection Authority (Österreichische Datenschutzbehörde), Barichgasse 40 to 42, 1030 Vienna, <a href="https://www.dsb.gv.at" rel="noopener">www.dsb.gv.at</a>.',
+          'Subject to statutory conditions, you hold the right of access (Art\u00a015\u00a0GDPR), rectification (Art\u00a016), erasure (Art\u00a017), restriction of processing (Art\u00a018), data portability (Art\u00a020) and objection (Art\u00a021), as well as the right to withdraw consent for the future at any time (Art\u00a07(3) GDPR). Please note that statutory legal professional secrecy may restrict some of these rights.',
+          'You also have the right to lodge a complaint with the Austrian Data Protection Authority (Österreichische Datenschutzbehörde), Barichgasse 40–42, 1030 Vienna, <a href="https://www.dsb.gv.at" rel="noopener">www.dsb.gv.at</a>.',
         ],
       },
       {

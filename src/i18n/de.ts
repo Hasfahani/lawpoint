@@ -80,7 +80,7 @@ export const de: Dict = {
     privacy: {
       title: 'Datenschutzerklärung | Akyürek Rechtsanwalts GmbH',
       description:
-        'Datenschutzerklärung der Akyürek Rechtsanwalts GmbH: welche Daten verarbeitet werden, die Karte erst nach Klick und Ihre Rechte nach der DSGVO.',
+        'Datenschutzerklärung der Akyürek Rechtsanwalts GmbH: welche Daten wir verarbeiten, warum die Karte erst nach Ihrem Klick lädt und welche Rechte Sie nach der DSGVO haben.',
     },
     notFound: {
       title: 'Seite nicht gefunden | Akyürek Rechtsanwalts GmbH',
@@ -303,7 +303,7 @@ export const de: Dict = {
       },
       {
         q: 'Kann ein Unternehmen eine Fachkraft aus einem Drittstaat einstellen?',
-        a: 'Ja, meist über die Rot-Weiß-Rot-Karte. Je nach Qualifikation gelten unterschiedliche Punktekriterien, etwa für Fachkräfte in Mangelberufen, sonstige Schlüsselkräfte oder Studienabsolventen, die das Arbeitsmarktservice (AMS) prüft. Ich begleite Arbeitgeber und Fachkräfte durch das gesamte Zulassungsverfahren.',
+        a: 'Ja, meist über die Rot-Weiß-Rot-Karte. Je nach Kategorie gelten unterschiedliche Kriterien, etwa für Fachkräfte in Mangelberufen, sonstige Schlüsselkräfte oder Studienabsolventen. Ob sie erfüllt sind, prüft das Arbeitsmarktservice (AMS). Ich begleite Arbeitgeber und Fachkräfte durch das gesamte Zulassungsverfahren.',
       },
       {
         q: 'Wie erfahre ich, was meine Vertretung kosten wird?',
@@ -438,7 +438,7 @@ export const de: Dict = {
         },
         {
           q: 'Welches Einkommen muss ich für die Familienzusammenführung nachweisen?',
-          a: 'Nachzuweisen sind feste und regelmäßige eigene Einkünfte, die eine Inanspruchnahme von Sozialhilfe ausschließen (§\u00a011\u00a0Abs\u00a05\u00a0NAG). Richtschnur sind die jährlich angepassten Ausgleichszulagenrichtsätze nach §\u00a0293\u00a0ASVG, zuzüglich regelmäßiger Belastungen wie Miete, Kreditraten oder Unterhaltspflichten abzüglich des Werts der freien Station (§\u00a0292\u00a0Abs\u00a03\u00a0ASVG).',
+          a: 'Nachzuweisen sind feste und regelmäßige eigene Einkünfte, die eine Inanspruchnahme von Sozialhilfe ausschließen (§\u00a011\u00a0Abs\u00a05\u00a0NAG). Richtschnur sind die jährlich angepassten Ausgleichszulagenrichtsätze nach §\u00a0293\u00a0ASVG, erhöht um regelmäßige Belastungen wie Miete, Kreditraten oder Unterhaltspflichten. Ein Betrag in Höhe der freien Station (§\u00a0292\u00a0Abs\u00a03\u00a0ASVG) bleibt dabei unberücksichtigt.',
         },
         {
           q: 'Was bedeutet der Aufenthaltstitel Daueraufenthalt EU?',
@@ -472,14 +472,14 @@ export const de: Dict = {
         { term: 'Aufenthaltsdauer (§§\u00a010, 11a StbG)', detail: 'Regelmäßig zehn Jahre (davon fünf niedergelassen); in Sonderfällen sechs Jahre.' },
         { term: 'Lebensunterhalt (§\u00a010\u00a0Abs\u00a01\u00a0Z\u00a07\u00a0StbG)', detail: 'Durchschnittsnachweis über 36 Monate innerhalb der letzten sechs Jahre vor Antrag.' },
         { term: 'Entscheidungsfrist (§\u00a073\u00a0AVG)', detail: 'Sechs Monate ab vollständigem Antrag; danach Säumnisbeschwerde prüfbar.' },
-        { term: 'Beibehaltung (§\u00a028\u00a0StbG)', detail: 'Vor Annahme einer fremden Staatsangehörigkeit zwingend vorab zu beantragen.' },
+        { term: 'Beibehaltung (§\u00a028\u00a0StbG)', detail: 'Muss vor Annahme einer fremden Staatsangehörigkeit beantragt und bewilligt sein.' },
       ],
       sections: [
         {
           id: 'voraussetzungen',
           title: 'Voraussetzungen der Einbürgerung',
           paragraphs: [
-            'Der häufigste Weg zur Verleihung setzt zehn Jahre rechtmäßigen und ununterbrochenen Aufenthalt in Österreich voraus, wovon mindestens fünf Jahre auf eine Niederlassungsbewilligung entfallen müssen. Bei besonders nachhaltiger Integration, für Ehegatten österreichischer Staatsbürger oder für EWR-Bürger bestehen verkürzte Fristen ab sechs Jahren.',
+            'Der häufigste Weg zur Verleihung setzt zehn Jahre rechtmäßigen und ununterbrochenen Aufenthalt in Österreich voraus, davon mindestens fünf Jahre mit einem Aufenthaltstitel, der zur Niederlassung berechtigt. Bei besonders nachhaltiger Integration, für Ehegatten österreichischer Staatsbürger oder für EWR-Bürger bestehen verkürzte Fristen ab sechs Jahren.',
           ],
           list: {
             intro: 'Daneben prüft die Behörde unter anderem folgende Kriterien:',
@@ -557,7 +557,7 @@ export const de: Dict = {
         },
         {
           q: 'Ab wann kann ich eine Säumnisbeschwerde einbringen?',
-          a: 'Frühestens sechs Monate nach Einlangen Ihres Antrags bei der MA\u00a035. Ob dieser Schritt im konkreten Zeitpunkt zweckmäßig ist, kläre ich anhand Ihres bisherigen Verfahrensverlaufs.',
+          a: 'Frühestens sechs Monate nach Einlangen Ihres Antrags bei der MA\u00a035. Ob dieser Schritt in Ihrem Fall schon zweckmäßig ist, kläre ich anhand Ihres bisherigen Verfahrensverlaufs.',
         },
       ],
       cta: {
@@ -605,12 +605,12 @@ export const de: Dict = {
     publicationsTitle: 'Ausgewählte Publikationen',
     publications: [
       {
-        text: 'Die Ausübung des „Freizügigkeitsrechtes“ als Maßstab für die Rechtsstellung drittstaatsangehöriger Familienmitglieder. Zeitschrift für öffentliches Recht (ZÖR) 62 (2007), 595.',
+        text: 'Die Ausübung des „Freizügigkeitsrechtes“ als Maßstab für die Rechtsstellung drittstaatsangehöriger Familienmitglieder. Zeitschrift für öffentliches Recht (ZÖR) 62 (2007), 595–610.',
         url: 'https://link.springer.com/article/10.1007/s00708-007-0202-5',
         linkLabel: 'Fachbeitrag bei Springer öffnen',
       },
       {
-        text: 'Rechtsgutachten zur Gleichbehandlung von Familienangehörigen österreichischer Staatsbürger und von EWR-Bürgern nach FPG, NAG und AuslBG. Universität Salzburg, Fachbereich Öffentliches Recht, 2006 (Mitautor).',
+        text: 'Rechtsgutachten (Mitautor): Ist die Schlechterstellung von Angehörigen von Österreichern im Vergleich zu Angehörigen von „EWR-Bürgern, die ihr Recht auf Freizügigkeit in Anspruch nehmen“, wie sie im FPG, NAG und im AuslBG anzutreffen ist, aus verfassungsrechtlicher Sicht zulässig? Universität Salzburg, Fachbereich Öffentliches Recht, Mai 2006.',
         url: 'https://cmr.jur.ru.nl/cmr/Qs/family/Austria/Pub.Feik.Akyurek.pdf',
         linkLabel: 'Rechtsgutachten als PDF öffnen',
       },
@@ -632,7 +632,7 @@ export const de: Dict = {
     ],
     languagesTitle: 'Sprachen',
     languagesText:
-      'Ich berate auf Deutsch und Türkisch auf muttersprachlichem Niveau sowie verhandlungssicher auf Englisch.',
+      'Ich berate auf Deutsch und Türkisch, beides auf muttersprachlichem Niveau, sowie verhandlungssicher auf Englisch.',
     languagesTbc: 'Beratungssprachen',
     membershipTitle: 'Kammerzugehörigkeit',
     membershipText:
@@ -815,7 +815,7 @@ export const de: Dict = {
         title: '8. Ihre Betroffenenrechte',
         paragraphs: [
           'Ihnen stehen nach Maßgabe der gesetzlichen Bestimmungen die Rechte auf Auskunft (Art\u00a015\u00a0DSGVO), Berichtigung (Art\u00a016), Löschung (Art\u00a017), Einschränkung der Verarbeitung (Art\u00a018), Datenübertragbarkeit (Art\u00a020) sowie Widerspruch (Art\u00a021) zu. Erteilte Einwilligungen können Sie jederzeit für die Zukunft widerrufen (Art\u00a07\u00a0Abs\u00a03\u00a0DSGVO). Bitte beachten Sie, dass die anwaltliche Verschwiegenheitspflicht einzelne Betroffenenrechte gesetzlich einschränken kann.',
-          'Darüber hinaus besteht ein Beschwerderecht bei der Österreichischen Datenschutzbehörde, Barichgasse 40 bis 42, 1030 Wien, <a href="https://www.dsb.gv.at" rel="noopener">www.dsb.gv.at</a>.',
+          'Darüber hinaus besteht ein Beschwerderecht bei der Österreichischen Datenschutzbehörde, Barichgasse 40–42, 1030 Wien, <a href="https://www.dsb.gv.at" rel="noopener">www.dsb.gv.at</a>.',
         ],
       },
       {
