@@ -52,15 +52,18 @@ export const en: Dict = {
   },
 
   nav: {
+    companies: 'Companies',
+    privateClients: 'Private clients',
+    areas: 'Practice areas',
     about: 'The firm',
     contact: 'Contact',
   },
 
   pages: {
     home: {
-      title: 'Public Law Firm in Vienna | Akyürek Rechtsanwalts GmbH',
+      title: 'Corporate immigration and residence in Austria | Akyürek Rechtsanwalts GmbH',
       description:
-        'Law firm in Vienna for administrative law, residence, Austrian citizenship and establishing businesses. Representation up to the highest courts.',
+        'Vienna law firm advising companies, executives and families on relocation to Austria, residence permits, citizenship and public law.',
     },
     about: {
       title: 'The firm | Akyürek Rechtsanwalts GmbH, Vienna',
@@ -93,84 +96,53 @@ export const en: Dict = {
 
   brand: {
     name: 'Akyürek Rechtsanwalts GmbH',
-    tagline: 'Residence and citizenship law · Vienna',
+    tagline: 'Public law · Vienna',
   },
 
   home: {
     hero: {
-      eyebrow: 'Law firm in Vienna · Otto Wagner building',
-      h1: 'Public law, residence and citizenship in Austria',
-      lead: 'Akyürek Rechtsanwalts GmbH advises and represents clients in administrative law, residence and citizenship matters and on establishing businesses in Austria, before the authorities and up to the highest courts.',
-      caption: {
-        name: 'Dr. Metin Akyürek',
-        line: 'Managing director · lawyer since 2013 · former clerk at the Constitutional Court',
-      },
-      callLabel: 'or call the office',
-      portraitAlt: 'Dr. Metin Akyürek, Austrian lawyer in Vienna, wearing a navy jacket against a light background',
+      eyebrow: 'Law firm in Vienna',
+      h1: 'A move to Austria.',
+      lead: 'We advise companies setting up in Austria and represent executives, founders and their families in residence and citizenship matters.',
+      facadeAlt: 'Curved façade of the Otto Wagner building on Köstlergasse in Vienna',
+      portraitAlt: 'Dr. Metin Akyürek, lawyer in Vienna',
     },
-
-    intro: {
-      eyebrow: 'The firm',
-      text: 'The firm is led by Dr. Metin Akyürek, a lawyer in Vienna since 2013 and formerly a clerk at Austria’s Constitutional Court. Those years shape our work: we approach every question from the statute and the constitution.',
-      facts: [
-        { value: '2006–2008', label: 'Clerk at the Constitutional Court' },
-        { value: 'since 2013', label: 'Lawyer in Vienna' },
-        { value: 'Dr. iur.', label: 'Doctorate in public law, University of Salzburg' },
-        { value: 'DE · EN · TR', label: 'Advice in German, English and Turkish' },
-      ],
-      link: 'More about the firm',
-    },
-
     clients: {
-      eyebrow: 'Practice',
-      title: 'Areas of practice',
-      intro: 'Our focus is public law: wherever authorities decide on residence, citizenship or business activity.',
+      title: 'Practice areas',
       groups: [
         {
-          title: 'Residence and settlement',
-          text: 'Residence permits for individuals and families, from the first application to permanent residence.',
-          practice: 'fremdenrecht',
-          anchor: 'privat',
-          linkLabel: 'Residence and settlement',
-        },
-        {
-          title: 'Companies and key staff',
-          text: 'Establishing a business in Austria, and permits for managing directors, executives and specialists.',
+          title: 'Corporate immigration',
+          text: 'Establishing a business, posting staff and residence permits for executives and specialists.',
           practice: 'fremdenrecht',
           anchor: 'unternehmen',
-          linkLabel: 'Companies and key staff',
+        },
+        {
+          title: 'Residence and settlement',
+          text: 'Residence permits for individuals and families, from first application to permanent residence.',
+          practice: 'fremdenrecht',
+          anchor: 'privat',
         },
         {
           title: 'Citizenship',
-          text: 'Naturalisation, special routes, and keeping Austrian citizenship.',
+          text: 'Acquiring and retaining Austrian citizenship.',
           practice: 'staatsbuergerschaft',
-          linkLabel: 'Citizenship',
         },
         {
-          title: 'Administrative and EU law',
-          text: 'Proceedings before authorities and administrative courts, beyond immigration as well.',
-          linkLabel: 'The firm and its focus',
+          title: 'Public law',
+          text: 'Administrative law, public business law and EU law.',
+          anchor: 'schwerpunkte',
         },
       ],
     },
-
-    courts: {
-      eyebrow: 'Proceedings',
-      title: 'Representation up to Austria’s highest courts',
-      text: 'If an authority delays a case or refuses an application, we represent you before the administrative court and, where needed, before the Supreme Administrative Court and the Constitutional Court. Dr. Akyürek knows the standards a supreme court applies from his years as a clerk at the Constitutional Court.',
-      courts: [
-        { name: 'Vienna Administrative Court' },
-        { name: 'Federal Administrative Court' },
-        { name: 'Supreme Administrative Court' },
-        { name: 'Constitutional Court' },
-      ],
-      link: 'Read about appeals and delay complaints',
+    intro: {
+      eyebrow: 'The firm',
+      text: 'Dr. Metin Akyürek has practised law in Vienna since 2013. From 2006 to 2008 he served as a clerk at the Austrian Constitutional Court.',
+      languages: 'Consultations in German, English and Turkish.',
+      link: 'Background and publications',
     },
-
     location: {
-      eyebrow: 'The office',
-      title: 'In the Otto Wagner building on Linke Wienzeile',
-      intro: 'The office is in Otto Wagner’s building on the corner of Köstlergasse and Linke Wienzeile in Vienna’s 6th district, by the Naschmarkt and a few minutes’ walk from Kettenbrückengasse underground station (U4). Meetings are by appointment.',
+      eyebrow: 'Contact',
+      intro: '1060 Vienna, in the Otto Wagner building by the Naschmarkt',
     },
   },
 
@@ -185,7 +157,7 @@ export const en: Dict = {
       },
       eyebrow: 'Area of practice',
       h1: 'Residence and relocation to Austria',
-      lead: 'For individuals and families moving to Austria, for executives and specialists, and for the companies that employ them: we work out the right permit, prepare the file and represent you if a decision has to be challenged.',
+      lead: 'We advise companies bringing international staff to Austria and assist individuals and families moving here. We assess permit options, prepare applications and represent clients in appeals.',
       keyFactsTitle: 'Key points at a glance',
       keyFacts: [
         { term: 'Without employment (§\u00a044\u00a0NAG)', detail: 'Own income of twice the ASVG reference rate; subject to an annual quota.' },
@@ -194,6 +166,23 @@ export const en: Dict = {
         { term: 'Decision period (§\u00a073\u00a0AVG)', detail: 'Six months as a general rule; after that a delay complaint may be filed.' },
       ],
       sections: [
+        {
+          id: 'unternehmen',
+          title: 'Setting up in Austria and transferring staff',
+          paragraphs: [
+            'Opening an Austrian office can mean planning start dates for an entire team. We work with management and HR to identify the residence permits that may apply to each person and which applications can be prepared together.',
+            'Where family members are relocating too, we include their residence arrangements in the initial planning.',
+          ],
+          list: {
+            items: [
+              'Residence permits for founders, directors and specialists',
+              'Staff postings and transfers within a corporate group',
+              'Residence applications for accompanying family members',
+            ],
+          },
+          topicKey: 'business',
+          enquireLabel: 'Request a corporate consultation',
+        },
         {
           id: 'privat',
           title: 'Living in Austria without working here',
@@ -242,24 +231,6 @@ export const en: Dict = {
           },
           topicKey: 'rwr',
           enquireLabel: 'Request a consultation for executives',
-        },
-        {
-          id: 'unternehmen',
-          title: 'For companies: establishment, postings and ongoing support',
-          paragraphs: [
-            'We advise international companies on establishing themselves in Austria: from securing residence for founders and managing directors to setting up a branch or subsidiary and posting staff.',
-            'Companies that regularly bring employees from outside the EU to Austria can also rely on us for ongoing support, with one point of contact for management and HR.',
-          ],
-          list: {
-            items: [
-              'residence permits for self-employed key workers and start-up founders',
-              'incorporating Austrian branch offices and subsidiaries',
-              'posting notifications and cross-border work authorisations',
-              'coordinated applications for several employees and their families',
-            ],
-          },
-          topicKey: 'business',
-          enquireLabel: 'Send a corporate enquiry',
         },
         {
           id: 'aufenthaltstitel',
@@ -348,7 +319,7 @@ export const en: Dict = {
           id: 'voraussetzungen',
           title: 'Requirements for naturalisation',
           paragraphs: [
-            'The most common route to Austrian citizenship requires ten years of lawful and uninterrupted residence in Austria, including at least five years with a permit that allows settlement (Niederlassung). Shorter six-year routes exist under the Citizenship Act (StbG), including for spouses of Austrian citizens, EEA citizens and applicants with exceptional personal or professional integration.',
+            'The standard route to Austrian citizenship requires ten years of lawful and uninterrupted residence in Austria, including at least five years with a permit that allows settlement (Niederlassung). Shorter six-year routes exist under the Citizenship Act (StbG), including for spouses of Austrian citizens, EEA citizens and applicants with exceptional personal or professional integration.',
           ],
           list: {
             intro: 'Across routes, applicants generally need to show:',
@@ -387,7 +358,7 @@ export const en: Dict = {
           id: 'ablauf',
           title: 'The MA\u00a035 procedure',
           paragraphs: [
-            'In Vienna, MA\u00a035 handles citizenship applications. Once an application has been lodged, the authority checks every period of residence, the income calculation and criminal-record information from several agencies. Incomplete paperwork or miscalculated income averages frequently add many months to processing.',
+            'In Vienna, MA\u00a035 handles citizenship applications. Once an application has been lodged, the authority checks every period of residence, the income calculation and criminal-record information from several agencies.',
           ],
           list: {
             intro: 'How we support your application:',
@@ -428,7 +399,7 @@ export const en: Dict = {
         },
         {
           q: 'How long does a citizenship application take in Vienna?',
-          a: 'Although the statutory decision period is six months (§\u00a073\u00a0AVG), citizenship proceedings in Vienna regularly take longer in practice, particularly if further documents are requested. A thoroughly checked, complete file from day one is the most effective way to avoid delay.',
+          a: 'The statutory decision period is six months (§\u00a073\u00a0AVG). Actual timing depends in part on whether the authority requests further documents.',
         },
         {
           q: 'Do I have to give up my current citizenship?',
@@ -453,7 +424,7 @@ export const en: Dict = {
     portraitAlt: 'Dr. Metin Akyürek, lawyer in Vienna, smiling in a navy jacket',
     intro: [
       'Akyürek Rechtsanwalts GmbH is a Vienna law firm for Austrian public law, in particular residence, settlement and citizenship. Dr. Metin Akyürek has practised as an independent lawyer in Vienna since 2013 and has run his practice as a GmbH since 2026.',
-      'Before his admission to the bar, he served as a university assistant in the Department of Public Law at the University of Salzburg and as a clerk (Schriftführer) at Austria’s Constitutional Court in Vienna. His time at the Constitutional Court showed him first-hand how authorities and the highest courts assess public-law cases. That insight goes into every mandate today.',
+      'Before his admission to the bar, he served as a university assistant in the Department of Public Law at the University of Salzburg and as a clerk (Schriftführer) at Austria’s Constitutional Court in Vienna.',
       'The firm also advises companies on establishing themselves in Austria and on residence permits for executives and specialists.',
     ],
     focusTitle: 'Areas of focus',
@@ -626,10 +597,10 @@ export const en: Dict = {
     topic: 'Your matter',
     topicChoose: 'Please select a topic',
     topics: [
+      { key: 'business', label: 'Corporate relocation and staff transfers' },
       { key: 'private', label: 'Residence without employment' },
       { key: 'family', label: 'Family reunification' },
       { key: 'rwr', label: 'Executives and specialists (Red-White-Red\u00a0Card, EU Blue Card, ICT)' },
-      { key: 'business', label: 'Companies: establishment, postings, ongoing support' },
       { key: 'citizenship', label: 'Austrian citizenship and naturalisation' },
       { key: 'retention', label: 'Retention or confirmation of Austrian citizenship' },
       { key: 'permit', label: 'Renewal or change of a residence permit' },
@@ -643,7 +614,7 @@ export const en: Dict = {
     language: 'Consultation language',
     languages: ['German', 'English', 'Turkish'],
     message: 'What does your matter concern?',
-    messageHint: 'A few sentences are enough. Please do not send documents yet; we will go through them at the meeting.',
+    messageHint: 'Please give only the subject and your preferred timing. Leave out confidential details and documents.',
     consent: 'Data protection',
     consentText:
       'I agree to the processing of my details in order to answer my enquiry. Full information is set out in the <a href="{privacy}">privacy policy</a>.',
@@ -714,7 +685,7 @@ export const en: Dict = {
     creditsFonts:
       'Typefaces: Bodoni Moda and Source Sans 3 (SIL Open Font License 1.1), self-hosted locally without external font requests.',
     creditsStock:
-      'Architectural photographs from Wikimedia Commons under free licences, cropped and compressed for this website:',
+      'Architectural photographs from Wikimedia Commons under free licences, cropped and compressed, with colour adjustments to the corner façade. Each adaptation retains the licence of its original.',
   },
 
   privacy: {

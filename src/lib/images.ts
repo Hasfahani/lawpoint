@@ -2,42 +2,19 @@ import { getImage } from 'astro:assets';
 // The original stays untouched in assets/raw/. All crops are generated at build time.
 import portraitOriginal from '../../assets/raw/akyuerek-portrait.jpg';
 
+import { photos } from '../data/photos';
+
 export const portrait = portraitOriginal;
 
-/**
- * Desktop hero (from 56rem): a 4:5 crop of the square original, framed in the right-hand column.
- */
-export const HERO_SIZES = '(min-width: 76rem) 27rem, 36vw';
-
-/** Media query for the phone/tablet hero (square portrait above the heading). Keep in sync with Hero.astro. */
-export const HERO_MOBILE_MEDIA = '(max-width: 55.999rem)';
-
-/** Phones and tablets: the square original, edge to edge below the heading (cropped wider on tablets). */
-export function heroPortraitMobile() {
+/** Allow for the width of the landscape image before object-fit crops the sides. */
+export function facade() {
   return getImage({
-    src: portraitOriginal,
-    width: 960,
-    height: 960,
-    widths: [360, 540, 720, 960, 1200],
-    sizes: '100vw',
-    fit: 'cover',
-    position: 'center',
+    src: photos.corner.src,
+    width: 1200,
+    widths: [480, 640, 800, 960, 1200, 1600, 1920, 2400],
+    sizes: '(min-width: 52rem) max(64rem, 88vw), 119vw',
     format: 'webp',
     quality: 76,
-  });
-}
-
-export function heroPortrait() {
-  return getImage({
-    src: portraitOriginal,
-    width: 960,
-    height: 1200,
-    widths: [480, 640, 800, 960, 1200],
-    sizes: HERO_SIZES,
-    fit: 'cover',
-    position: 'center',
-    format: 'webp',
-    quality: 80,
   });
 }
 

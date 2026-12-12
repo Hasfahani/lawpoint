@@ -1,268 +1,115 @@
 ---
-/**
- * Hero (redesign 12.12.2026): a large headline on warm white, one action, and a framed
- * black-and-white portrait of the managing director. No backdrop colour, no badges.
- */
-import type { GetImageResult } from 'astro';
-import { firm } from '../data/firm';
 import { t, type Locale } from '../i18n';
 import { pathFor } from '../i18n/routes';
-import { HERO_MOBILE_MEDIA } from '../lib/images';
-import CtaButton from './CtaButton.astro';
-import Tbc from './Tbc.astro';
+import type { facade } from '../lib/images';
 
 interface Props {
   locale: Locale;
-  /** 4:5 portrait for the desktop layout */
-  image: GetImageResult;
-  /** Square original for phones and tablets (cropped wider in CSS) */
-  mobileImage: GetImageResult;
+  image: Awaited<ReturnType<typeof facade>>;
 }
 
-const { locale, image, mobileImage } = Astro.props;
+const { locale, image } = Astro.props;
 const d = t(locale);
 const h = d.home.hero;
 ---
 
-<section class="hero" aria-labelledby="hero-titel">
-  <div class="hero__grid">
-    <div class="hero__head">
-      <p class="eyebrow hero__kicker">{h.eyebrow.split(' · ')[0]}<span class="hero__kicker-extra">{h.eyebrow.split(' · ').slice(1).map((s) => ` · ${s}`).join('')}</span></p>
-      <h1 id="hero-titel">{h.h1}</h1>
-    </div>
-
-    <figure class="hero__media">
-      <picture>
-        <source
-          media={HERO_MOBILE_MEDIA}
-          srcset={mobileImage.srcSet.attribute}
-          sizes={String(mobileImage.attributes.sizes)}
-          width={mobileImage.attributes.width}
-          height={mobileImage.attributes.height}
-        />
-        <img
-          src={image.src}
-          srcset={image.srcSet.attribute}
-          sizes={image.attributes.sizes}
-          width={image.attributes.width}
-          height={image.attributes.height}
-          alt={h.portraitAlt}
-          fetchpriority="high"
-          loading="eager"
-          decoding="async"
-        />
-      </picture>
-      <figcaption class="hero__caption">
-        <a class="hero__name" href={pathFor(locale, 'about')}>{h.caption.name}</a>
-        <span class="hero__line">{h.caption.line}</span>
-      </figcaption>
-    </figure>
-
-    <div class="hero__body">
-      <p class="hero__lead">{h.lead}</p>
-      <div class="hero__actions">
-        <CtaButton href={pathFor(locale, 'contact', 'anfrage')} icon="arrow">{d.ui.appointment}</CtaButton>
-        <p class="hero__call">
-          {h.callLabel}{' '}
-          <a href={firm.phone.value.href}><span class="visually-hidden">{d.ui.call}: </span>{firm.phone.value.display}</a>
-          <Tbc locale={locale} show={!firm.phone.confirmed} note={d.ui.phone} />
-        </p>
-      </div>
-    </div>
+<header class="hero">
+  <div class="hero__copy">
+    <p class="eyebrow">{h.eyebrow}</p>
+    <h1>{h.h1}</h1>
+    <p class="hero__lead">{h.lead}</p>
+    <a class="btn btn--primary" href={pathFor(locale, 'contact', 'anfrage')}>
+      {d.ui.appointment}
+      <svg width="28" height="14" viewBox="0 0 28 14" fill="none" aria-hidden="true">
+        <path d="M0 7h27M20 1l7 6-7 6" stroke="currentColor" stroke-width="1.35"/>
+      </svg>
+    </a>
   </div>
-</section>
+  <div class="hero__frame">
+    <img
+      src={image.src}
+      srcset={image.srcSet.attribute}
+      sizes={String(image.attributes.sizes)}
+      width={image.attributes.width}
+      height={image.attributes.height}
+      alt={h.facadeAlt}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
+</header>
 
 <style>
   .hero {
-    background: var(--c-paper);
-    border-block-end: 1px solid var(--c-line);
-  }
-
-  /* Phones and tablets: heading, portrait, then text and button */
-  .hero__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      'head'
-      'media'
-      'body';
-    gap: 1.25rem;
-    width: 100%;
-    max-width: calc(var(--container) + 2 * var(--gutter));
-    margin-inline: auto;
-    padding: clamp(2rem, 6vw, 3rem) var(--gutter) clamp(2.5rem, 7vw, 4rem);
+    background: var(--c-paper);
   }
-
-  .hero__head {
-    grid-area: head;
-    min-width: 0;
+  .hero__copy {
+    min-inline-size: 0;
+    padding: clamp(3rem, 8vw, 5rem) var(--gutter);
+    align-self: center;
   }
-
-  .hero__kicker {
-    margin-block-end: 1rem;
-  }
-
-  @media (max-width: 39.999rem) {
-    .hero__kicker-extra {
-      display: none;
-    }
-  }
-
-  .hero h1 {
-    max-width: 14ch;
-    font-size: clamp(2.2rem, 1.5rem + 3.2vw, 3.4rem);
-    line-height: 1.04;
-    letter-spacing: -0.02em;
-    hyphens: manual;
-    overflow-wrap: normal;
-  }
-
-  .hero__media {
-    grid-area: media;
-    margin: 0;
-  }
-
-  .hero__media img {
-    display: block;
-    width: 100%;
-    height: auto;
-    background: var(--c-stone);
-  }
-
-  .hero__caption {
-    display: grid;
-    gap: 0.2rem;
-    margin-block-start: 0.9rem;
-    color: var(--c-muted);
-    font-size: 0.94rem;
-    line-height: 1.4;
-  }
-
-  .hero__name {
-    width: fit-content;
-    color: var(--c-navy);
-    font-family: var(--ff-serif);
-    font-size: 1.25rem;
-    font-weight: 500;
-    line-height: 1.2;
-    text-decoration: none;
-  }
-
-  .hero__name:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-  }
-
-  .hero__body {
-    grid-area: body;
-    max-width: 36rem;
-  }
-
-  .hero__lead {
-    font-size: clamp(1.0625rem, 1.01rem + 0.3vw, 1.25rem);
-    line-height: 1.6;
-  }
-
-  .hero__actions {
+  .eyebrow {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.9rem 1.75rem;
-    margin-block-start: 1.75rem;
+    gap: 1.1rem;
+    margin-block-end: 1.7rem;
   }
-
-  .hero__call {
-    color: var(--c-muted);
-    font-size: 1rem;
+  .eyebrow::before {
+    content: '';
+    width: 2.75rem;
+    height: 1px;
+    background: currentColor;
   }
-
-  .hero__call a {
-    display: inline-block;
-    padding-block: 0.6rem;
-    color: var(--c-navy);
-    font-weight: 600;
-    text-decoration-color: var(--c-brass-light);
-    white-space: nowrap;
+  h1 {
+    font-size: clamp(3rem, 15.6vw, 5.5rem);
+    line-height: 1.06;
+    letter-spacing: -.045em;
+    max-width: 5.6em;
+    font-variation-settings: "opsz" 18;
   }
-
-  /* Phones and tablets: a wide crop of the square portrait, edge to edge */
-  @media (max-width: 55.999rem) {
-    .hero__media img {
-      aspect-ratio: 3 / 2;
-      object-fit: cover;
-      object-position: 50% 16%;
-    }
-
-    .hero__caption {
-      padding-inline: 0;
-    }
+  .hero__lead {
+    margin-block: 1.65rem 2rem;
+    max-width: 25em;
+    font-size: clamp(1.1rem, 1.4vw, 1.375rem);
+    line-height: 1.52;
+    hyphens: manual;
   }
-
-  @media (max-width: 39.999rem) {
-    .hero__media {
-      margin-inline: calc(-1 * var(--gutter));
-    }
-
-    .hero__caption {
-      padding-inline: var(--gutter);
-    }
-
-    .hero__actions > :global(.btn) {
-      width: 100%;
-      min-height: 3.25rem;
-    }
+  .btn { padding-inline: min(1.6em, 7vw); font-weight: 500; letter-spacing: .01em; gap: 1.5rem; min-height: 3.5rem; }
+  .btn svg { width: 1.75rem; }
+  .hero__frame {
+    position: relative;
+    background: var(--c-stone);
+    aspect-ratio: 1.5;
   }
-
-  /* Desktop: headline and text on the left, the framed portrait on the right */
-  @media (min-width: 56rem) {
-    .hero__grid {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-      grid-template-rows: auto 1fr;
-      grid-template-areas:
-        'head media'
-        'body media';
-      column-gap: clamp(3rem, 7vw, 7.5rem);
-      row-gap: 2.25rem;
-      padding-block: clamp(4rem, 8vw, 7rem) clamp(4.5rem, 8vw, 7.5rem);
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 59% center;
+    filter: saturate(.38) sepia(.15) contrast(.95) brightness(1.06);
+  }
+  @media (min-width: 52rem) {
+    .hero {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      min-height: clamp(35rem, 46vw, 48rem);
     }
-
-    .hero__head {
-      align-self: end;
+    .hero__copy {
+      padding-block: clamp(3.5rem, 5.5vw, 6rem);
+      padding-inline: max(var(--gutter), (100vw - var(--container)) / 2) 3.5vw;
     }
-
-    .hero__kicker {
-      margin-block-end: 1.75rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(3rem, 1.2rem + 3.3vw, 4.4rem);
-      line-height: 1.02;
-    }
-
-    .hero__body {
-      align-self: start;
-    }
-
-    .hero__lead {
-      font-size: clamp(1.15rem, 1.05rem + 0.3vw, 1.3rem);
-    }
-
-    .hero__actions {
-      margin-block-start: 2.5rem;
-    }
-
-    .hero__actions > :global(.btn) {
-      min-height: 3.5rem;
-      padding-inline: 2rem;
-    }
-
-    .hero__media {
-      align-self: center;
-    }
-
-    .hero__media img {
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-    }
+    .hero__frame { aspect-ratio: auto; }
+    h1 { font-size: clamp(4rem, 7.2vw, 7.25rem); }
+    .eyebrow { margin-block-end: 2.2rem; }
+    .hero__lead { margin-block: 2rem 2.5rem; }
+  }
+  @media (max-width: 23rem) {
+    .eyebrow { letter-spacing: .1em; gap: .75rem; }
+    .eyebrow::before { width: 1.5rem; }
+    .btn { padding-inline: 1rem; gap: .8rem; }
   }
 </style>

@@ -91,7 +91,7 @@ const { steps } = Astro.props;
       inset-block: 2.75rem 0;
       inset-inline-start: calc(1.375rem - 1px);
       width: 2px;
-      background: rgb(122 88 32 / 0.25);
+      background: var(--c-line);
     }
 
     .step:last-child::before {
@@ -131,7 +131,7 @@ const { steps } = Astro.props;
 
   @media (max-width: 39.999rem) {
     :global(.on-navy) .step::before {
-      background: rgb(201 164 92 / 0.35);
+      background: var(--c-brass-light);
     }
 
     :global(.on-navy) .step__num {

@@ -5,6 +5,8 @@
  */
 import entrance from '../../assets/raw/koestlergasse-1-entrance.jpg';
 
+import corner from '../../assets/raw/wagner-corner.jpg';
+
 export interface Photo {
   src: ImageMetadata;
   /** Short subject for the credit line */
@@ -16,6 +18,14 @@ export interface Photo {
 }
 
 export const photos = {
+  corner: {
+    src: corner,
+    subject: { de: 'Otto-Wagner-Haus, Linke Wienzeile 38', en: 'Otto Wagner building, Linke Wienzeile 38' },
+    author: 'HatschiKa',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:202004_Linke_Wienzeile_38_03.jpg',
+  },
   entrance: {
     src: entrance,
     subject: { de: 'Hauseingang Köstlergasse 1', en: 'Entrance, Köstlergasse 1' },

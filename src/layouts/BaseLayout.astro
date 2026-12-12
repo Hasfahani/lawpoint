@@ -68,24 +68,11 @@ const preloadFonts = [fontData['--font-serif']?.[0]?.src[0]?.url, fontData['--fo
       noindex={noindex}
       image={{ url: absoluteUrl(og.src), width: 1200, height: 630, alt: d.home.hero.portraitAlt }}
     />
-    <meta name="theme-color" content="#1c2a4a" />
+    <meta name="theme-color" content="#173b35" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
-    <!-- Instant navigation: Chromium browsers prerender a same-site page as soon as a link is touched or hovered. Others ignore this. -->
-    <script
-      type="speculationrules"
-      is:inline
-      set:html={JSON.stringify({
-        prerender: [
-          {
-            where: { and: [{ href_matches: '/*' }, { not: { selector_matches: '[rel~=nofollow], [download], [data-no-prerender]' } }] },
-            eagerness: 'moderate',
-          },
-        ],
-      })}
-    />
   </head>
   <body>
     <a class="skip-link" href="#inhalt">{d.ui.skipLink}</a>
@@ -124,7 +111,7 @@ const preloadFonts = [fontData['--font-serif']?.[0]?.src[0]?.url, fontData['--fo
     outline: none;
   }
   .demo-banner {
-    background: #f3e7c6;
+    background: var(--c-stone);
     border-block-end: 1px solid var(--c-line);
     font-size: 0.875rem;
     line-height: 1.45;

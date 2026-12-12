@@ -52,15 +52,18 @@ export const de: Dict = {
   },
 
   nav: {
+    companies: 'Unternehmen',
+    privateClients: 'Privatpersonen',
+    areas: 'Rechtsgebiete',
     about: 'Kanzlei',
     contact: 'Kontakt',
   },
 
   pages: {
     home: {
-      title: 'Kanzlei für öffentliches Recht in Wien | Akyürek Rechtsanwalts GmbH',
+      title: 'Betriebsansiedelung und Aufenthaltsrecht in Wien | Akyürek Rechtsanwalts GmbH',
       description:
-        'Rechtsanwaltskanzlei in Wien für Verwaltungsrecht, Aufenthalt und Niederlassung, Staatsbürgerschaft und Unternehmensansiedelung. Vertretung bis zu den Höchstgerichten.',
+        'Rechtsberatung für Unternehmen, Führungskräfte und Familien in Österreich. Betriebsansiedelung, Aufenthalt, Staatsbürgerschaft und öffentliches Recht in Wien.',
     },
     about: {
       title: 'Kanzlei | Akyürek Rechtsanwalts GmbH, 1060 Wien',
@@ -93,84 +96,53 @@ export const de: Dict = {
 
   brand: {
     name: 'Akyürek Rechtsanwalts GmbH',
-    tagline: 'Aufenthalt und Staatsbürgerschaft · Wien',
+    tagline: 'Öffentliches Recht · Wien',
   },
 
   home: {
     hero: {
-      eyebrow: 'Rechtsanwaltskanzlei in Wien · Otto-Wagner-Haus',
-      h1: 'Öffentliches Recht, Aufenthalt und Staats\u00adbürger\u00adschaft',
-      lead: 'Die Akyürek Rechtsanwalts GmbH berät und vertritt Sie im Verwaltungsrecht, im Aufenthalts- und Staatsbürgerschaftsrecht und bei der Ansiedelung von Unternehmen in Österreich, vor Behörden ebenso wie vor den Höchstgerichten.',
-      caption: {
-        name: 'Dr. Metin Akyürek',
-        line: 'Geschäftsführer · Rechtsanwalt seit 2013 · zuvor Schriftführer am Verfassungsgerichtshof',
-      },
-      callLabel: 'oder direkt anrufen',
-      portraitAlt: 'Dr. Metin Akyürek, Rechtsanwalt in Wien, im dunkelblauen Sakko vor hellem Hintergrund',
+      eyebrow: 'Rechtsanwaltskanzlei in Wien',
+      h1: 'Standort Österreich.',
+      lead: 'Wir beraten Unternehmen bei der Ansiedelung in Österreich und vertreten Führungskräfte, Gründer und ihre Familien in Fragen des Aufenthalts und der Staatsbürgerschaft.',
+      facadeAlt: 'Eckfassade des Otto-Wagner-Hauses an der Köstlergasse in Wien',
+      portraitAlt: 'Dr. Metin Akyürek, Rechtsanwalt in Wien',
     },
-
-    intro: {
-      eyebrow: 'Die Kanzlei',
-      text: 'Die Kanzlei wird von Dr. Metin Akyürek geführt, Rechtsanwalt in Wien seit 2013 und zuvor Schriftführer am Verfassungsgerichtshof. Diese Jahre prägen unsere Arbeit: Wir prüfen jede Frage vom Gesetz und von der Verfassung her.',
-      facts: [
-        { value: '2006–2008', label: 'Schriftführer am Verfassungsgerichtshof' },
-        { value: 'seit 2013', label: 'Rechtsanwalt in Wien' },
-        { value: 'Dr. iur.', label: 'Doktorat im öffentlichen Recht, Universität Salzburg' },
-        { value: 'DE · EN · TR', label: 'Beratung auf Deutsch, Englisch und Türkisch' },
-      ],
-      link: 'Mehr über die Kanzlei',
-    },
-
     clients: {
-      eyebrow: 'Tätigkeit',
-      title: 'Tätigkeits\u00adschwerpunkte',
-      intro: 'Unser Schwerpunkt ist das öffentliche Recht: überall dort, wo Behörden über Aufenthalt, Staatsbürgerschaft oder unternehmerische Tätigkeit entscheiden.',
+      title: 'Rechtsgebiete',
       groups: [
         {
-          title: 'Aufenthalt und Niederlassung',
-          text: 'Aufenthaltstitel für Einzelpersonen und Familien, vom Erstantrag bis zum Daueraufenthalt.',
-          practice: 'fremdenrecht',
-          anchor: 'privat',
-          linkLabel: 'Aufenthalt und Niederlassung',
-        },
-        {
           title: 'Unternehmen und Fachkräfte',
-          text: 'Ansiedelung in Österreich und Aufenthaltstitel für Geschäftsführer, Führungskräfte und Spezialisten.',
+          text: 'Betriebsansiedelung, Entsendung und Aufenthaltstitel für Führungskräfte und Spezialisten.',
           practice: 'fremdenrecht',
           anchor: 'unternehmen',
-          linkLabel: 'Unternehmen und Fachkräfte',
+        },
+        {
+          title: 'Aufenthalt und Niederlassung',
+          text: 'Aufenthaltstitel für Privatpersonen und Familien, vom Erstantrag bis zum Daueraufenthalt.',
+          practice: 'fremdenrecht',
+          anchor: 'privat',
         },
         {
           title: 'Staatsbürgerschaft',
-          text: 'Einbürgerung, Sonderwege und der Erhalt der österreichischen Staatsbürgerschaft.',
+          text: 'Erwerb und Beibehaltung der österreichischen Staatsbürgerschaft.',
           practice: 'staatsbuergerschaft',
-          linkLabel: 'Staatsbürgerschaft',
         },
         {
-          title: 'Verwaltungs- und Europarecht',
-          text: 'Verfahren vor Behörden und Verwaltungsgerichten, auch außerhalb des Fremdenrechts.',
-          linkLabel: 'Kanzlei und Schwerpunkte',
+          title: 'Öffentliches Recht',
+          text: 'Verwaltungsrecht, öffentliches Wirtschaftsrecht und Europarecht.',
+          anchor: 'schwerpunkte',
         },
       ],
     },
-
-    courts: {
-      eyebrow: 'Verfahren',
-      title: 'Vertretung bis zu den Höchstgerichten',
-      text: 'Verzögert eine Behörde das Verfahren oder lehnt sie einen Antrag ab, vertreten wir Sie vor dem Verwaltungsgericht und, wo nötig, vor dem Verwaltungsgerichtshof und dem Verfassungsgerichtshof. Nach welchen Maßstäben ein Höchstgericht prüft, kennt Dr. Akyürek aus seinen Jahren als Schriftführer am Verfassungsgerichtshof.',
-      courts: [
-        { name: 'Verwaltungsgericht Wien' },
-        { name: 'Bundesverwaltungsgericht' },
-        { name: 'Verwaltungsgerichtshof' },
-        { name: 'Verfassungsgerichtshof' },
-      ],
-      link: 'Mehr zu Beschwerde und Säumnisbeschwerde',
+    intro: {
+      eyebrow: 'Die Kanzlei',
+      text: 'Dr. Metin Akyürek ist seit 2013 Rechtsanwalt in Wien. Von 2006 bis 2008 war er Schriftführer am österreichischen Verfassungsgerichtshof.',
+      languages: 'Beratung auf Deutsch, Englisch und Türkisch.',
+      link: 'Werdegang und Publikationen',
     },
-
     location: {
-      eyebrow: 'Kanzlei',
-      title: 'Im Otto-Wagner-Haus an der Linken Wienzeile',
-      intro: 'Die Kanzlei liegt im 6. Bezirk in Otto Wagners Haus an der Ecke Köstlergasse und Linke Wienzeile, beim Naschmarkt und wenige Gehminuten von der U4-Station Kettenbrückengasse. Besprechungen finden nach Vereinbarung statt.',
+      eyebrow: 'Kontakt',
+      intro: '1060 Wien, im Otto-Wagner-Haus am Naschmarkt',
     },
   },
 
@@ -185,7 +157,7 @@ export const de: Dict = {
       },
       eyebrow: 'Tätigkeitsschwerpunkt',
       h1: 'Aufenthalt und Niederlassung in Österreich',
-      lead: 'Für Einzelpersonen und Familien, die nach Österreich ziehen, für Führungskräfte und Spezialisten und für die Unternehmen, die sie beschäftigen: Wir klären den passenden Aufenthaltstitel, bereiten die Unterlagen vor und vertreten Sie, falls ein Bescheid angefochten werden muss.',
+      lead: 'Wir beraten Unternehmen beim Einsatz internationaler Fachkräfte und begleiten Privatpersonen und Familien bei der Niederlassung in Österreich. Wir prüfen Aufenthaltstitel, bereiten Anträge vor und vertreten Sie im Beschwerdeverfahren.',
       keyFactsTitle: 'Eckpunkte im Überblick',
       keyFacts: [
         { term: 'Ohne Erwerbstätigkeit (§\u00a044\u00a0NAG)', detail: 'Eigene Einkünfte in doppelter Höhe des ASVG-Richtsatzes; quotenpflichtig.' },
@@ -194,6 +166,23 @@ export const de: Dict = {
         { term: 'Entscheidungsfrist (§\u00a073\u00a0AVG)', detail: 'Grundsätzlich sechs Monate; danach kommt eine Säumnisbeschwerde in Betracht.' },
       ],
       sections: [
+        {
+          id: 'unternehmen',
+          title: 'Betriebsansiedelung und Entsendung',
+          paragraphs: [
+            'Wer einen Standort in Österreich aufbaut, plant den Arbeitsbeginn oft für ein ganzes Team. Wir prüfen mit Geschäftsführung und Personalabteilung, welche Aufenthaltstitel für die einzelnen Personen in Betracht kommen und welche Anträge sich gemeinsam vorbereiten lassen.',
+            'Ziehen Angehörige mit, beziehen wir deren Aufenthalt von Anfang an in die Planung ein.',
+          ],
+          list: {
+            items: [
+              'Aufenthaltstitel für Gründer, Geschäftsführer und Fachkräfte',
+              'Entsendung und konzerninterner Personaltransfer',
+              'Aufenthaltsverfahren für mitziehende Familienangehörige',
+            ],
+          },
+          topicKey: 'business',
+          enquireLabel: 'Beratung für Unternehmen anfragen',
+        },
         {
           id: 'privat',
           title: 'In Österreich leben, ohne hier zu arbeiten',
@@ -242,24 +231,6 @@ export const de: Dict = {
           },
           topicKey: 'rwr',
           enquireLabel: 'Beratungstermin für Führungskräfte anfragen',
-        },
-        {
-          id: 'unternehmen',
-          title: 'Für Unternehmen: Ansiedelung, Entsendung und laufende Betreuung',
-          paragraphs: [
-            'Internationale Unternehmen beraten wir bei der Ansiedelung in Österreich: von der aufenthaltsrechtlichen Absicherung der Gründer und Geschäftsführer über die Gründung einer Zweigniederlassung oder Tochtergesellschaft bis zur Entsendung von Personal.',
-            'Unternehmen, die regelmäßig Beschäftigte aus Drittstaaten nach Österreich holen, betreuen wir auch laufend, mit einem festen Ansprechpartner für Geschäftsführung und Personalabteilung.',
-          ],
-          list: {
-            items: [
-              'Aufenthaltstitel für selbständige Schlüsselkräfte und Start-up-Gründer',
-              'Gründung von Zweigniederlassungen und Tochtergesellschaften in Österreich',
-              'Entsendebewilligungen und grenzüberschreitender Personaleinsatz',
-              'koordinierte Verfahren für mehrere Beschäftigte und ihre Familien',
-            ],
-          },
-          topicKey: 'business',
-          enquireLabel: 'Unternehmensanfrage senden',
         },
         {
           id: 'aufenthaltstitel',
@@ -348,7 +319,7 @@ export const de: Dict = {
           id: 'voraussetzungen',
           title: 'Voraussetzungen der Einbürgerung',
           paragraphs: [
-            'Der häufigste Weg zur Verleihung setzt zehn Jahre rechtmäßigen und ununterbrochenen Aufenthalt in Österreich voraus, davon mindestens fünf Jahre mit einem Aufenthaltstitel, der zur Niederlassung berechtigt. Bei besonders nachhaltiger Integration, für Ehegatten österreichischer Staatsbürger oder für EWR-Bürger bestehen verkürzte Fristen ab sechs Jahren.',
+            'Die reguläre Verleihung setzt zehn Jahre rechtmäßigen und ununterbrochenen Aufenthalt in Österreich voraus, davon mindestens fünf Jahre mit einem Aufenthaltstitel, der zur Niederlassung berechtigt. Bei besonders nachhaltiger Integration, für Ehegatten österreichischer Staatsbürger oder für EWR-Bürger bestehen verkürzte Fristen ab sechs Jahren.',
           ],
           list: {
             intro: 'Daneben prüft die Behörde unter anderem:',
@@ -387,7 +358,7 @@ export const de: Dict = {
           id: 'ablauf',
           title: 'Das Verfahren bei der MA\u00a035',
           paragraphs: [
-            'In Wien führt die MA\u00a035 die Einbürgerungsverfahren. Nach Antragstellung prüft die Behörde lückenlos Aufenthaltszeiten, Einkommensnachweise und Strafregisterauskünfte. Unvollständige Unterlagen oder unklare Einkommensberechnungen verzögern Verfahren oft um viele Monate.',
+            'In Wien führt die MA\u00a035 die Einbürgerungsverfahren. Nach Antragstellung prüft die Behörde lückenlos Aufenthaltszeiten, Einkommensnachweise und Strafregisterauskünfte.',
           ],
           list: {
             intro: 'Dabei begleiten wir Sie Schritt für Schritt:',
@@ -428,7 +399,7 @@ export const de: Dict = {
         },
         {
           q: 'Wie lange dauert ein Staatsbürgerschaftsverfahren in Wien?',
-          a: 'Gesetzlich beträgt die Entscheidungsfrist sechs Monate (§\u00a073\u00a0AVG). Tatsächlich dauern Verfahren in Wien häufig länger, insbesondere wenn Dokumente nachgefordert werden. Eine sorgfältig geprüfte und vollständige Einreichung reduziert Rückfragen erheblich.',
+          a: 'Gesetzlich beträgt die Entscheidungsfrist sechs Monate (§\u00a073\u00a0AVG). Die tatsächliche Dauer hängt unter anderem davon ab, ob die Behörde weitere Unterlagen anfordert.',
         },
         {
           q: 'Muss ich meine bisherige Staatsbürgerschaft aufgeben?',
@@ -453,7 +424,7 @@ export const de: Dict = {
     portraitAlt: 'Dr. Metin Akyürek, Rechtsanwalt in Wien, im dunkelblauen Sakko',
     intro: [
       'Die Akyürek Rechtsanwalts GmbH ist eine Kanzlei für österreichisches öffentliches Recht in Wien, insbesondere für Aufenthalt, Niederlassung und Staatsbürgerschaft. Dr. Metin Akyürek ist seit 2013 selbständiger Rechtsanwalt in Wien und führt seine Kanzlei seit 2026 als GmbH.',
-      'Vor seiner Zulassung als Rechtsanwalt war er Universitätsassistent am Fachbereich Öffentliches Recht der Universität Salzburg sowie Schriftführer am Verfassungsgerichtshof in Wien. Dort hat er aus nächster Nähe erfahren, nach welchen Maßstäben Behörden und Höchstgerichte Verfahren beurteilen. Diese Erfahrung fließt heute in jedes Mandat ein.',
+      'Vor seiner Zulassung als Rechtsanwalt war er Universitätsassistent am Fachbereich Öffentliches Recht der Universität Salzburg sowie Schriftführer am Verfassungsgerichtshof in Wien.',
       'Darüber hinaus berät die Kanzlei Unternehmen bei der Ansiedelung in Österreich und bei Aufenthaltstiteln für Führungskräfte und Fachkräfte.',
     ],
     focusTitle: 'Tätigkeits\u00adschwerpunkte',
@@ -626,10 +597,10 @@ export const de: Dict = {
     topic: 'Ihr Anliegen',
     topicChoose: 'Bitte Thema wählen',
     topics: [
+      { key: 'business', label: 'Betriebsansiedelung und Entsendung' },
       { key: 'private', label: 'Niederlassung ohne Erwerbstätigkeit' },
       { key: 'family', label: 'Familiennachzug' },
       { key: 'rwr', label: 'Führungskräfte und Spezialisten (Rot-Weiß-Rot-Karte, Blaue Karte EU, ICT)' },
-      { key: 'business', label: 'Unternehmen: Ansiedelung, Entsendung, laufende Betreuung' },
       { key: 'citizenship', label: 'Staatsbürgerschaft und Einbürgerung' },
       { key: 'retention', label: 'Beibehaltung oder Feststellung der Staatsbürgerschaft' },
       { key: 'permit', label: 'Verlängerung oder Zweckänderung eines Aufenthaltstitels' },
@@ -643,7 +614,7 @@ export const de: Dict = {
     language: 'Beratungssprache',
     languages: ['Deutsch', 'Englisch', 'Türkisch'],
     message: 'Worum geht es?',
-    messageHint: 'Einige Sätze genügen. Senden Sie bitte noch keine Dokumente; diese besprechen wir im Termin.',
+    messageHint: 'Bitte nennen Sie nur das Thema und den gewünschten Zeitrahmen. Übermitteln Sie hier keine vertraulichen Details oder Dokumente.',
     consent: 'Datenschutz',
     consentText:
       'Ich stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu. Nähere Informationen stehen in der <a href="{privacy}">Datenschutzerklärung</a>.',
@@ -715,7 +686,7 @@ export const de: Dict = {
     creditsFonts:
       'Schriftarten: Bodoni Moda und Source Sans 3 (SIL Open Font License 1.1), lokal ohne Drittanbieter-Verbindung eingebunden.',
     creditsStock:
-      'Architekturfotografien von Wikimedia Commons unter freien Lizenzen, für diese Website zugeschnitten und komprimiert:',
+      'Architekturfotografien von Wikimedia Commons unter freien Lizenzen, zugeschnitten und komprimiert, die Eckfassade farblich angepasst. Die Bearbeitungen stehen jeweils unter derselben Lizenz wie das Original.',
   },
 
   privacy: {

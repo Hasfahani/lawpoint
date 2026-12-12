@@ -7,7 +7,7 @@ import type { FaqItem } from '../i18n/types';
 
 /**
  * Rich JSON-LD knowledge graph for Google Search, Local Pack, and AI Answer Engines:
- * - ["LegalService", "Attorney"] (the firm, register ID, geo, bar membership, full OfferCatalog)
+ * - ["LegalService", "Attorney"] (the firm, register ID, geo, bar membership, OfferCatalog)
  * - Person (Dr. Metin Akyürek, credentials, Constitutional Court & academic publications)
  * - WebSite, WebPage / ProfilePage / ContactPage (with SpeakableSpecification)
  * - BreadcrumbList and FAQPage
@@ -29,7 +29,8 @@ function buildOfferCatalog(locale: Locale, firmId: string, filterPractice?: Prac
         '@type': 'OfferCatalog',
         name: stripHtml(p.h1),
         url: absoluteUrl(pathFor(locale, practiceKey)),
-        itemListElement: p.sections.map((sec) => ({
+        // Detail belongs on the corresponding practice page.
+        itemListElement: filterPractice ? p.sections.map((sec) => ({
           '@type': 'Offer',
           url: absoluteUrl(pathFor(locale, practiceKey, sec.id)),
           itemOffered: {
@@ -48,7 +49,7 @@ function buildOfferCatalog(locale: Locale, firmId: string, filterPractice?: Prac
               target: absoluteUrl(contactForTopic(locale, sec.topicKey)),
             },
           },
-        })),
+        })) : undefined,
       };
     }),
   };

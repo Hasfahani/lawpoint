@@ -19,3 +19,6 @@ Thumbs.db
 .claude/
 dist-prod/
 dist-presentation/
+
+# Internal design review and screenshots
+/research/koestlergasse/

@@ -101,7 +101,7 @@ export interface Dict {
     photo: string;
   };
 
-  nav: { about: string; contact: string };
+  nav: { companies: string; privateClients: string; areas: string; about: string; contact: string };
 
   pages: {
     home: PageMeta;
@@ -121,43 +121,21 @@ export interface Dict {
       /** Headline: the firm's practice. German compounds carry manual soft hyphens. */
       h1: string;
       lead: string;
-      /** Name and one-line career note beside / on the portrait. */
-      caption: { name: string; line: string };
-      /** Text before the phone number in the quiet second action ("or call …"). */
-      callLabel: string;
+      facadeAlt: string;
       portraitAlt: string;
     };
-    /** The firm and the person who leads it, with four checkable facts (no invented figures). */
-    intro: {
-      eyebrow: string;
-      text: string;
-      facts: Array<{ value: string; label: string }>;
-      link: string;
-    };
-    /** Areas of practice on the homepage. Without `practice` the column links to the About page. */
+    intro: { eyebrow: string; text: string; languages: string; link: string };
     clients: {
-      eyebrow: string;
       title: string;
-      intro: string;
       groups: Array<{
         title: string;
         text: string;
         practice?: PracticeKey;
         anchor?: string;
-        linkLabel: string;
       }>;
-    };
-    /** Proceedings before the courts, framed through the Constitutional Court background. */
-    courts: {
-      eyebrow: string;
-      title: string;
-      text: string;
-      courts: Array<{ name: string }>;
-      link: string;
     };
     location: {
       eyebrow: string;
-      title: string;
       intro: string;
     };
   };
